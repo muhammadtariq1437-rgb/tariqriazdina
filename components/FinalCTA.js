@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 export default function FinalCTA({
   title = <>Let’s make you <span className="serif">the answer.</span></>,
-  text = "Book a free 30-minute SEO consultation. You’ll leave with three clear priorities for Google and AI search, whether we work together or not.",
+  text = "Book a free 30-minute SEO consultation. You’ll leave with three clear priorities for Google and AI search that are yours to keep.",
   primary = "Book a free SEO consultation",
   secondary = { label: "Request an SEO audit", href: "/services/seo-audit" },
 }) {
@@ -17,7 +17,7 @@ export default function FinalCTA({
           <BookButton className="btn btn-lime">{primary}</BookButton>
           <BookButton className="btn btn-ghost" href={secondary.href} arrow={false}>{secondary.label}</BookButton>
         </div>
-        <p className="guarantee" data-reveal>No pitch deck. No obligation. Just a clear plan.</p>
+        <p className="guarantee" data-reveal>Free, friendly and focused entirely on your goals.</p>
       </div>
       <div className="giant" aria-hidden>{site.name}</div>
     </section>

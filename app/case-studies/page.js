@@ -15,7 +15,7 @@ export default function CaseStudies() {
         <div className="wrap">
           <span className="eyebrow" data-reveal>Case studies</span>
           <h1 className="h-display" data-reveal>Results you can <span className="mark">take to the bank.</span></h1>
-          <p className="lead" data-reveal>Leads, consultations, calls and quote requests. Not impressions. Here’s what the method has done across industries and continents.</p>
+          <p className="lead" data-reveal>Leads, consultations, calls and quote requests. Here’s what the method has done across industries and continents.</p>
         </div>
       </section>
 

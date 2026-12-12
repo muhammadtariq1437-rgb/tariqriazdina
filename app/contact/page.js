@@ -10,8 +10,8 @@ export const metadata = {
 
 const expect = [
   "A quick look at your site, competitors and markets",
-  "Where you’re losing buyers on Google and in AI search",
-  "Three clear priorities you can act on, whether we work together or not",
+  "Your biggest opportunities on Google and in AI search",
+  "Three clear priorities you can act on right away",
 ];
 
 export default function Contact() {

@@ -6,14 +6,14 @@ import { story, skills } from "@/lib/content";
 
 export const metadata = {
   title: "About Tariq Riaz Dina",
-  description: "From IT and client success to international SEO strategist: why Tariq builds search strategies that show up in revenue, not reports.",
+  description: "From IT and client success to international SEO strategist: why Tariq builds search strategies that show up in revenue.",
   alternates: { canonical: "/about" },
 };
 
 const principles = [
   { t: "Revenue over rankings", b: "Every decision is judged by one question: will this bring more of the right buyers?" },
-  { t: "One-sentence clarity", b: "If I can’t explain what we’re doing and why in one sentence, we’re not doing it." },
-  { t: "Direct, senior attention", b: "You work with me. No account managers, no juniors learning on your budget." },
+  { t: "One-sentence clarity", b: "Every action comes with a clear, simple reason you can explain to anyone." },
+  { t: "Direct, senior attention", b: "You work with me directly, with senior expertise behind every decision." },
   { t: "Built for what’s next", b: "Every strategy is designed for Google and for the AI tools your buyers use now." },
 ];
 
@@ -65,7 +65,7 @@ export default function About() {
       <section className="section">
         <div className="wrap">
           <span className="eyebrow" data-reveal>How I work</span>
-          <h2 className="h-1" data-reveal style={{ margin: "18px 0 50px" }}>Four principles. <span className="serif">No exceptions.</span></h2>
+          <h2 className="h-1" data-reveal style={{ margin: "18px 0 50px" }}>Four principles. <span className="serif">Every project.</span></h2>
           <div className="cards-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
             {principles.map((p, i) => (
               <div key={p.t} className={`card ${i === 1 ? "is-dark" : ""}`} data-reveal style={{ "--d": `${i * 0.08}s` }}>

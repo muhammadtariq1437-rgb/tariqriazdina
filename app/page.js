@@ -4,7 +4,7 @@ import SpinBadge from "@/components/SpinBadge";
 import FinalCTA from "@/components/FinalCTA";
 import { site } from "@/lib/site";
 import { services, engagements } from "@/lib/services";
-import { caseStudies, problems, story, skills, process, engines, testimonials, comparison, homeFaqs } from "@/lib/content";
+import { caseStudies, problems, story, skills, process, engines, testimonials, homeFaqs } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -66,8 +66,8 @@ export default function Home() {
         <div className="wrap">
           <div className="s-head">
             <div>
-              <span className="eyebrow" data-reveal>Sound familiar?</span>
-              <h2 className="h-1" data-reveal>Most clients find me after <span className="serif">one of these</span> moments.</h2>
+              <span className="eyebrow" data-reveal>Your goals</span>
+              <h2 className="h-1" data-reveal>Most clients come to me with <span className="serif">one of these</span> goals.</h2>
             </div>
             <BookButton className="btn btn-ghost" arrow={false}>Talk to an SEO strategist ↗</BookButton>
           </div>
@@ -75,7 +75,7 @@ export default function Home() {
             {problems.map((p, i) => (
               <article key={i} className={`card problem ${[1, 3, 5].includes(i) ? "is-dark" : ""}`} data-reveal style={{ "--d": `${(i % 3) * 0.08}s` }}>
                 <span className="quote-mark">“</span>
-                <span className="num">Problem {String(i + 1).padStart(2, "0")}</span>
+                <span className="num">Goal {String(i + 1).padStart(2, "0")}</span>
                 <h3>{p.title}</h3>
                 <p>{p.body}</p>
               </article>
@@ -89,8 +89,8 @@ export default function Home() {
         <div className="wrap story">
           <div className="story-side">
             <span className="eyebrow" data-reveal>The story</span>
-            <h2 className="h-1" data-reveal>Why I stopped trusting <span className="serif">SEO reports.</span></h2>
-            <p className="lead" data-reveal>And started building search strategies that show up in the bank account.</p>
+            <h2 className="h-1" data-reveal>Why I build SEO around <span className="serif">revenue.</span></h2>
+            <p className="lead" data-reveal>Search strategies measured where it matters: in leads, calls and growth.</p>
             <div style={{ marginTop: 30 }} data-reveal>
               <Link href="/about" className="btn btn-ghost">More about me</Link>
             </div>
@@ -114,7 +114,7 @@ export default function Home() {
       <section className="section statement">
         <div className="wrap">
           <h2 data-reveal>
-            Rankings are a vanity metric.<br />
+            Rankings are a milestone.<br />
             <span className="mark">Being the answer</span> <span className="muted">is the business.</span>
           </h2>
         </div>
@@ -173,7 +173,7 @@ export default function Home() {
         <div className="wrap engines">
           <div>
             <span className="eyebrow" data-reveal>Search has changed</span>
-            <h2 className="h-1" data-reveal style={{ marginTop: 18 }}>Your buyers don’t just Google anymore. <span className="serif" style={{ color: "var(--accent)" }}>They ask.</span></h2>
+            <h2 className="h-1" data-reveal style={{ marginTop: 18 }}>Your buyers are asking AI. <span className="serif" style={{ color: "var(--accent)" }}>Let it name you.</span></h2>
             <p className="lead" data-reveal style={{ marginTop: 22 }}>
               They ask ChatGPT, Perplexity and Google’s AI who to trust, and act on the shortlist. I make sure your name is on it,
               everywhere they search.
@@ -192,30 +192,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* COMPARISON */}
-      <section className="section">
-        <div className="wrap">
-          <div className="s-head">
-            <div>
-              <span className="eyebrow" data-reveal>Why clients switch</span>
-              <h2 className="h-1" data-reveal>Agencies sell activity. <span className="serif">I sell outcomes.</span></h2>
-            </div>
-            <p className="lead" data-reveal>If your last SEO partner left you with reports instead of revenue, here’s what changes.</p>
-          </div>
-          <div className="compare" data-reveal>
-            <div className="compare-head"><span>The typical agency</span><span>Working with {site.firstName}</span></div>
-            {comparison.map((c) => (
-              <div className="compare-row" key={c.me}>
-                <div className="them">{c.them}</div>
-                <div className="me">{c.me}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* HIRE ME */}
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section">
         <div className="wrap">
           <div className="s-head">
             <div>
@@ -275,8 +253,8 @@ export default function Home() {
         <div className="wrap two-col">
           <div>
             <span className="eyebrow" data-reveal>FAQ</span>
-            <h2 className="h-1" data-reveal style={{ marginTop: 18 }}>Straight answers, <span className="serif">no jargon.</span></h2>
-            <p className="lead" data-reveal style={{ marginTop: 18 }}>The questions business owners ask me most. Have a different one? Ask it on a free call.</p>
+            <h2 className="h-1" data-reveal style={{ marginTop: 18 }}>Straight answers, <span className="serif">in plain English.</span></h2>
+            <p className="lead" data-reveal style={{ marginTop: 18 }}>The questions business owners ask me most. Have another one? I’d love to answer it on a free call.</p>
             <div style={{ marginTop: 28 }} data-reveal><BookButton className="btn btn-ghost" arrow={false}>Ask me directly ↗</BookButton></div>
           </div>
           <div className="faq" data-reveal>
