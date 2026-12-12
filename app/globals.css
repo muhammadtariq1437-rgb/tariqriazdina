@@ -548,3 +548,14 @@ h1, h2, h3, .result-metric, .story-n, .float-card b, .stat-bar b, .giant { font-
   .story-grid .si-1 { border-top: 0; }
 }
 .menu-btn { border-radius: 4px; } .mobile-nav { border-radius: 8px; }
+
+/* Brand: exact logo claret */
+:root { --accent: #750f32; --accent-2: #5a0b26; --brand: #750f32; --brand-2: #750f32; }
+.logo { gap: 12px; }
+.logo svg { display: block; flex: 0 0 auto; }
+.logo-text { font-weight: 500; letter-spacing: -0.01em; }
+/* Photos */
+.portrait-inner img { object-position: center 12%; }
+.portrait-cutout { background: var(--paper-2); }
+.portrait-cutout .portrait-inner img { object-fit: contain; object-position: center bottom; padding-top: 18%; }
+.story-grid .story-photo img { object-position: center 18%; }

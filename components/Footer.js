@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
+import Monogram from "./Monogram";
 
 export default function Footer() {
   const socials = site.socials.filter((s) => s.href);
@@ -9,7 +10,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <div className="logo"><span className="logo-mark">TR</span> {site.name}</div>
+            <div className="logo"><Monogram color="#f8f5ef" /> <span className="logo-text">{site.name}</span></div>
             <p style={{ fontSize: 14.5, maxWidth: "32ch" }}>
               International SEO, AEO and GEO consultant. Making businesses the answer on Google and in AI search.
             </p>

@@ -34,7 +34,7 @@ export default function About() {
             </div>
           </div>
           <div className="hero-visual" data-reveal>
-            <div className="portrait">
+            <div className="portrait portrait-cutout">
               <div className="portrait-inner">
                 {(site.photoAbout || site.photo) ? <img src={site.photoAbout || site.photo} alt={site.name} /> : <div className="portrait-ph">TR</div>}
               </div>

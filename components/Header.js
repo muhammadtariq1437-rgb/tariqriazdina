@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import BookButton from "./BookButton";
+import Monogram from "./Monogram";
 
 const links = [
   { href: "/about", label: "About me" },
@@ -33,7 +34,7 @@ export default function Header() {
       <header className={`header ${scrolled ? "scrolled" : ""}`}>
         <div className="wrap">
           <Link href="/" className="logo" aria-label="Tariq Riaz Dina, home">
-            <span className="logo-mark">TR</span> Tariq Riaz Dina
+            <Monogram /> <span className="logo-text">Tariq Riaz Dina</span>
           </Link>
           <nav className="nav" aria-label="Main">
             {links.map((l) => (
