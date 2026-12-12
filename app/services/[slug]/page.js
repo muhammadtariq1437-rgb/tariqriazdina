@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
   if (!s) return {};
   return {
     title: `${s.name} Consultant`,
-    description: `${s.headline} ${s.short}`,
+    description: `${s.headline} ${s.intro.split(". ")[0].replace(/\.$/, "")}. Book a free consultation.`,
     alternates: { canonical: `/services/${s.slug}` },
   };
 }
