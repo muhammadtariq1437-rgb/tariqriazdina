@@ -1,6 +1,7 @@
 import Link from "next/link";
 import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/FinalCTA";
+import HeroVisual from "@/components/HeroVisual";
 import { site } from "@/lib/site";
 import { services, engagements } from "@/lib/services";
 import { caseStudies, problems, story, skills, process, engines, testimonials, homeFaqs } from "@/lib/content";
@@ -14,7 +15,7 @@ export default function Home() {
           <div>
             <span className="kicker" data-reveal>{site.title}</span>
             <h1 className="h-display" data-reveal style={{ "--d": ".08s" }}>
-              I make businesses <span className="mark">the answer</span> on Google and in AI.
+              I make businesses <span className="mark">the answer</span> on Google and in&nbsp;AI.
             </h1>
             <p className="lead" data-reveal style={{ "--d": ".16s" }}>
               I’m {site.firstName}, an SEO strategist with {site.stats.years} years of turning search into a business’s most
@@ -27,11 +28,7 @@ export default function Home() {
           </div>
 
           <figure className="hero-visual" data-reveal style={{ "--d": ".2s" }}>
-            <div className="portrait">
-              <div className="portrait-inner">
-                {site.photo ? <img src={site.photo} alt={`${site.name}, SEO strategist`} /> : <div className="portrait-ph">TR</div>}
-              </div>
-            </div>
+            <HeroVisual />
             <dl className="hero-stats">
               <div><dt>{site.stats.years}</dt><dd>years in SEO</dd></div>
               <div><dt>{site.stats.industries}</dt><dd>industries ranked</dd></div>

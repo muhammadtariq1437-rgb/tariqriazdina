@@ -21,7 +21,9 @@ export default function Header() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 10);
-      setShowSticky(window.scrollY > 600);
+      const hero = document.querySelector(".hero, .page-hero");
+      const limit = hero ? hero.offsetTop + hero.offsetHeight - 80 : 600;
+      setShowSticky(window.scrollY > limit);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
