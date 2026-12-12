@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 // Animated hero panel: a buyer searches, the client climbs to #1 (or gets cited
 // by AI), then the real result from the case study counts up.
 const scenes = [
-  { engine: "Google", query: "mental health clinic near me", who: "Mental health & wellness clinic", where: "United States · 9 months", tag: "#1 result", metric: { from: 0, to: 212, prefix: "+", suffix: "%", dec: 0 }, label: "organic leads" },
+  { engine: "Google", query: "best dentist for implants near me", who: "Dental clinic", where: "United States · 9 months", tag: "#1 result", metric: { from: 0, to: 212, prefix: "+", suffix: "%", dec: 0 }, label: "organic leads" },
   { engine: "ChatGPT", query: "Who's the best personal injury lawyer in my city?", who: "Personal injury law firm", where: "United States · 12 months", tag: "Recommended", metric: { from: 1, to: 3.1, prefix: "", suffix: "×", dec: 1 }, label: "consultations" },
   { engine: "Google AI Overview", query: "best real estate agency in Dubai Marina", who: "Real estate agency", where: "United Arab Emirates · 8 months", tag: "Cited source", metric: { from: 0, to: 168, prefix: "+", suffix: "%", dec: 0 }, label: "organic traffic" },
   { engine: "Google Maps", query: "kitchen and bath remodeling Toronto", who: "Kitchen & bath remodeling", where: "Canada · 6 months", tag: "#1 map pack", metric: { from: 9, to: 1, prefix: "#", suffix: "", dec: 0 }, label: "map pack in 5 cities" },
