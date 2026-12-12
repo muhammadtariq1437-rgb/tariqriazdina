@@ -64,7 +64,7 @@ export default function ServicesPage() {
 
       <section className="panel dark section">
         <div className="wrap">
-          <h2 className="h-2" data-reveal style={{ marginBottom: 50 }}>How we’ll work <span className="serif" style={{ color: "var(--accent)" }}>together</span></h2>
+          <h2 className="h-2" data-reveal style={{ marginBottom: 50 }}>How we’ll work <span className="serif">together</span></h2>
           <div className="steps">
             {process.map((p, i) => (
               <div className="step" key={p.title} data-reveal>

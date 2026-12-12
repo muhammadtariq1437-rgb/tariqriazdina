@@ -26,14 +26,14 @@ export default function Contact() {
       </section>
       <section className="section-sm" style={{ paddingTop: 0, paddingBottom: 120 }}>
         <div className="wrap two-col">
-          <div className="box dark" style={{ background: "var(--brand)", borderColor: "var(--brand)" }} data-reveal>
+          <div className="box dark" style={{ background: "var(--ink)", borderColor: "var(--ink)" }} data-reveal>
             <span className="eyebrow">Free consultation · 30 min</span>
-            <h2 className="h-2" style={{ margin: "18px 0 24px" }}>Book a call <span className="serif" style={{ color: "var(--accent)" }}>in two clicks.</span></h2>
+            <h2 className="h-2" style={{ margin: "18px 0 24px" }}>Book a call <span className="serif">in two clicks.</span></h2>
             <ul className="check-list" style={{ marginBottom: 34 }}>{expect.map((e) => <li key={e} style={{ color: "rgba(247,245,240,.85)" }}>{e}</li>)}</ul>
             {isExternalBooking ? (
               <BookButton className="btn btn-lime">Pick a time</BookButton>
             ) : (
-              <a href={`mailto:${site.email}?subject=Free%20SEO%20consultation`} className="btn btn-lime">Request a call time <span className="arr">↗</span></a>
+              <a href={`mailto:${site.email}?subject=Free%20SEO%20consultation`} className="btn btn-lime">Request a call time <span className="arr">→</span></a>
             )}
             <p style={{ marginTop: 26, fontSize: 14, color: "var(--muted-dark)" }}>
               Prefer email? <a className="link-u" style={{ color: "var(--paper)" }} href={`mailto:${site.email}`}>{site.email}</a>

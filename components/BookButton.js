@@ -9,7 +9,7 @@ export default function BookButton({ children, className = "btn", arrow = true, 
   const inner = (
     <>
       {children}
-      {arrow && <span className="arr" aria-hidden>↗</span>}
+      {arrow && <span className="arr" aria-hidden>→</span>}
     </>
   );
   return external ? (

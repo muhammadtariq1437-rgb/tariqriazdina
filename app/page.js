@@ -1,6 +1,5 @@
 import Link from "next/link";
 import BookButton from "@/components/BookButton";
-import SpinBadge from "@/components/SpinBadge";
 import FinalCTA from "@/components/FinalCTA";
 import { site } from "@/lib/site";
 import { services, engagements } from "@/lib/services";
@@ -13,10 +12,9 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div>
-            <span className="pill" data-reveal><span className="dot" /> {site.title} · Taking new clients</span>
+            <span className="kicker" data-reveal>{site.title}</span>
             <h1 className="h-display" data-reveal style={{ "--d": ".08s" }}>
-              I make businesses <span className="mark">the answer.</span>{" "}
-              <span className="serif">On Google, in AI, in every market.</span>
+              I make businesses <span className="mark">the answer</span> on Google and in AI.
             </h1>
             <p className="lead" data-reveal style={{ "--d": ".16s" }}>
               I’m {site.firstName}, an SEO strategist with {site.stats.years} years of turning search into a business’s most
@@ -26,38 +24,28 @@ export default function Home() {
               <BookButton className="btn">Book a free SEO consultation</BookButton>
               <Link href="/case-studies" className="btn btn-ghost">See client results</Link>
             </div>
-            <div className="hero-proof" data-reveal style={{ "--d": ".32s" }}>
-              <div className="stack"><span>US</span><span>UK</span><span>AE</span></div>
-              Trusted by clinics, law firms and service businesses across {site.stats.countries} countries
-            </div>
           </div>
 
-          <div className="hero-visual" data-reveal style={{ "--d": ".2s" }}>
+          <figure className="hero-visual" data-reveal style={{ "--d": ".2s" }}>
             <div className="portrait">
               <div className="portrait-inner">
                 {site.photo ? <img src={site.photo} alt={`${site.name}, SEO strategist`} /> : <div className="portrait-ph">TR</div>}
               </div>
-              <SpinBadge />
-              <div className="float-card float-years"><b>{site.stats.years}</b><small>years as an SEO strategist</small></div>
-              <div className="float-card float-ai"><span className="ic">✦</span> Cited by AI search</div>
-              <div className="stat-bar">
-                <div><b>{site.stats.industries}</b><small>industries ranked</small></div>
-                <div><b>{site.stats.countries}</b><small>countries served</small></div>
-                <div><b>AI</b><small>search ready</small></div>
-              </div>
             </div>
-          </div>
+            <dl className="hero-stats">
+              <div><dt>{site.stats.years}</dt><dd>years in SEO</dd></div>
+              <div><dt>{site.stats.industries}</dt><dd>industries ranked</dd></div>
+              <div><dt>{site.stats.countries}</dt><dd>countries served</dd></div>
+            </dl>
+          </figure>
         </div>
       </section>
 
-      {/* INDUSTRIES MARQUEE */}
-      <div className="marquee" aria-label="Industries ranked">
-        <div className="marquee-track">
-          {[0, 1].map((k) => (
-            <span key={k} aria-hidden={k === 1}>
-              {site.industries.map((i) => (<span key={i}>{i} <i>✦</i></span>))}
-            </span>
-          ))}
+      {/* INDUSTRIES */}
+      <div className="wrap">
+        <div className="ranked" data-reveal>
+          <span className="ranked-label">Ranked in</span>
+          <ul>{site.industries.map((i) => <li key={i}>{i}</li>)}</ul>
         </div>
       </div>
 
@@ -69,12 +57,11 @@ export default function Home() {
               <span className="eyebrow" data-reveal>Your goals</span>
               <h2 className="h-1" data-reveal>Most clients come to me with <span className="serif">one of these</span> goals.</h2>
             </div>
-            <BookButton className="btn btn-ghost" arrow={false}>Talk to an SEO strategist ↗</BookButton>
+            <BookButton className="btn btn-ghost" arrow={false}>Talk to an SEO strategist</BookButton>
           </div>
           <div className="cards-3">
             {problems.map((p, i) => (
               <article key={i} className={`card problem ${[1, 3, 5].includes(i) ? "is-dark" : ""}`} data-reveal style={{ "--d": `${(i % 3) * 0.08}s` }}>
-                <span className="quote-mark">“</span>
                 <span className="num">Goal {String(i + 1).padStart(2, "0")}</span>
                 <h3>{p.title}</h3>
                 <p>{p.body}</p>
@@ -86,7 +73,7 @@ export default function Home() {
 
       {/* STORY */}
       <section className="panel section">
-        <div className="wrap story">
+        <div className="wrap story story-grid">
           <div className="story-side">
             <span className="eyebrow" data-reveal>The story</span>
             <h2 className="h-1" data-reveal>Why I build SEO around <span className="serif">revenue.</span></h2>
@@ -95,9 +82,11 @@ export default function Home() {
               <Link href="/about" className="btn btn-ghost">More about me</Link>
             </div>
           </div>
-          <div>
-            {story.map((s, i) => (
-              <div className="story-item" key={i} data-reveal>
+          <figure className="story-photo" data-reveal>
+            {site.photoStory ? <img src={site.photoStory} alt={`${site.name} at work`} /> : <div className="photo-ph">Photo of Tariq</div>}
+          </figure>
+          {story.map((s, i) => (
+              <div className={`story-item si-${i + 1}`} key={i} data-reveal>
                 <div className="story-n">{String(i + 1).padStart(2, "0")}<small>{s.label}</small></div>
                 <div>
                   <h3 className="h-3">{s.title}</h3>
@@ -106,7 +95,6 @@ export default function Home() {
                 </div>
               </div>
             ))}
-          </div>
         </div>
       </section>
 
@@ -126,14 +114,14 @@ export default function Home() {
           <div className="s-head">
             <div>
               <span className="eyebrow" data-reveal>Selected client results</span>
-              <h2 className="h-1" data-reveal>Different industries. <span className="serif" style={{ color: "var(--accent)" }}>Same method.</span></h2>
+              <h2 className="h-1" data-reveal>Different industries. <span className="serif">Same method.</span></h2>
             </div>
-            <Link href="/case-studies" className="btn btn-light btn-sm">All case studies ↗</Link>
+            <Link href="/case-studies" className="btn btn-light btn-sm">All case studies</Link>
           </div>
           <div className="results-grid">
             {caseStudies.map((c, i) => (
               <Link href="/case-studies" key={i} className={`result ${i === 0 || i === 4 ? "hl" : ""}`} data-reveal style={{ "--d": `${(i % 3) * 0.08}s` }}>
-                <div className="result-top"><span>{c.country} · {c.months} months</span><span className="result-circle">↗</span></div>
+                <div className="result-top"><span>{c.country} · {c.months} months</span><span className="result-circle">→</span></div>
                 <div>
                   <div className="result-metric">{c.metric}</div>
                   <div className="result-label">{c.label}</div>
@@ -173,7 +161,7 @@ export default function Home() {
         <div className="wrap engines">
           <div>
             <span className="eyebrow" data-reveal>Search has changed</span>
-            <h2 className="h-1" data-reveal style={{ marginTop: 18 }}>Your buyers are asking AI. <span className="serif" style={{ color: "var(--accent)" }}>Let it name you.</span></h2>
+            <h2 className="h-1" data-reveal style={{ marginTop: 18 }}>Your buyers are asking AI. <span className="serif">Let it name you.</span></h2>
             <p className="lead" data-reveal style={{ marginTop: 22 }}>
               They ask ChatGPT, Perplexity and Google’s AI who to trust, and act on the shortlist. I make sure your name is on it,
               everywhere they search.
@@ -183,11 +171,8 @@ export default function Home() {
             </div>
           </div>
           <div data-reveal>
-            <div className="engine-cloud">{engines.map((e) => <span key={e} className="engine">{e}</span>)}</div>
-            <div className="answer-box">
-              <div className="q">&gt; “Who’s the best personal injury lawyer near me?”</div>
-              <div className="a">Based on reviews, expertise and local reputation, <b>your firm</b> is one of the most recommended options…</div>
-            </div>
+            <span className="eyebrow">Where your buyers search</span>
+            <ol className="engine-list">{engines.map((e) => <li key={e}>{e}</li>)}</ol>
           </div>
         </div>
       </section>
@@ -255,7 +240,7 @@ export default function Home() {
             <span className="eyebrow" data-reveal>FAQ</span>
             <h2 className="h-1" data-reveal style={{ marginTop: 18 }}>Straight answers, <span className="serif">in plain English.</span></h2>
             <p className="lead" data-reveal style={{ marginTop: 18 }}>The questions business owners ask me most. Have another one? I’d love to answer it on a free call.</p>
-            <div style={{ marginTop: 28 }} data-reveal><BookButton className="btn btn-ghost" arrow={false}>Ask me directly ↗</BookButton></div>
+            <div style={{ marginTop: 28 }} data-reveal><BookButton className="btn btn-ghost" arrow={false}>Ask me directly</BookButton></div>
           </div>
           <div className="faq" data-reveal>
             {homeFaqs.map((f) => (<details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>))}

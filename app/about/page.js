@@ -1,6 +1,5 @@
 import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/FinalCTA";
-import SpinBadge from "@/components/SpinBadge";
 import { site } from "@/lib/site";
 import { story, skills } from "@/lib/content";
 
@@ -39,7 +38,6 @@ export default function About() {
               <div className="portrait-inner">
                 {(site.photoAbout || site.photo) ? <img src={site.photoAbout || site.photo} alt={site.name} /> : <div className="portrait-ph">TR</div>}
               </div>
-              <SpinBadge text="INTERNATIONAL • SEO • CONSULTANT • " />
             </div>
           </div>
         </div>

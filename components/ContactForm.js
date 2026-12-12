@@ -31,7 +31,7 @@ export default function ContactForm() {
         </select>
       </label>
       <label>Tell me about your goals<textarea name="message" placeholder="Where are you now, and where do you want search to take you?" /></label>
-      <button className="btn" type="submit">Send enquiry <span className="arr" aria-hidden>↗</span></button>
+      <button className="btn" type="submit">Send enquiry <span className="arr" aria-hidden>→</span></button>
     </form>
   );
 }
