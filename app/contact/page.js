@@ -26,10 +26,10 @@ export default function Contact() {
       </section>
       <section className="section-sm" style={{ paddingTop: 0, paddingBottom: 120 }}>
         <div className="wrap two-col">
-          <div className="box dark" style={{ background: "var(--forest)", borderColor: "var(--forest)" }} data-reveal>
+          <div className="box dark" style={{ background: "var(--brand)", borderColor: "var(--brand)" }} data-reveal>
             <span className="eyebrow">Free consultation · 30 min</span>
-            <h2 className="h-2" style={{ margin: "18px 0 24px" }}>Book a call <span className="serif" style={{ color: "var(--lime)" }}>in two clicks.</span></h2>
-            <ul className="check-list" style={{ marginBottom: 34 }}>{expect.map((e) => <li key={e} style={{ color: "rgba(244,242,236,.85)" }}>{e}</li>)}</ul>
+            <h2 className="h-2" style={{ margin: "18px 0 24px" }}>Book a call <span className="serif" style={{ color: "var(--accent)" }}>in two clicks.</span></h2>
+            <ul className="check-list" style={{ marginBottom: 34 }}>{expect.map((e) => <li key={e} style={{ color: "rgba(247,245,240,.85)" }}>{e}</li>)}</ul>
             {isExternalBooking ? (
               <BookButton className="btn btn-lime">Pick a time</BookButton>
             ) : (

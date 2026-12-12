@@ -19,7 +19,7 @@ export const metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport = { themeColor: "#f4f2ec" };
+export const viewport = { themeColor: "#f7f5f0" };
 
 const personSchema = {
   "@context": "https://schema.org",

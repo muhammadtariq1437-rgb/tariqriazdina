@@ -4,7 +4,7 @@ import SpinBadge from "@/components/SpinBadge";
 import FinalCTA from "@/components/FinalCTA";
 import { site } from "@/lib/site";
 import { services, engagements } from "@/lib/services";
-import { caseStudies, problems, story, skills, process, engines, testimonials } from "@/lib/content";
+import { caseStudies, problems, story, skills, process, engines, testimonials, comparison, homeFaqs } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -126,7 +126,7 @@ export default function Home() {
           <div className="s-head">
             <div>
               <span className="eyebrow" data-reveal>Selected client results</span>
-              <h2 className="h-1" data-reveal>Different industries. <span className="serif" style={{ color: "var(--lime)" }}>Same method.</span></h2>
+              <h2 className="h-1" data-reveal>Different industries. <span className="serif" style={{ color: "var(--accent)" }}>Same method.</span></h2>
             </div>
             <Link href="/case-studies" className="btn btn-light btn-sm">All case studies ↗</Link>
           </div>
@@ -173,7 +173,7 @@ export default function Home() {
         <div className="wrap engines">
           <div>
             <span className="eyebrow" data-reveal>Search has changed</span>
-            <h2 className="h-1" data-reveal style={{ marginTop: 18 }}>Your buyers don’t just Google anymore. <span className="serif" style={{ color: "var(--lime)" }}>They ask.</span></h2>
+            <h2 className="h-1" data-reveal style={{ marginTop: 18 }}>Your buyers don’t just Google anymore. <span className="serif" style={{ color: "var(--accent)" }}>They ask.</span></h2>
             <p className="lead" data-reveal style={{ marginTop: 22 }}>
               They ask ChatGPT, Perplexity and Google’s AI who to trust, and act on the shortlist. I make sure your name is on it,
               everywhere they search.
@@ -192,8 +192,30 @@ export default function Home() {
         </div>
       </section>
 
-      {/* HIRE ME */}
+      {/* COMPARISON */}
       <section className="section">
+        <div className="wrap">
+          <div className="s-head">
+            <div>
+              <span className="eyebrow" data-reveal>Why clients switch</span>
+              <h2 className="h-1" data-reveal>Agencies sell activity. <span className="serif">I sell outcomes.</span></h2>
+            </div>
+            <p className="lead" data-reveal>If your last SEO partner left you with reports instead of revenue, here’s what changes.</p>
+          </div>
+          <div className="compare" data-reveal>
+            <div className="compare-head"><span>The typical agency</span><span>Working with {site.firstName}</span></div>
+            {comparison.map((c) => (
+              <div className="compare-row" key={c.me}>
+                <div className="them">{c.them}</div>
+                <div className="me">{c.me}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* HIRE ME */}
+      <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="s-head">
             <div>
@@ -220,7 +242,7 @@ export default function Home() {
       {/* PROCESS */}
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <h2 className="h-2" data-reveal style={{ marginBottom: 50, textAlign: "center" }}>How a consultation <span className="serif">turns into growth</span></h2>
+          <h2 className="h-2" data-reveal style={{ marginBottom: 50, textAlign: "center" }}>From a 30-minute call <span className="serif">to compounding growth</span></h2>
           <div className="steps">
             {process.map((p, i) => (
               <div className="step" key={p.title} data-reveal style={{ "--d": `${i * 0.08}s` }}>
@@ -246,6 +268,22 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      {/* FAQ */}
+      <section className="section" style={{ paddingTop: 0 }}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: homeFaqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) }} />
+        <div className="wrap two-col">
+          <div>
+            <span className="eyebrow" data-reveal>FAQ</span>
+            <h2 className="h-1" data-reveal style={{ marginTop: 18 }}>Straight answers, <span className="serif">no jargon.</span></h2>
+            <p className="lead" data-reveal style={{ marginTop: 18 }}>The questions business owners ask me most. Have a different one? Ask it on a free call.</p>
+            <div style={{ marginTop: 28 }} data-reveal><BookButton className="btn btn-ghost" arrow={false}>Ask me directly ↗</BookButton></div>
+          </div>
+          <div className="faq" data-reveal>
+            {homeFaqs.map((f) => (<details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>))}
+          </div>
+        </div>
+      </section>
 
       <FinalCTA />
     </>

@@ -37,7 +37,7 @@ export default function About() {
           <div className="hero-visual" data-reveal>
             <div className="portrait">
               <div className="portrait-inner">
-                {site.photo ? <img src={site.photo} alt={site.name} /> : <div className="portrait-ph">TR</div>}
+                {(site.photoAbout || site.photo) ? <img src={site.photoAbout || site.photo} alt={site.name} /> : <div className="portrait-ph">TR</div>}
               </div>
               <SpinBadge text="INTERNATIONAL • SEO • CONSULTANT • " />
             </div>

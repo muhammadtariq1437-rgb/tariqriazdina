@@ -68,7 +68,7 @@ export default async function ServicePage({ params }) {
       <section className="panel dark section">
         <div className="wrap">
           <span className="eyebrow" data-reveal>The outcome</span>
-          <h2 className="h-2" data-reveal style={{ margin: "18px 0 44px" }}>What changes <span className="serif" style={{ color: "var(--lime)" }}>for your business</span></h2>
+          <h2 className="h-2" data-reveal style={{ margin: "18px 0 44px" }}>What changes <span className="serif" style={{ color: "var(--accent)" }}>for your business</span></h2>
           <div className="outcomes">
             {s.outcomes.map((o, i) => (
               <div className="outcome" key={o} data-reveal style={{ "--d": `${i * 0.08}s` }}>
