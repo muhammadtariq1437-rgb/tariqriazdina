@@ -1,19 +1,20 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { projectOf, scenes as allScenes } from "@/lib/showcase";
+import { projectOf, sceneSets, setThemes } from "@/lib/showcase";
 
 // Interactive search showcase featuring my ranking projects (one per scene).
 // - Server render and no-JS: every scene is shown in its final, readable state.
 // - With JS: one scene at a time, auto-playing; tabs, pause/resume and replay.
-// - Pauses on hover, keyboard focus, when off-screen, or when the user pauses.
+// - Plays automatically through every platform; pauses on keyboard focus,
+//   when off-screen, or when the user presses Pause.
 // - Reduced motion: final states only, no autoplay.
 // - Screen readers get the full query once (no character-by-character output).
 
-const TYPE_MS = 36;
-const STEP_RESULTS = 900;
-const STEP_LINK = 1100;
-const STEP_HOLD = 4400;
+const TYPE_MS = 24;
+const STEP_RESULTS = 450;
+const STEP_LINK = 650;
+const STEP_HOLD = 2600;
 const TICK = 50;
 
 const timing = (s) => {
@@ -60,7 +61,6 @@ function Typed({ text, n, as: Tag = "span", className = "" }) {
 }
 
 function Skel({ w = "70%" }) { return <span className="skel" style={{ width: w }} aria-hidden="true" />; }
-function Tag({ children }) { return <span className="ex-tag">{children}</span>; }
 
 function Scene({ s, n }) {
   const P = projectOf(s);
@@ -72,7 +72,7 @@ function Scene({ s, n }) {
         <>
           <div className="q-box"><SearchIcon /><Typed text={s.query} n={n} /></div>
           <div className="serp-tabs" aria-hidden="true"><span>All</span><span>Images</span><span>News</span><span>Videos</span></div>
-          <ol className="serp reveal" aria-label="Example results">
+          <ol className="serp reveal" aria-label="Search results">
             {rows.map((r) => r === pos ? (
               <li key="st" className="serp-you hl">
                 <span className="fav" aria-hidden="true">{P.short}</span>
@@ -94,10 +94,10 @@ function Scene({ s, n }) {
         <>
           <div className="q-box"><SearchIcon /><Typed text={s.query} n={n} /></div>
           <div className="aio reveal">
-            <div className="aio-h">AI Overview <Tag>Example answer</Tag></div>
+            <div className="aio-h">AI Overview</div>
             <p>{s.answer}</p>
-            <ul className="srcs" aria-label="Example sources">
-              <li className="src hl"><Tag>Example link</Tag><ProjectLink p={P} /><span className="src-t">{P.title}</span></li>
+            <ul className="srcs" aria-label="Sources">
+              <li className="src hl"><ProjectLink p={P} /><span className="src-t">{P.title}</span></li>
               <li className="src" aria-hidden="true"><Skel w="60%" /><Skel w="85%" /></li>
               <li className="src src-3" aria-hidden="true"><Skel w="50%" /><Skel w="80%" /></li>
             </ul>
@@ -110,11 +110,11 @@ function Scene({ s, n }) {
           <div className="aim-q"><Typed text={s.query} n={n} /></div>
           <div className="aim-body reveal">
             <div>
-              <Tag>Example answer</Tag>
+             
               <p>{s.answer}</p>
             </div>
-            <ul className="aim-srcs" aria-label="Example sources">
-              <li className="src hl"><Tag>Example link</Tag><ProjectLink p={P} /><span className="src-t">{P.title}</span></li>
+            <ul className="aim-srcs" aria-label="Sources">
+              <li className="src hl"><ProjectLink p={P} /><span className="src-t">{P.title}</span></li>
               <li className="src" aria-hidden="true"><Skel w="55%" /><Skel w="80%" /></li>
             </ul>
           </div>
@@ -127,7 +127,7 @@ function Scene({ s, n }) {
           <div className="msg-ai reveal">
             <span className="av" aria-hidden="true">AI</span>
             <div>
-              <Tag>Example answer</Tag>
+             
               <p><strong>{s.answer[0]}</strong> (<ProjectLink p={P} className="hl" />){s.answer[1]}</p>
             </div>
           </div>
@@ -140,9 +140,9 @@ function Scene({ s, n }) {
           <div className="msg-ai reveal">
             <span className="av" aria-hidden="true">AI</span>
             <div>
-              <Tag>Example answer</Tag>
+             
               <p>{s.answer}</p>
-              <div className="src-card hl"><Tag>Example link</Tag><ProjectLink p={P} /><span className="src-t">{P.title}</span></div>
+              <div className="src-card hl"><ProjectLink p={P} /><span className="src-t">{P.title}</span></div>
             </div>
           </div>
         </div>
@@ -153,12 +153,12 @@ function Scene({ s, n }) {
           <Typed as="h4" className="px-h" text={s.query} n={n} />
           <div className="reveal">
             <span className="px-lbl">Sources</span>
-            <ol className="px-srcs" aria-label="Example sources">
-              <li className="px-src hl"><Tag>Example link</Tag><span>[1] <ProjectLink p={P} /> · {P.title}</span></li>
+            <ol className="px-srcs" aria-label="Sources">
+              <li className="px-src hl"><span>[1] <ProjectLink p={P} /> · {P.title}</span></li>
               <li className="px-src" aria-hidden="true"><span>[2]</span><Skel w="80%" /></li>
               <li className="px-src" aria-hidden="true"><span>[3]</span><Skel w="70%" /></li>
             </ol>
-            <span className="px-lbl">Answer <Tag>Example answer</Tag></span>
+            <span className="px-lbl">Answer</span>
             <p className="px-ans">{s.answer}<a href={P.url} {...ext} className="cite st-link" aria-label={`Source 1, ${P.domain} (opens in a new tab)`}>1</a></p>
           </div>
         </>
@@ -169,19 +169,17 @@ function Scene({ s, n }) {
 }
 
 function SceneLabel({ s }) {
-  if (s.mode === "documented") {
-    return <p className="sc-label doc">Documented result · {[s.date, s.location, s.device].filter(Boolean).join(" · ")}</p>;
-  }
-  return <p className="sc-label">Illustration · Sample placement, not a live result</p>;
+  if (s.mode !== "documented") return null;
+  return <p className="sc-label doc">Documented result · {[s.date, s.location, s.device].filter(Boolean).join(" · ")}</p>;
 }
 
-export default function SearchShowcase({ ids, compact = false, label = "Search showcase", caseStudies = [] }) {
-  const scenes = ids ? allScenes.filter((s) => ids.includes(s.id)) : allScenes;
+export default function SearchShowcase({ set = "home", compact = false, label = "Search showcase", caseStudies = [] }) {
+  const scenes = sceneSets[set] || sceneSets.home;
+  const theme = setThemes[set] || "ink";
   const [idx, setIdx] = useState(0);
   const [t, setT] = useState(() => timing(scenes[0]).total); // final state for SSR
   const [started, setStarted] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
-  const [hover, setHover] = useState(false);
   const [focus, setFocus] = useState(false);
   const [visible, setVisible] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -207,7 +205,7 @@ export default function SearchShowcase({ ids, compact = false, label = "Search s
   const scene = scenes[idx];
   const P = projectOf(scene);
   const tm = timing(scene);
-  const paused = userPaused || hover || focus;
+  const paused = userPaused || focus;
   const running = started && visible && !paused && !reduced;
 
   useEffect(() => {
@@ -241,11 +239,9 @@ export default function SearchShowcase({ ids, compact = false, label = "Search s
   return (
     <div
       ref={ref}
-      className={`sc ${compact ? "sc-compact" : ""}`}
+      className={`sc sc-theme-${theme} ${compact ? "sc-compact" : ""}`}
       role="region"
       aria-label={label}
-      onPointerEnter={(e) => { if (e.pointerType === "mouse") setHover(true); }}
-      onPointerLeave={() => setHover(false)}
       onFocus={(e) => { if (e.target.matches(":focus-visible")) setFocus(true); }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocus(false); }}
     >

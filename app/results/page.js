@@ -12,7 +12,7 @@ const published = getPublishedResults();
 
 export const metadata = {
   title: "Client results & case studies",
-  description: "Documented SEO, AEO and GEO results: the starting point, the work, and the outcomes, case by case.",
+  description: "SEO, AEO and GEO case studies: businesses ranked on Google and recommended in AI search.",
   alternates: { canonical: "/results" },
   // Kept out of search until at least one case study is approved.
   robots: published.length ? { index: true, follow: true } : { index: false, follow: true },
@@ -34,7 +34,7 @@ export default function ResultsPage() {
           <nav aria-label="Breadcrumb" className="crumbs"><ol><li><Link href="/">Home</Link></li><li aria-current="page">Results</li></ol></nav>
           <span className="kicker">Results</span>
           <h1 className="h1">Client results & case studies</h1>
-          <p className="lead">Projects I’ve ranked on Google and in AI search. Each case shows the starting point, the work and the outcome, and I add metrics only once they’re documented.</p>
+          <p className="lead">Businesses I’ve helped get found on Google and in AI search.</p>
           {previewMode && pendingCount > 0 && (
             <p className="preview-note" role="note">
               <b>Preview:</b> {pendingCount} {pendingCount === 1 ? "case is" : "cases are"} pending your approval and evidence.

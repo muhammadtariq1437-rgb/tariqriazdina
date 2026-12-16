@@ -107,10 +107,10 @@ export default async function ServicePage({ params }) {
               <span className="kicker" data-reveal><b>02</b> In practice</span>
               <h2 className="h2" data-reveal>{p.showcaseTitle}</h2>
             </div>
-            <p className="lead" data-reveal>Examples built with my ranking projects. Each site’s domain, title and description are copied from the live site.</p>
+            <p className="lead" data-reveal>Real questions buyers ask, and how ST Revolution, MindWorx Hypnosis and Mazzamuto Construction show up.</p>
           </div>
-          <SearchShowcase ids={p.scenes} label={`${p.name} example: my ranking projects`} caseStudies={caseSlugs} />
-          <p className="console-note">These are illustrations of sample placements, not live results. No platform endorses this site.</p>
+          <SearchShowcase set={p.slug} label={`${p.name} in action`} caseStudies={caseSlugs} />
+          <p className="console-note">Recreated search examples using each site’s live title and description.</p>
         </div>
       </section>
 
@@ -142,7 +142,7 @@ export default async function ServicePage({ params }) {
                 <span className="kicker" data-reveal><b>04</b> Projects</span>
                 <h2 className="h2" data-reveal>Projects I’ve <em>ranked.</em></h2>
               </div>
-              <p className="lead" data-reveal>Real businesses, with their live websites. Metrics are added to each case study once they are documented.</p>
+              <p className="lead" data-reveal>Real businesses, found first on Google and in AI search.</p>
             </div>
             <div className="rgrid">{projects.map((r) => <ResultCard key={r.slug} r={r} />)}</div>
           </div>

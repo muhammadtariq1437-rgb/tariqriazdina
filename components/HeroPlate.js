@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { projectOf, scenes } from "@/lib/showcase";
 
 // Small rotating panel under the portrait: where my ranking projects appear in the
-// search showcase. Illustrations only, labelled as such. Pausable.
+// search showcase. Pausable.
 export default function HeroPlate() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -12,7 +12,7 @@ export default function HeroPlate() {
   useEffect(() => { setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
   useEffect(() => {
     if (reduced || paused || hold) return;
-    const id = setInterval(() => setI((n) => (n + 1) % scenes.length), 3200);
+    const id = setInterval(() => setI((n) => (n + 1) % scenes.length), 2600);
     return () => clearInterval(id);
   }, [reduced, paused, hold]);
   const s = scenes[i];
@@ -24,7 +24,6 @@ export default function HeroPlate() {
       onFocus={(e) => { if (e.target.matches(":focus-visible")) setHold(true); }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHold(false); }}
     >
-      <p className="plate-label">Illustration · Sample placement, not a live result</p>
       <div className="plate-row">
         <div className="plate-stage">
           {scenes.map((sc, k) => (

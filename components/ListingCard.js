@@ -7,7 +7,6 @@ export default function ListingCard({ r }) {
   const short = r.client.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   return (
     <figure className="listing">
-      <figcaption className="listing-cap">The site’s live title and meta description</figcaption>
       <div className="listing-card">
         <span className="fav" aria-hidden="true">{short}</span>
         <div>

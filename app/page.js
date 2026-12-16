@@ -3,6 +3,7 @@ import Image from "next/image";
 import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/FinalCTA";
 import HeroPlate from "@/components/HeroPlate";
+import Industries from "@/components/Industries";
 import SearchShowcase from "@/components/SearchShowcase";
 import ResultCard from "@/components/ResultCard";
 import { site } from "@/lib/site";
@@ -35,11 +36,12 @@ export default function Home() {
           <div>
             <span className="kicker">Search & AI visibility strategist</span>
             <h1 className="display">
-              Found first on Google.<br className="br-d" /> <em>Recommended first</em><br className="br-d" /> by AI.
+              Be the business Google ranks first <em>and AI recommends.</em>
             </h1>
             <p className="lead">
-              I help clinics, law firms, real estate and home-service businesses win the searches that bring customers,
-              on Google, in Maps, and inside ChatGPT, Perplexity, Gemini and AI Overviews.
+              I help businesses of every kind, from clinics and health and wellness brands to law firms, real estate and
+              home services, win the searches that bring customers: on Google, in Maps and inside ChatGPT, Gemini,
+              Perplexity and AI Overviews.
             </p>
             <div className="btn-row">
               <BookButton className="btn">Book a strategy call</BookButton>
@@ -69,13 +71,13 @@ export default function Home() {
               <h2 className="h2" data-reveal>Your business, at the top of <em>every answer.</em></h2>
             </div>
             <p className="lead" data-reveal>
-              Buyers search on Google and ask AI for a shortlist. Here is how that looks for three of my ranking projects,
-              ST Revolution, MindWorx Hypnosis and Mazzamuto Construction, across six platforms.
+              Buyers search on Google and ask AI for a shortlist. Watch ST Revolution, MindWorx Hypnosis and Mazzamuto
+              Construction show up across six platforms.
             </p>
           </div>
           <SearchShowcase label="Search showcase: my ranking projects across six platforms" caseStudies={caseSlugs} />
           <p className="console-note">
-            These are illustrations of sample placements, not live results. Each site’s domain, title and description are copied from the live site. No platform endorses this site.
+            Recreated search examples using each site’s live title and description.
             <Link href="/services" className="text-link">How I make it happen <span className="arr" aria-hidden="true">→</span></Link>
           </p>
         </div>
@@ -87,9 +89,9 @@ export default function Home() {
           <div className="s-head">
             <div>
               <span className="kicker" data-reveal><b>02</b> Client results</span>
-              <h2 className="h2" data-reveal>Documented results, <em>case by case.</em></h2>
+              <h2 className="h2" data-reveal>Real businesses, <em>found first.</em></h2>
             </div>
-            <p className="lead" data-reveal>Documented outcomes, with the starting point, the work and the source behind every number.</p>
+            <p className="lead" data-reveal>Projects I’ve ranked on Google and in AI search, from a digital agency to a hypnotherapist and a California contractor.</p>
           </div>
           {homeResults.length > 0 ? (
             <div className="rgrid">{homeResults.map((r) => <ResultCard key={r.slug} r={r} />)}</div>
@@ -113,7 +115,7 @@ export default function Home() {
               <span className="kicker" data-reveal><b>03</b> What I do</span>
               <h2 className="h2" data-reveal>Three ways I grow <em>your pipeline.</em></h2>
             </div>
-            <p className="lead" data-reveal>Seven services in three focused pillars. Start with one, or let me lead all three.</p>
+            <p className="lead" data-reveal>Pick the outcome you need most, or let me lead all three. Every engagement starts with a free strategy call.</p>
           </div>
           <div className="pillars">
             {pillars.map((p, k) => (
@@ -121,11 +123,13 @@ export default function Home() {
                 <span className="num">0{k + 1} · {p.label}</span>
                 <h3 className="h3">{p.title}</h3>
                 <p>{p.text}</p>
-                <ul>
-                  {services.filter((s) => s.pillar === p.id).map((s) => (
-                    <li key={s.slug}><Link href={`/services#${s.slug}`}>{s.name}<span className="arr">→</span></Link></li>
+                <ul className="pillar-out">{p.outcomes.map((o) => <li key={o}>{o}</li>)}</ul>
+                <div className="pillar-cta">
+                  {p.ctas?.map((c, i) => (
+                    <Link key={c.href} href={c.href} className={`btn ${i ? "btn-line" : ""} btn-sm`}>{c.label} <span className="arr" aria-hidden="true">→</span></Link>
                   ))}
-                </ul>
+                  {p.book && <BookButton className="btn btn-sm">{p.book}</BookButton>}
+                </div>
               </div>
             ))}
           </div>
@@ -183,14 +187,16 @@ export default function Home() {
       </section>
 
       {/* ── Industries ── */}
-      <section className="section-sm">
+      <section className="section paper">
         <div className="wrap">
-          <span className="kicker" data-reveal><b>06</b> Industries</span>
-          <p className="ind-list" data-reveal>
-            {site.industries.map((n, k) => (
-              <span key={n}>{n}{k < site.industries.length - 1 && <i> / </i>}</span>
-            ))}
-          </p>
+          <div className="s-head">
+            <div>
+              <span className="kicker" data-reveal><b>06</b> Industries</span>
+              <h2 className="h2" data-reveal>Built for businesses where <em>every enquiry counts.</em></h2>
+            </div>
+            <p className="lead" data-reveal>I work with businesses of every kind. These are the markets I know best.</p>
+          </div>
+          <Industries />
         </div>
       </section>
 

@@ -50,7 +50,7 @@ export default async function CasePage({ params }) {
   const pending = r.status !== "approved";
   const svc = (r.services || []).map(getService).filter(Boolean);
   const facts = [
-    ["Client", r.client],
+    ["Business", r.client],
     ["Industry", r.industry !== r.client ? r.industry : null],
     ["Market", r.geography],
     ["Timeline", r.dates?.start && r.dates?.end ? `${r.dates.start} – ${r.dates.end}` : r.dates?.months ? `${r.dates.months} months` : null],
@@ -110,16 +110,8 @@ export default async function CasePage({ params }) {
 
         {r.listing && (
           <section>
-            <h2 className="h3">How the site presents itself in search</h2>
-            <p>The title and meta description below are copied exactly from the live site. Google can choose to show different text.</p>
+            <h2 className="h3">How it appears in search</h2>
             <ListingCard r={r} />
-          </section>
-        )}
-
-        {!r.metrics?.length && !r.outcomes?.length && (
-          <section>
-            <h2 className="h3">Results</h2>
-            <p>I’m documenting dated rankings, traffic and enquiry figures for this project. They will appear here once they are verified with their sources.</p>
           </section>
         )}
 

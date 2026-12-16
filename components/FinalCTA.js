@@ -10,7 +10,7 @@ export default function FinalCTA({
 }) {
   return (
     <section className="cta-band">
-      <div className="mark-bg" aria-hidden="true"><Mark variant="white" height={340} /></div>
+      <div className="mark-bg" aria-hidden="true"><Mark variant="white" height={260} /></div>
       <div className="wrap">
         <div className="cta-inner">
           <span className="kicker" data-reveal>{kicker}</span>
