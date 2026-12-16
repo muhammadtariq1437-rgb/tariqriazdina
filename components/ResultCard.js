@@ -15,6 +15,7 @@ export default function ResultCard({ r, headingLevel = 3 }) {
         </p>
       )}
       <H className="rcard-h">{r.client}</H>
+      {r.url && <p className="rcard-d">{r.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</p>}
       <p className="rcard-meta">{[r.industry !== r.client ? r.industry : null, r.geography, when].filter(Boolean).join(" · ")}</p>
       {r.summary && <p className="rcard-s">{r.summary}</p>}
       <Link href={`/results/${r.slug}`} className="card-link">

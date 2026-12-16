@@ -9,7 +9,6 @@ import { site } from "@/lib/site";
 import { pillars, services } from "@/lib/services";
 import { process, faqs } from "@/lib/content";
 import { getVisibleResults, toPublic } from "@/lib/results";
-import { project } from "@/lib/showcase";
 
 export const metadata = {
   title: { absolute: `${site.name} | SEO, AEO & GEO Consultant` },
@@ -25,6 +24,7 @@ const faqSchema = {
 
 export default function Home() {
   const homeResults = getVisibleResults().slice(0, 3).map(toPublic);
+  const caseSlugs = getVisibleResults().map((r) => r.slug);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -69,13 +69,13 @@ export default function Home() {
               <h2 className="h2" data-reveal>Your business, at the top of <em>every answer.</em></h2>
             </div>
             <p className="lead" data-reveal>
-              Buyers search on Google and ask AI for a shortlist. Here is how that looks for {project.name}, my featured
-              ranking project, across six platforms.
+              Buyers search on Google and ask AI for a shortlist. Here is how that looks for three of my ranking projects,
+              ST Revolution, MindWorx Hypnosis and Mazzamuto Construction, across six platforms.
             </p>
           </div>
-          <SearchShowcase label={`Search showcase: ${project.name} across six platforms`} />
+          <SearchShowcase label="Search showcase: my ranking projects across six platforms" caseStudies={caseSlugs} />
           <p className="console-note">
-            These are illustrations of sample placements, not live results. No platform endorses this site.
+            These are illustrations of sample placements, not live results. Each site’s domain, title and description are copied from the live site. No platform endorses this site.
             <Link href="/services" className="text-link">How I make it happen <span className="arr" aria-hidden="true">→</span></Link>
           </p>
         </div>

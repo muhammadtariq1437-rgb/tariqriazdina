@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import BookButton from "@/components/BookButton";
 import EvidenceGallery from "@/components/EvidenceGallery";
+import ListingCard from "@/components/ListingCard";
 import { getResult, getVisibleResults, toPublic } from "@/lib/results";
 import { getService } from "@/lib/services";
 import { site } from "@/lib/site";
@@ -54,6 +55,7 @@ export default async function CasePage({ params }) {
     ["Market", r.geography],
     ["Timeline", r.dates?.start && r.dates?.end ? `${r.dates.start} – ${r.dates.end}` : r.dates?.months ? `${r.dates.months} months` : null],
     ["My role", r.contribution],
+    ["Website", r.url ? <a href={r.url} className="card-link" target="_blank" rel="noopener noreferrer">{r.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}<span className="sr-only"> (opens in a new tab)</span></a> : null],
   ].filter(([, v]) => v);
 
   const schema = [
@@ -90,10 +92,11 @@ export default async function CasePage({ params }) {
           <h1 className="h1">{r.client}</h1>
           {r.headline?.value && <p className="feat-n"><span>{r.headline.value}</span> {r.headline.label}{r.dates?.months ? ` · ${r.dates.months} months` : ""}</p>}
           {r.summary && <p className="lead">{r.summary}</p>}
+          {r.disclosure && <p className="disclosure">{r.disclosure}</p>}
           {facts.length > 0 && (
             <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           )}
-          {svc.length > 0 && <p className="muted" style={{ marginTop: 16 }}>Services: {svc.map((s, i) => <span key={s.slug}>{i ? ", " : ""}<Link href={`/services#${s.slug}`} className="card-link">{s.name}</Link></span>)}</p>}
+          {svc.length > 0 && <p className="muted" style={{ marginTop: 16 }}>Services: {svc.map((s, i) => <span key={s.slug}>{i ? ", " : ""}<Link href={s.page || `/services#${s.slug}`} className="card-link">{s.name}</Link></span>)}</p>}
         </div>
       </section>
 
@@ -103,6 +106,21 @@ export default async function CasePage({ params }) {
             <b>Preview: needed before this case can be published</b>
             <ul>{r.missing.map((m) => <li key={m}>{m}</li>)}</ul>
           </div>
+        )}
+
+        {r.listing && (
+          <section>
+            <h2 className="h3">How the site presents itself in search</h2>
+            <p>The title and meta description below are copied exactly from the live site. Google can choose to show different text.</p>
+            <ListingCard r={r} />
+          </section>
+        )}
+
+        {!r.metrics?.length && !r.outcomes?.length && (
+          <section>
+            <h2 className="h3">Results</h2>
+            <p>I’m documenting dated rankings, traffic and enquiry figures for this project. They will appear here once they are verified with their sources.</p>
+          </section>
         )}
 
         {r.goal && <section><h2 className="h3">What the business wanted</h2><p>{r.goal}</p></section>}

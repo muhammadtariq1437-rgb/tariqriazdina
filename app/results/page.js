@@ -3,6 +3,7 @@ import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/FinalCTA";
 import ResultsGrid from "@/components/ResultsGrid";
 import EvidenceGallery from "@/components/EvidenceGallery";
+import ListingCard from "@/components/ListingCard";
 import { getPublishedResults, getVisibleResults, previewMode, toPublic } from "@/lib/results";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
@@ -33,7 +34,7 @@ export default function ResultsPage() {
           <nav aria-label="Breadcrumb" className="crumbs"><ol><li><Link href="/">Home</Link></li><li aria-current="page">Results</li></ol></nav>
           <span className="kicker">Results</span>
           <h1 className="h1">Client results & case studies</h1>
-          <p className="lead">The starting point, the work and the outcome, documented case by case.</p>
+          <p className="lead">Projects I’ve ranked on Google and in AI search. Each case shows the starting point, the work and the outcome, and I add metrics only once they’re documented.</p>
           {previewMode && pendingCount > 0 && (
             <p className="preview-note" role="note">
               <b>Preview:</b> {pendingCount} {pendingCount === 1 ? "case is" : "cases are"} pending your approval and evidence.
@@ -65,7 +66,8 @@ export default function ResultsPage() {
                   {featured.headline?.value && <p className="feat-n"><span>{featured.headline.value}</span> {featured.headline.label}</p>}
                   {featured.summary && <p className="lead">{featured.summary}</p>}
                   {featured.challenge && <p>{featured.challenge}</p>}
-                  {featured.missing?.length > 0 && (
+                  {featured.disclosure && <p className="disclosure">{featured.disclosure}</p>}
+                  {featured.status !== "approved" && featured.missing?.length > 0 && (
                     <div className="needs"><b>Needed before this can be published</b><ul>{featured.missing.map((m) => <li key={m}>{m}</li>)}</ul></div>
                   )}
                   <div className="btn-row">
@@ -73,7 +75,7 @@ export default function ResultsPage() {
                     {featured.url && <a href={featured.url} className="card-link" target="_blank" rel="noopener noreferrer">{featured.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}<span className="sr-only"> (opens in a new tab)</span></a>}
                   </div>
                 </div>
-                {featured.evidence?.length > 0 && <div className="feat-ev"><EvidenceGallery items={featured.evidence.slice(0, 1)} /></div>}
+                {featured.evidence?.length > 0 ? <div className="feat-ev"><EvidenceGallery items={featured.evidence.slice(0, 1)} /></div> : <ListingCard r={featured} />}
               </div>
             </section>
           )}

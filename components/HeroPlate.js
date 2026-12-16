@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
-import { project, scenes } from "@/lib/showcase";
+import { projectOf, scenes } from "@/lib/showcase";
 
-// Small rotating panel under the portrait: where ST Revolution is shown in the
+// Small rotating panel under the portrait: where my ranking projects appear in the
 // search showcase. Illustrations only, labelled as such. Pausable.
 export default function HeroPlate() {
   const [i, setI] = useState(0);
@@ -30,7 +30,7 @@ export default function HeroPlate() {
           {scenes.map((sc, k) => (
             <div key={sc.id} className={`plate-item ${k === i ? "on" : ""}`} aria-hidden={k !== i}>
               <b>{sc.tab}</b>
-              <span>{project.name} shown first · <a href={project.url} target="_blank" rel="noopener noreferrer" className="st-link" tabIndex={k === i ? 0 : -1}>{project.domain}<span className="sr-only"> (opens in a new tab)</span></a></span>
+              <span>{projectOf(sc).name} · <a href={projectOf(sc).url} target="_blank" rel="noopener noreferrer" className="st-link" tabIndex={k === i ? 0 : -1}>{projectOf(sc).domain}<span className="sr-only"> (opens in a new tab)</span></a></span>
             </div>
           ))}
         </div>

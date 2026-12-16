@@ -6,12 +6,15 @@ import ServiceVisual from "@/components/ServiceVisuals";
 import { site } from "@/lib/site";
 import { pillars, services, engagements } from "@/lib/services";
 import { getVisibleResults, toPublic } from "@/lib/results";
+import { servicePages } from "@/lib/servicePages";
 
 export const metadata = {
   title: "SEO, AEO & GEO Services",
   description: "Local SEO, international SEO, technical audits, Answer Engine Optimization, Generative Engine Optimization, SEO consulting and fractional SEO strategy, all in one place.",
   alternates: { canonical: "/services" },
 };
+
+const caseSlugs = getVisibleResults().map((r) => r.slug);
 
 const svcFaqs = [
   { q: "Where should I start?", a: "Most businesses start with a strategy call and an audit. It shows exactly where the biggest opportunities are, so every hour and every budget goes where it counts." },
@@ -65,6 +68,13 @@ export default function ServicesPage() {
             <BookButton className="btn">Book a strategy call</BookButton>
             <Link href="#hire" className="btn btn-line">Ways to hire me</Link>
           </div>
+          <nav className="svc-pillars" aria-label="Core services" data-reveal>
+            {servicePages.map((sp) => (
+              <Link key={sp.slug} href={`/services/${sp.slug}`} className="svc-pillar">
+                <b>{sp.name}</b><span>{sp.long}</span><i>Explore {sp.name}</i>
+              </Link>
+            ))}
+          </nav>
         </div>
       </section>
 
@@ -99,7 +109,7 @@ export default function ServicesPage() {
                       <BookButton className="btn">{s.cta}</BookButton>
                     </div>
                   </div>
-                  <div data-reveal><ServiceVisual slug={s.slug} /></div>
+                  <div data-reveal><ServiceVisual slug={s.slug} caseStudies={caseSlugs} /></div>
                 </article>
               );
             })}

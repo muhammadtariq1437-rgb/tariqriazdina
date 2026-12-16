@@ -167,8 +167,8 @@ const visuals = {
       foot="Delivered as one plan, ranked by impact."
     />
   ),
-  "answer-engine-optimization": () => <SearchShowcase ids={["aio", "aimode"]} compact label="AEO example: ST Revolution in Google AI answers" />,
-  "generative-engine-optimization": () => <SearchShowcase ids={["chatgpt", "gemini", "perplexity"]} compact label="GEO example: ST Revolution in AI assistants" />,
+  "answer-engine-optimization": ({ caseStudies }) => <SearchShowcase ids={["aio", "aimode"]} compact caseStudies={caseStudies} label="AEO example: my ranking projects in Google AI answers" />,
+  "generative-engine-optimization": ({ caseStudies }) => <SearchShowcase ids={["chatgpt", "gemini", "perplexity"]} compact caseStudies={caseStudies} label="GEO example: my ranking projects in AI assistants" />,
   "seo-consulting": () => (
     <Shell head="Concept · example roadmap" summary="Concept animation: SEO tasks re-ordered by impact into a 90-day roadmap." render={(p) => <RoadmapBody paused={p} />} />
   ),
@@ -189,7 +189,7 @@ const visuals = {
   ),
 };
 
-export default function ServiceVisual({ slug }) {
+export default function ServiceVisual({ slug, caseStudies = [] }) {
   const V = visuals[slug];
-  return V ? <V /> : null;
+  return V ? <V caseStudies={caseStudies} /> : null;
 }

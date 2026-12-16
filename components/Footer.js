@@ -30,6 +30,9 @@ export default function Footer() {
           <div>
             <h4>Explore</h4>
             <ul>
+              <li><Link href="/services/seo">SEO services</Link></li>
+              <li><Link href="/services/aeo">AEO services</Link></li>
+              <li><Link href="/services/geo">GEO services</Link></li>
               <li><Link href="/results">Client results</Link></li>
               <li><Link href="/about">About Tariq</Link></li>
               <li><Link href="/contact">Contact</Link></li>
