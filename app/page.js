@@ -1,246 +1,221 @@
 import Link from "next/link";
+import Image from "next/image";
 import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/FinalCTA";
-import HeroVisual from "@/components/HeroVisual";
+import HeroPlate from "@/components/HeroPlate";
+import PlatformConsole from "@/components/PlatformConsole";
+import CountUp from "@/components/CountUp";
 import { site } from "@/lib/site";
-import { services, engagements } from "@/lib/services";
-import { caseStudies, problems, story, skills, process, engines, testimonials, homeFaqs } from "@/lib/content";
+import { pillars, services } from "@/lib/services";
+import { results, process, faqs } from "@/lib/content";
+
+export const metadata = {
+  title: { absolute: `${site.name} | SEO, AEO & GEO Consultant` },
+  description: site.description,
+  alternates: { canonical: "/" },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
 
 export default function Home() {
   return (
     <>
-      {/* HERO */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+
+      {/* ── Hero ── */}
       <section className="hero">
         <div className="wrap hero-grid">
           <div>
-            <span className="kicker" data-reveal>{site.title}</span>
-            <h1 className="h-display" data-reveal style={{ "--d": ".08s" }}>
-              I make businesses <span className="mark">the answer</span> on Google and in&nbsp;AI.
+            <span className="kicker" data-reveal>Search & AI visibility strategist</span>
+            <h1 className="display lines" data-reveal>
+              <span><span>Found first on Google.</span></span>
+              <span><span><em>Recommended first</em></span></span>
+              <span><span>by AI.</span></span>
             </h1>
-            <p className="lead" data-reveal style={{ "--d": ".16s" }}>
-              I’m {site.firstName}, an SEO strategist with {site.stats.years} years of turning search into a business’s most
-              reliable source of customers. Now I make sure ChatGPT, Perplexity and Google’s AI recommend you too.
+            <p className="lead" data-reveal style={{ "--d": "150ms" }}>
+              I help clinics, law firms, real estate and home-service businesses win the searches that bring customers,
+              on Google, in Maps, and inside ChatGPT, Perplexity, Gemini and AI Overviews.
             </p>
-            <div className="btn-row" data-reveal style={{ "--d": ".24s" }}>
-              <BookButton className="btn">Book a free SEO consultation</BookButton>
-              <Link href="/case-studies" className="btn btn-ghost">See client results</Link>
+            <div className="btn-row" data-reveal style={{ "--d": "250ms" }}>
+              <BookButton className="btn">Book a strategy call</BookButton>
+              <Link href="#results" className="btn btn-line">See client results</Link>
+            </div>
+            <div className="hero-meta" data-reveal style={{ "--d": "350ms" }}>
+              <div><b>{site.stats.years}</b><span>years in search</span></div>
+              <div><b>{site.stats.industries}</b><span>industries served</span></div>
+              <div><b>{site.stats.countries}</b><span>countries</span></div>
             </div>
           </div>
-
-          <figure className="hero-visual" data-reveal style={{ "--d": ".2s" }}>
-            <HeroVisual />
-            <dl className="hero-stats">
-              <div><dt>{site.stats.years}</dt><dd>years in SEO</dd></div>
-              <div><dt>{site.stats.industries}</dt><dd>industries ranked</dd></div>
-              <div><dt>{site.stats.countries}</dt><dd>countries served</dd></div>
-            </dl>
+          <figure className="portrait" data-reveal style={{ "--d": "200ms" }}>
+            <div className="portrait-frame">
+              <Image src={site.photo} alt={`${site.name}, SEO, AEO and GEO consultant`} width={786} height={1085} priority sizes="(max-width: 900px) 90vw, 450px" />
+            </div>
+            <figcaption><HeroPlate /></figcaption>
           </figure>
         </div>
       </section>
 
-      {/* INDUSTRIES */}
-      <div className="wrap">
-        <div className="ranked" data-reveal>
-          <span className="ranked-label">Ranked in</span>
-          <ul>{site.industries.map((i) => <li key={i}>{i}</li>)}</ul>
-        </div>
-      </div>
-
-      {/* PROBLEMS */}
-      <section className="section">
+      {/* ── Platform console ── */}
+      <section className="dark console-sec" id="platforms">
         <div className="wrap">
           <div className="s-head">
             <div>
-              <span className="eyebrow" data-reveal>Your goals</span>
-              <h2 className="h-1" data-reveal>Most clients come to me with <span className="serif">one of these</span> goals.</h2>
+              <span className="kicker" data-reveal><b>01</b> Every place buyers ask</span>
+              <h2 className="h2" data-reveal>Your business, at the top of <em>every answer.</em></h2>
             </div>
-            <BookButton className="btn btn-ghost" arrow={false}>Talk to an SEO strategist</BookButton>
+            <p className="lead" data-reveal>
+              Buyers search on Google, scan the map, and ask AI for a shortlist. I build one strategy that puts you first
+              in all of them. Here’s how it looks.
+            </p>
           </div>
-          <div className="cards-3">
-            {problems.map((p, i) => (
-              <article key={i} className={`card problem ${[1, 3, 5].includes(i) ? "is-dark" : ""}`} data-reveal style={{ "--d": `${(i % 3) * 0.08}s` }}>
-                <span className="num">Goal {String(i + 1).padStart(2, "0")}</span>
-                <h3>{p.title}</h3>
-                <p>{p.body}</p>
+          <div data-reveal><PlatformConsole /></div>
+          <div className="console-note">
+            <span>Searches shown are illustrations. Every number is a real client result from that industry.</span>
+            <Link href="/services" className="text-link">How I make it happen <span className="arr">→</span></Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Results ── */}
+      <section className="section" id="results">
+        <div className="wrap">
+          <div className="s-head">
+            <div>
+              <span className="kicker" data-reveal><b>02</b> Client results</span>
+              <h2 className="h2" data-reveal>Growth you can see <em>in the numbers.</em></h2>
+            </div>
+            <p className="lead" data-reveal>Six businesses, five countries, one focus: more of the right customers from search.</p>
+          </div>
+          <div className="results">
+            {results.map((r, k) => (
+              <article key={r.industry} className="res" data-reveal style={{ "--d": `${(k % 3) * 90}ms`, "--p": r.months / 12 }}>
+                <div className="n"><CountUp to={r.metric.to} dec={r.metric.dec || 0} prefix={r.metric.prefix || ""} suffix={r.metric.suffix || ""} /></div>
+                <div className="what">{r.label}</div>
+                <div className="ind">{r.industry}<span>{r.country}</span></div>
+                <div className="timeline">
+                  <div className="track"><i /></div>
+                  <div className="lbls"><span>Start</span><span>{r.months} months</span></div>
+                </div>
               </article>
             ))}
           </div>
+          <div className="btn-row" style={{ marginTop: 48 }} data-reveal>
+            <BookButton className="btn">Get results like these</BookButton>
+            <span className="muted" style={{ fontSize: 15 }}>Full case details shared on our call.</span>
+          </div>
         </div>
       </section>
 
-      {/* STORY */}
-      <section className="panel section">
-        <div className="wrap story story-grid">
-          <div className="story-side">
-            <span className="eyebrow" data-reveal>The story</span>
-            <h2 className="h-1" data-reveal>Why I build SEO around <span className="serif">revenue.</span></h2>
-            <p className="lead" data-reveal>Search strategies measured where it matters: in leads, calls and growth.</p>
-            <div style={{ marginTop: 30 }} data-reveal>
-              <Link href="/about" className="btn btn-ghost">More about me</Link>
+      {/* ── Services ── */}
+      <section className="section sand">
+        <div className="wrap">
+          <div className="s-head">
+            <div>
+              <span className="kicker" data-reveal><b>03</b> What I do</span>
+              <h2 className="h2" data-reveal>Three ways I grow <em>your pipeline.</em></h2>
             </div>
+            <p className="lead" data-reveal>Seven services in three focused pillars. Start with one, or let me lead all three.</p>
           </div>
-          <figure className="story-photo" data-reveal>
-            {site.photoStory ? <img src={site.photoStory} alt={`${site.name} at work`} /> : <div className="photo-ph">Photo of Tariq</div>}
-          </figure>
-          {story.map((s, i) => (
-              <div className={`story-item si-${i + 1}`} key={i} data-reveal>
-                <div className="story-n">{String(i + 1).padStart(2, "0")}<small>{s.label}</small></div>
-                <div>
-                  <h3 className="h-3">{s.title}</h3>
-                  <p>{s.body}</p>
-                  {s.chips && <div className="chips">{skills.map((c) => <span key={c} className="chip">{c}</span>)}</div>}
-                </div>
+          <div className="pillars">
+            {pillars.map((p, k) => (
+              <div key={p.id} className="pillar" data-reveal style={{ "--d": `${k * 100}ms` }}>
+                <span className="num">0{k + 1} · {p.label}</span>
+                <h3 className="h3">{p.title}</h3>
+                <p>{p.text}</p>
+                <ul>
+                  {services.filter((s) => s.pillar === p.id).map((s) => (
+                    <li key={s.slug}><Link href={`/services#${s.slug}`}>{s.name}<span className="arr">→</span></Link></li>
+                  ))}
+                </ul>
               </div>
             ))}
-        </div>
-      </section>
-
-      {/* STATEMENT */}
-      <section className="section statement">
-        <div className="wrap">
-          <h2 data-reveal>
-            Rankings are a milestone.<br />
-            <span className="mark">Being the answer</span> <span className="muted">is the business.</span>
-          </h2>
-        </div>
-      </section>
-
-      {/* RESULTS */}
-      <section className="panel dark section" id="results">
-        <div className="wrap">
-          <div className="s-head">
-            <div>
-              <span className="eyebrow" data-reveal>Selected client results</span>
-              <h2 className="h-1" data-reveal>Different industries. <span className="serif">Same method.</span></h2>
-            </div>
-            <Link href="/case-studies" className="btn btn-light btn-sm">All case studies</Link>
-          </div>
-          <div className="results-grid">
-            {caseStudies.map((c, i) => (
-              <Link href="/case-studies" key={i} className={`result ${i === 0 || i === 4 ? "hl" : ""}`} data-reveal style={{ "--d": `${(i % 3) * 0.08}s` }}>
-                <div className="result-top"><span>{c.country} · {c.months} months</span><span className="result-circle">→</span></div>
-                <div>
-                  <div className="result-metric">{c.metric}</div>
-                  <div className="result-label">{c.label}</div>
-                  <div className="result-ind">{c.industry}</div>
-                </div>
-              </Link>
-            ))}
           </div>
         </div>
       </section>
 
-      {/* SERVICES */}
+      {/* ── About teaser ── */}
       <section className="section">
-        <div className="wrap">
-          <div className="s-head">
-            <div>
-              <span className="eyebrow" data-reveal>Services</span>
-              <h2 className="h-1" data-reveal>One strategist for every place <span className="serif">your buyers search.</span></h2>
-            </div>
-            <BookButton className="btn">Get your SEO strategy</BookButton>
+        <div className="wrap intro">
+          <div className="intro-img" data-reveal>
+            <Image src={site.photoAbout} alt={`Illustrated portrait of ${site.name}`} width={500} height={500} sizes="(max-width: 860px) 90vw, 420px" />
           </div>
-          <div className="svc-list">
-            {services.map((s, i) => (
-              <Link href={`/services/${s.slug}`} key={s.slug} className="svc-row" data-reveal>
-                <span className="n">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{s.name}</h3>
-                <p>{s.short}</p>
-                <span className="go">→</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* AI SEARCH */}
-      <section className="panel dark section">
-        <div className="wrap engines">
           <div>
-            <span className="eyebrow" data-reveal>Search has changed</span>
-            <h2 className="h-1" data-reveal style={{ marginTop: 18 }}>Your buyers are asking AI. <span className="serif">Let it name you.</span></h2>
-            <p className="lead" data-reveal style={{ marginTop: 22 }}>
-              They ask ChatGPT, Perplexity and Google’s AI who to trust, and act on the shortlist. I make sure your name is on it,
-              everywhere they search.
+            <span className="kicker" data-reveal><b>04</b> Who you’ll work with</span>
+            <h2 className="h2" data-reveal>Hi, I’m Tariq. <em>Your strategist,</em> start to finish.</h2>
+            <p data-reveal>
+              For {site.stats.years} years I’ve helped businesses turn search into their most reliable source of customers.
+              You work with me directly, from the first call to every monthly review.
             </p>
-            <div className="btn-row" style={{ marginTop: 30 }} data-reveal>
-              <BookButton className="btn btn-lime" href="/services/generative-engine-optimization">Check my AI visibility</BookButton>
+            <p data-reveal>
+              My focus is simple: the searches that bring buyers, the answers AI gives about your business, and the revenue
+              that follows.
+            </p>
+            <div className="sig" data-reveal>Tariq Riaz Dina</div>
+            <div className="btn-row" data-reveal>
+              <BookButton className="btn">Hire me as your strategist</BookButton>
+              <Link href="/about" className="btn btn-line">My story <span className="arr">→</span></Link>
             </div>
-          </div>
-          <div data-reveal>
-            <span className="eyebrow">Where your buyers search</span>
-            <ol className="engine-list">{engines.map((e) => <li key={e}>{e}</li>)}</ol>
           </div>
         </div>
       </section>
 
-      {/* HIRE ME */}
-      <section className="section">
+      {/* ── Process ── */}
+      <section className="section dark">
         <div className="wrap">
           <div className="s-head">
             <div>
-              <span className="eyebrow" data-reveal>Ways to work together</span>
-              <h2 className="h-1" data-reveal>Hire me the way <span className="serif">your business needs.</span></h2>
+              <span className="kicker" data-reveal><b>05</b> How it works</span>
+              <h2 className="h2" data-reveal>Your first <em>90 days,</em> mapped out.</h2>
             </div>
-            <p className="lead" data-reveal>Start with an audit, bring me in as a consultant, or make me your fractional SEO lead.</p>
+            <p className="lead" data-reveal>A clear plan from day one, with the highest-impact work shipped first and results reviewed every month.</p>
           </div>
-          <div className="hire-grid">
-            {engagements.map((e, i) => (
-              <div key={e.name} className={`hire ${e.featured ? "featured" : ""}`} data-reveal style={{ "--d": `${i * 0.08}s` }}>
-                <span className="tag">{e.tag}</span>
-                <h3>{e.name}</h3>
-                <div className="role">{e.role}</div>
-                <p className="desc">{e.desc}</p>
-                <ul>{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                <BookButton className={`btn ${e.featured ? "btn-lime" : ""}`}>{e.cta}</BookButton>
+          <div className="steps" data-reveal>
+            {process.map((s, k) => (
+              <div key={s.title} className="step" style={{ "--d": `${400 + k * 500}ms` }}>
+                <span className="when">{s.when}</span>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
               </div>
             ))}
+          </div>
+          <div className="btn-row" style={{ marginTop: 56 }} data-reveal>
+            <BookButton className="btn btn-light">Start with a strategy call</BookButton>
           </div>
         </div>
       </section>
 
-      {/* PROCESS */}
-      <section className="section" style={{ paddingTop: 0 }}>
+      {/* ── Industries ── */}
+      <section className="section-sm">
         <div className="wrap">
-          <h2 className="h-2" data-reveal style={{ marginBottom: 50, textAlign: "center" }}>From a 30-minute call <span className="serif">to compounding growth</span></h2>
-          <div className="steps">
-            {process.map((p, i) => (
-              <div className="step" key={p.title} data-reveal style={{ "--d": `${i * 0.08}s` }}>
-                <div className="dot">{String(i + 1).padStart(2, "0")}</div>
-                <h3>{p.title}</h3>
-                <p>{p.body}</p>
-              </div>
+          <span className="kicker" data-reveal><b>06</b> Industries</span>
+          <p className="ind-list" data-reveal>
+            {site.industries.map((n, k) => (
+              <span key={n}>{n}{k < site.industries.length - 1 && <i> / </i>}</span>
             ))}
-          </div>
+          </p>
         </div>
       </section>
 
-      {/* TESTIMONIAL (only shows when real quotes are added in lib/content.js) */}
-      {testimonials.length > 0 && (
-        <section className="section-sm">
-          <div className="wrap">
-            {testimonials.slice(0, 1).map((t) => (
-              <figure className="testi" key={t.name} data-reveal>
-                <blockquote>“{t.quote}”</blockquote>
-                <figcaption><b>{t.name}</b><div className="muted" style={{ fontSize: 14 }}>{t.role} · {t.country}</div></figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* FAQ */}
-      <section className="section" style={{ paddingTop: 0 }}>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: homeFaqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) }} />
-        <div className="wrap two-col">
+      {/* ── FAQ ── */}
+      <section className="section paper">
+        <div className="wrap faq-grid">
           <div>
-            <span className="eyebrow" data-reveal>FAQ</span>
-            <h2 className="h-1" data-reveal style={{ marginTop: 18 }}>Straight answers, <span className="serif">in plain English.</span></h2>
-            <p className="lead" data-reveal style={{ marginTop: 18 }}>The questions business owners ask me most. Have another one? I’d love to answer it on a free call.</p>
-            <div style={{ marginTop: 28 }} data-reveal><BookButton className="btn btn-ghost" arrow={false}>Ask me directly</BookButton></div>
+            <span className="kicker" data-reveal><b>07</b> Questions</span>
+            <h2 className="h2" data-reveal>Good questions, <em>straight answers.</em></h2>
+            <p className="lead" data-reveal style={{ marginTop: 20 }}>Anything else? Ask me directly on a call.</p>
+            <div data-reveal style={{ marginTop: 28 }}><BookButton className="btn">Ask me on a call</BookButton></div>
           </div>
           <div className="faq" data-reveal>
-            {homeFaqs.map((f) => (<details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>))}
+            {faqs.map((f, k) => (
+              <details key={f.q} open={k === 0}>
+                <summary>{f.q}<span className="pm" aria-hidden /></summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>

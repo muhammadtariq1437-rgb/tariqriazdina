@@ -23,15 +23,16 @@ export default function ContactForm() {
         <select name="service" defaultValue="Not sure yet">
           <option>Not sure yet</option>
           <option>Fractional SEO strategist</option>
-          <option>SEO consulting and strategy</option>
-          <option>SEO & AI visibility audit</option>
+          <option>SEO consulting & strategy</option>
+          <option>Technical SEO & AI visibility audit</option>
+          <option>Local SEO & Google Business Profile</option>
           <option>International SEO</option>
-          <option>Local SEO</option>
-          <option>AEO / GEO (AI search)</option>
+          <option>AEO (AI Overviews & snippets)</option>
+          <option>GEO (ChatGPT, Perplexity, Gemini)</option>
         </select>
       </label>
       <label>Tell me about your goals<textarea name="message" placeholder="Where are you now, and where do you want search to take you?" /></label>
-      <button className="btn" type="submit">Send enquiry <span className="arr" aria-hidden>→</span></button>
+      <button className="btn" type="submit">Send my enquiry <span className="arr" aria-hidden>→</span></button>
     </form>
   );
 }

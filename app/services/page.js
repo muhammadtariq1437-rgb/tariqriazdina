@@ -1,83 +1,150 @@
 import Link from "next/link";
 import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/FinalCTA";
-import { services, engagements } from "@/lib/services";
-import { process } from "@/lib/content";
+import ServiceNav from "@/components/ServiceNav";
+import ServiceVisual from "@/components/ServiceVisuals";
+import { site } from "@/lib/site";
+import { pillars, services, engagements } from "@/lib/services";
+import { results } from "@/lib/content";
 
 export const metadata = {
   title: "SEO, AEO & GEO Services",
-  description: "International SEO, SEO consulting, Answer Engine Optimization, Generative Engine Optimization, Local SEO, audits and fractional SEO strategy.",
+  description: "Local SEO, international SEO, technical audits, Answer Engine Optimization, Generative Engine Optimization, SEO consulting and fractional SEO strategy, all in one place.",
   alternates: { canonical: "/services" },
 };
 
+const svcFaqs = [
+  { q: "Where should I start?", a: "Most businesses start with a strategy call and an audit. It shows exactly where the biggest opportunities are, so every hour and every budget goes where it counts." },
+  { q: "Can I combine services?", a: "Yes. Most clients combine ranking work with AEO and GEO, because buyers move between Google, Maps and AI assistants. A fractional engagement covers all of it." },
+  { q: "Do you work alongside my team or agency?", a: "Yes. I often set the strategy and guide in-house teams, writers, developers or agencies, so the work they ship lines up with the plan." },
+  { q: "How do you report progress?", a: "Monthly, in plain English: leads, calls and revenue from search, alongside rankings, map visibility and AI share of voice." },
+];
+
+const schema = [
+  ...services.map((s) => ({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.name,
+    description: s.body,
+    url: `${site.url}/services#${s.slug}`,
+    provider: { "@type": "Person", name: site.name, url: site.url },
+    areaServed: ["US", "GB", "AE", "CA", "AU"],
+  })),
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: svcFaqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${site.url}/services` },
+    ],
+  },
+];
+
 export default function ServicesPage() {
+  let n = 0;
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <section className="page-hero">
         <div className="wrap">
-          <span className="eyebrow" data-reveal>Services</span>
-          <h1 className="h-display" data-reveal>Everything it takes to become <span className="mark">the answer.</span></h1>
-          <p className="lead" data-reveal>Seven services, one goal: more of the right buyers finding you on Google, in maps and in AI answers, in every market you sell in.</p>
-          <div className="btn-row" style={{ marginTop: 32 }} data-reveal>
-            <BookButton className="btn">Book a free SEO consultation</BookButton>
-            <Link href="#ways" className="btn btn-ghost">Ways to hire me</Link>
+          <span className="kicker" data-reveal>Services</span>
+          <h1 className="h1" data-reveal>Rank on Google. <em>Become the answer</em> in AI.</h1>
+          <p className="lead" data-reveal>
+            Seven services, three pillars, one goal: more of the right customers finding you on Google, in Maps and in the
+            AI assistants they trust.
+          </p>
+          <div className="btn-row" data-reveal>
+            <BookButton className="btn">Book a strategy call</BookButton>
+            <Link href="#hire" className="btn btn-line">Ways to hire me</Link>
           </div>
         </div>
       </section>
 
-      <section className="section-sm" style={{ paddingTop: 0 }}>
-        <div className="wrap svc-list">
-          {services.map((s, i) => (
-            <Link href={`/services/${s.slug}`} key={s.slug} className="svc-row" data-reveal>
-              <span className="n">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{s.name}</h3>
-              <p>{s.short}</p>
-              <span className="go">→</span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <ServiceNav />
 
-      <section className="section" id="ways">
+      {pillars.map((p, pk) => (
+        <section key={p.id} className={pk === 1 ? "paper" : ""}>
+          <div className="wrap">
+            <div className="pillar-head">
+              <span className="kicker" data-reveal><b>0{pk + 1}</b> {p.label}</span>
+              <h2 className="h2" data-reveal>{p.title}</h2>
+              <p className="lead" data-reveal>{p.text}</p>
+            </div>
+            {services.filter((s) => s.pillar === p.id).map((s) => {
+              n += 1;
+              const r = results[s.proof];
+              return (
+                <article key={s.slug} id={s.slug} className={`svc ${n % 2 === 0 ? "flip" : ""}`}>
+                  <div className="svc-copy">
+                    <span className="svc-n" data-reveal>Service {String(n).padStart(2, "0")}</span>
+                    <h3 className="svc-name" data-reveal>{s.name}</h3>
+                    <h2 className="h2" data-reveal>{s.headline}</h2>
+                    <p data-reveal>{s.body}</p>
+                    <ul className="incl" data-reveal>{s.includes.map((i) => <li key={i}>{i}</li>)}</ul>
+                    <div className="proof" data-reveal>
+                      <b>{r.metric.prefix || ""}{r.metric.dec ? r.metric.to.toFixed(r.metric.dec) : r.metric.to}{r.metric.suffix || ""}</b>
+                      <span>{r.label} for a {r.industry.toLowerCase()} in {r.country === "United States" || r.country === "United Kingdom" || r.country === "United Arab Emirates" ? "the " : ""}{r.country}, in {r.months} months</span>
+                    </div>
+                    <div className="btn-row" data-reveal>
+                      <BookButton className="btn">{s.cta}</BookButton>
+                    </div>
+                  </div>
+                  <div data-reveal><ServiceVisual slug={s.slug} /></div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+
+      <section className="section sand" id="hire">
         <div className="wrap">
           <div className="s-head">
             <div>
-              <span className="eyebrow" data-reveal>Engagements</span>
-              <h2 className="h-1" data-reveal>Strategist, consultant <span className="serif">or both.</span></h2>
+              <span className="kicker" data-reveal>Ways to work together</span>
+              <h2 className="h2" data-reveal>Strategist, consultant, <em>or both.</em></h2>
             </div>
-            <p className="lead" data-reveal>Every engagement starts with a free 30-minute consultation, so you know exactly what you’re getting.</p>
+            <p className="lead" data-reveal>Every engagement starts with a free strategy call, so you know exactly what you’re getting before you commit.</p>
           </div>
           <div className="hire-grid">
-            {engagements.map((e) => (
-              <div key={e.name} className={`hire ${e.featured ? "featured" : ""}`} data-reveal>
+            {engagements.map((e, k) => (
+              <div key={e.name} className={`hire ${e.featured ? "featured" : ""}`} data-reveal style={{ "--d": `${k * 100}ms` }}>
                 <span className="tag">{e.tag}</span>
                 <h3>{e.name}</h3>
                 <div className="role">{e.role}</div>
                 <p className="desc">{e.desc}</p>
-                <ul>{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                <BookButton className={`btn ${e.featured ? "btn-lime" : ""}`}>{e.cta}</BookButton>
+                <ul>{e.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
+                <BookButton className="btn">{e.cta}</BookButton>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="panel dark section">
-        <div className="wrap">
-          <h2 className="h-2" data-reveal style={{ marginBottom: 50 }}>How we’ll work <span className="serif">together</span></h2>
-          <div className="steps">
-            {process.map((p, i) => (
-              <div className="step" key={p.title} data-reveal>
-                <div className="dot">{String(i + 1).padStart(2, "0")}</div>
-                <h3>{p.title}</h3>
-                <p>{p.body}</p>
-              </div>
+      <section className="section paper">
+        <div className="wrap faq-grid">
+          <div>
+            <span className="kicker" data-reveal>Questions</span>
+            <h2 className="h2" data-reveal>Choosing the <em>right start.</em></h2>
+            <p className="lead" data-reveal style={{ marginTop: 20 }}>See the results behind these services on the <Link href="/#results" className="link-u">client results</Link> section.</p>
+          </div>
+          <div className="faq" data-reveal>
+            {svcFaqs.map((f, k) => (
+              <details key={f.q} open={k === 0}>
+                <summary>{f.q}<span className="pm" aria-hidden /></summary>
+                <p>{f.a}</p>
+              </details>
             ))}
           </div>
         </div>
       </section>
-      <div style={{ height: 10 }} />
-      <FinalCTA />
+
+      <FinalCTA title={<>Let’s find your <em>fastest win.</em></>} cta="Book my free strategy call" />
     </>
   );
 }

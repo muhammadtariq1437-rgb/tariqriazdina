@@ -6,9 +6,9 @@ import BookButton from "./BookButton";
 import Monogram from "./Monogram";
 
 const links = [
-  { href: "/about", label: "About me" },
   { href: "/services", label: "Services" },
-  { href: "/case-studies", label: "Case studies" },
+  { href: "/#results", label: "Results" },
+  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -28,25 +28,23 @@ export default function Header() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
   useEffect(() => setOpen(false), [pathname]);
 
   return (
     <>
-      <header className={`header ${scrolled ? "scrolled" : ""}`}>
+      <header className={`header ${scrolled || open ? "scrolled" : ""}`}>
         <div className="wrap">
           <Link href="/" className="logo" aria-label="Tariq Riaz Dina, home">
             <Monogram /> <span className="logo-text">Tariq Riaz Dina</span>
           </Link>
           <nav className="nav" aria-label="Main">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} className={pathname.startsWith(l.href) ? "active" : ""}>
-                {l.label}
-              </Link>
+              <Link key={l.href} href={l.href} className={pathname === l.href ? "active" : ""}>{l.label}</Link>
             ))}
           </nav>
           <div className="header-cta">
-            <BookButton className="btn btn-sm">Book a free consultation</BookButton>
+            <BookButton className="btn btn-sm">Book a strategy call</BookButton>
           </div>
           <button className="menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
             <span /><span />
@@ -54,15 +52,15 @@ export default function Header() {
         </div>
       </header>
       <div className={`mobile-nav ${open ? "open" : ""}`}>
-        <Link href="/" className="item">Home</Link>
+        <Link href="/" className="item" onClick={() => setOpen(false)}>Home</Link>
         {links.map((l) => (
-          <Link key={l.href} href={l.href} className="item">{l.label}</Link>
+          <Link key={l.href} href={l.href} className="item" onClick={() => setOpen(false)}>{l.label}</Link>
         ))}
-        <BookButton className="btn btn-lime">Book a free consultation</BookButton>
+        <BookButton className="btn">Book a strategy call</BookButton>
       </div>
-      <div className={`sticky-cta ${showSticky ? "show" : ""}`}>
-        <BookButton className="btn btn-lime">Book a free SEO call</BookButton>
-        <Link href="/services" className="btn btn-ghost">Services</Link>
+      <div className={`sticky-cta ${showSticky && !open ? "show" : ""}`}>
+        <BookButton className="btn">Book a call</BookButton>
+        <Link href="/services" className="btn btn-line">Services</Link>
       </div>
     </>
   );

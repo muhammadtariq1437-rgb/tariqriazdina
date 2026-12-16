@@ -1,59 +1,65 @@
+import Image from "next/image";
+import Link from "next/link";
 import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/FinalCTA";
 import { site } from "@/lib/site";
-import { story, skills } from "@/lib/content";
+import { story, principles, skills } from "@/lib/content";
 
 export const metadata = {
   title: "About Tariq Riaz Dina",
-  description: "From IT and client success to international SEO strategist: why Tariq builds search strategies that show up in revenue.",
+  description: "Meet Tariq Riaz Dina, the SEO, AEO and GEO strategist helping clinics, law firms, real estate and home-service businesses grow from Google and AI search.",
   alternates: { canonical: "/about" },
 };
-
-const principles = [
-  { t: "Revenue over rankings", b: "Every decision is judged by one question: will this bring more of the right buyers?" },
-  { t: "One-sentence clarity", b: "Every action comes with a clear, simple reason you can explain to anyone." },
-  { t: "Direct, senior attention", b: "You work with me directly, with senior expertise behind every decision." },
-  { t: "Built for what’s next", b: "Every strategy is designed for Google and for the AI tools your buyers use now." },
-];
 
 export default function About() {
   return (
     <>
       <section className="page-hero">
-        <div className="wrap hero-grid">
+        <div className="wrap about-hero">
           <div>
-            <span className="eyebrow" data-reveal>About me</span>
-            <h1 className="h-1" data-reveal>I’m Tariq. I care about one number: <span className="mark">your customers.</span></h1>
+            <span className="kicker" data-reveal>About</span>
+            <h1 className="h1" data-reveal>I’m Tariq. I help good businesses <em>get chosen.</em></h1>
             <p className="lead" data-reveal>
               For {site.stats.years} years I’ve helped businesses across {site.stats.industries} industries and {site.stats.countries} countries
-              turn search into their most reliable source of customers. Today that means Google, maps, and the AI assistants
+              turn search into their most reliable source of customers. Today that means Google, Maps and the AI assistants
               your buyers trust.
             </p>
-            <div className="btn-row" style={{ marginTop: 32 }} data-reveal>
-              <BookButton className="btn">Work with me</BookButton>
+            <div className="btn-row" data-reveal>
+              <BookButton className="btn">Book a strategy call</BookButton>
+              <Link href="/services" className="btn btn-line">See services</Link>
             </div>
           </div>
-          <div className="hero-visual" data-reveal>
-            <div className="portrait portrait-cutout">
-              <div className="portrait-inner">
-                {(site.photoAbout || site.photo) ? <img src={site.photoAbout || site.photo} alt={site.name} /> : <div className="portrait-ph">TR</div>}
-              </div>
-            </div>
+          <div className="intro-img" data-reveal>
+            <Image src={site.photoAbout} alt={`Illustrated portrait of ${site.name}`} width={500} height={500} priority sizes="(max-width: 900px) 90vw, 460px" />
           </div>
         </div>
       </section>
 
-      <section className="panel section">
-        <div className="wrap story">
-          <div className="story-side">
-            <span className="eyebrow">The story</span>
-            <h2 className="h-1" style={{ margin: "18px 0 22px" }}>From reports to <span className="serif">revenue.</span></h2>
+      <section className="section-sm" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="stats" data-reveal>
+            <div><b>{site.stats.years}</b><span>years in search</span></div>
+            <div><b>{site.stats.industries}</b><span>industries served</span></div>
+            <div><b>{site.stats.countries}</b><span>countries</span></div>
           </div>
-          <div>
-            {story.map((s, i) => (
-              <div className="story-item" key={i} data-reveal>
-                <div className="story-n">{String(i + 1).padStart(2, "0")}<small>{s.label}</small></div>
-                <div><h3 className="h-3">{s.title}</h3><p>{s.body}</p></div>
+        </div>
+      </section>
+
+      <section className="section dark">
+        <div className="wrap">
+          <div className="s-head">
+            <div>
+              <span className="kicker" data-reveal>My story</span>
+              <h2 className="h2" data-reveal>From client success to <em>search strategy.</em></h2>
+            </div>
+            <p className="lead" data-reveal>Three chapters, one thread: helping business owners see exactly where their customers come from.</p>
+          </div>
+          <div className="chapters">
+            {story.map((c, k) => (
+              <div key={c.title} className="chapter" data-reveal style={{ "--d": `${k * 80}ms` }}>
+                <span className="when">{c.year}</span>
+                <h3>{c.title}</h3>
+                <p>{c.body}</p>
               </div>
             ))}
           </div>
@@ -62,24 +68,36 @@ export default function About() {
 
       <section className="section">
         <div className="wrap">
-          <span className="eyebrow" data-reveal>How I work</span>
-          <h2 className="h-1" data-reveal style={{ margin: "18px 0 50px" }}>Four principles. <span className="serif">Every project.</span></h2>
-          <div className="cards-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
-            {principles.map((p, i) => (
-              <div key={p.t} className={`card ${i === 1 ? "is-dark" : ""}`} data-reveal style={{ "--d": `${i * 0.08}s` }}>
-                <span className="num">0{i + 1}</span>
-                <h3 className="h-3" style={{ margin: "40px 0 12px" }}>{p.t}</h3>
-                <p className="muted" style={{ fontSize: 15 }}>{p.b}</p>
-              </div>
-            ))}
+          <div className="s-head">
+            <div>
+              <span className="kicker" data-reveal>How I work</span>
+              <h2 className="h2" data-reveal>Four promises to <em>every client.</em></h2>
+            </div>
           </div>
-          <div style={{ marginTop: 70 }}>
-            <span className="eyebrow">Toolkit</span>
-            <div className="chips" data-reveal>{skills.map((c) => <span key={c} className="chip light">{c}</span>)}</div>
+          <div className="princ">
+            {principles.map((p, k) => (
+              <div key={p.t} data-reveal style={{ "--d": `${k * 90}ms` }}><b>{p.t}</b><p>{p.b}</p></div>
+            ))}
           </div>
         </div>
       </section>
-      <FinalCTA title={<>Let’s build your <span className="serif">growth engine.</span></>} primary="Hire me as your SEO consultant" />
+
+      <section className="section-sm paper">
+        <div className="wrap faq-grid">
+          <div>
+            <span className="kicker" data-reveal>Toolkit</span>
+            <h2 className="h2" data-reveal>What I bring <em>to the table.</em></h2>
+          </div>
+          <div>
+            <div className="tools" data-reveal>{skills.map((s) => <span key={s}>{s}</span>)}</div>
+            <p className="muted" data-reveal style={{ marginTop: 28 }}>
+              Industries: {site.industries.join(", ")}.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <FinalCTA kicker="Work with me" title={<>Let’s make you <em>the obvious choice.</em></>} cta="Hire me as your consultant" />
     </>
   );
 }

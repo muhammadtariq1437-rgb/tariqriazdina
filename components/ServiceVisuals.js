@@ -29,11 +29,14 @@ function useTyped(text, run, speed = 32) {
   return out;
 }
 
+export function SearchIcon() {
+  return (<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><circle cx="7" cy="7" r="5" /><path d="M11 11l3.5 3.5" strokeLinecap="round" /></svg>);
+}
+
 function Shell({ head, out, children }) {
   return (
     <div className={`hv sv ${out ? "hv-out" : ""}`}>
-      <div className="hv-rings" aria-hidden><span /><span /><span /></div>
-      <div className="hv-head"><span className="hv-live" />{head}</div>
+      <div className="hv-head">{head}</div>
       <div className="hv-card">{children}</div>
     </div>
   );
@@ -119,7 +122,7 @@ function Answer() {
   const a = useTyped(item.a, phase >= 1, 18);
   return (
     <Shell head="Example: Google AI Overview" out={phase === 4}>
-      <div className="hv-query"><span className="hv-q-icon">⌕</span><span>{q}<i className="hv-caret" /></span></div>
+      <div className="hv-query"><span className="hv-q-icon"><SearchIcon /></span><span>{q}<i className="hv-caret" /></span></div>
       <div className={`sv-aio ${phase >= 1 ? "on" : ""}`}>
         <span className="sv-aio-label">AI Overview</span>
         <p>{a}</p>
@@ -197,7 +200,7 @@ function MapPack() {
         {[0, 1, 2].map((r) => (
           <div key={r} className={`sv-pack-row ${r === 0 ? "you" : ""} ${r === 0 && top ? "is-top" : ""}`} style={{ transform: `translateY(${order[r] * 46}px)` }}>
             <span className="hv-pos">{order[r] + 1}</span>
-            {r === 0 ? <span className="sv-pack-t"><b>Your business</b><small>★★★★★ · Open now</small></span> : <span className="hv-text hv-skel"><em style={{ width: "60%" }} /><em style={{ width: "36%" }} /></span>}
+            {r === 0 ? <span className="sv-pack-t"><b>Your business</b><small>4.9 rating · Open now</small></span> : <span className="hv-text hv-skel"><em style={{ width: "60%" }} /><em style={{ width: "36%" }} /></span>}
           </div>
         ))}
       </div>
@@ -222,7 +225,7 @@ function Scan() {
   const score = fixed ? 91 : scanned ? 54 : 0;
   return (
     <Shell head="Example: SEO & AI visibility audit" out={phase === 4}>
-      <div className="hv-query"><span className="hv-q-icon">◎</span><span>yourbrand.com</span>
+      <div className="hv-query"><span className="hv-q-icon"><SearchIcon /></span><span>yourbrand.com</span>
         <span className={`sv-scanbar ${phase === 0 ? "run" : "done"}`}><i /></span>
       </div>
       <div className="sv-audit">

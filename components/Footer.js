@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
+import BookButton from "./BookButton";
 import Monogram from "./Monogram";
 
 export default function Footer() {
@@ -8,35 +9,37 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
+        <div className="footer-top">
+          <h2 className="h2">Ready to be <em>the answer</em> in your market?</h2>
+          <BookButton className="btn btn-light">Book a strategy call</BookButton>
+        </div>
         <div className="footer-grid">
           <div>
-            <div className="logo"><Monogram color="#f8f5ef" /> <span className="logo-text">{site.name}</span></div>
-            <p style={{ fontSize: 14.5, maxWidth: "32ch" }}>
-              International SEO, AEO and GEO consultant. Making businesses the answer on Google and in AI search.
-            </p>
-            {site.email && <p style={{ marginTop: 14 }}><a href={`mailto:${site.email}`} className="link-u" style={{ color: "var(--paper)" }}>{site.email}</a></p>}
+            <div className="logo"><Monogram color="#f7f3ec" /> <span className="logo-text">{site.name}</span></div>
+            <p style={{ maxWidth: "34ch" }}>SEO, AEO and GEO strategist helping businesses get found on Google and recommended by AI.</p>
+            {site.email && <p><a href={`mailto:${site.email}`} className="link-u" style={{ color: "var(--ivory)" }}>{site.email}</a></p>}
           </div>
           <div>
-            <h4>Services</h4>
-            <ul>{services.slice(0, 4).map((s) => <li key={s.slug}><Link href={`/services/${s.slug}`}>{s.name}</Link></li>)}</ul>
+            <h4>Get found</h4>
+            <ul>{services.filter((s) => s.pillar === "rank").map((s) => <li key={s.slug}><Link href={`/services#${s.slug}`}>{s.name.replace(" & Google Business Profile", "")}</Link></li>)}</ul>
           </div>
           <div>
-            <h4>More</h4>
-            <ul>{services.slice(4).map((s) => <li key={s.slug}><Link href={`/services/${s.slug}`}>{s.name}</Link></li>)}</ul>
+            <h4>AI search & strategy</h4>
+            <ul>{services.filter((s) => s.pillar !== "rank").map((s) => <li key={s.slug}><Link href={`/services#${s.slug}`}>{s.name}</Link></li>)}</ul>
           </div>
           <div>
             <h4>Explore</h4>
             <ul>
-              <li><Link href="/about">About me</Link></li>
-              <li><Link href="/case-studies">Case studies</Link></li>
+              <li><Link href="/#results">Client results</Link></li>
+              <li><Link href="/about">About Tariq</Link></li>
               <li><Link href="/contact">Contact</Link></li>
               {socials.map((s) => <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}
             </ul>
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} {site.name} · {site.title}</span>
-          <span>Built for humans, Google and AI.</span>
+          <span>© {new Date().getFullYear()} {site.name}</span>
+          <span>{site.title}</span>
         </div>
       </div>
     </footer>
