@@ -3,11 +3,13 @@ import Image from "next/image";
 import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/FinalCTA";
 import HeroPlate from "@/components/HeroPlate";
-import PlatformConsole from "@/components/PlatformConsole";
-import CountUp from "@/components/CountUp";
+import SearchShowcase from "@/components/SearchShowcase";
+import ResultCard from "@/components/ResultCard";
 import { site } from "@/lib/site";
 import { pillars, services } from "@/lib/services";
-import { results, process, faqs } from "@/lib/content";
+import { process, faqs } from "@/lib/content";
+import { getVisibleResults, toPublic } from "@/lib/results";
+import { project } from "@/lib/showcase";
 
 export const metadata = {
   title: { absolute: `${site.name} | SEO, AEO & GEO Consultant` },
@@ -22,6 +24,7 @@ const faqSchema = {
 };
 
 export default function Home() {
+  const homeResults = getVisibleResults().slice(0, 3).map(toPublic);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -30,27 +33,25 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div>
-            <span className="kicker" data-reveal>Search & AI visibility strategist</span>
-            <h1 className="display lines" data-reveal>
-              <span><span>Found first on Google.</span></span>
-              <span><span><em>Recommended first</em></span></span>
-              <span><span>by AI.</span></span>
+            <span className="kicker">Search & AI visibility strategist</span>
+            <h1 className="display">
+              Found first on Google.<br className="br-d" /> <em>Recommended first</em><br className="br-d" /> by AI.
             </h1>
-            <p className="lead" data-reveal style={{ "--d": "150ms" }}>
+            <p className="lead">
               I help clinics, law firms, real estate and home-service businesses win the searches that bring customers,
               on Google, in Maps, and inside ChatGPT, Perplexity, Gemini and AI Overviews.
             </p>
-            <div className="btn-row" data-reveal style={{ "--d": "250ms" }}>
+            <div className="btn-row">
               <BookButton className="btn">Book a strategy call</BookButton>
               <Link href="#results" className="btn btn-line">See client results</Link>
             </div>
-            <div className="hero-meta" data-reveal style={{ "--d": "350ms" }}>
+            <div className="hero-meta">
               <div><b>{site.stats.years}</b><span>years in search</span></div>
               <div><b>{site.stats.industries}</b><span>industries served</span></div>
               <div><b>{site.stats.countries}</b><span>countries</span></div>
             </div>
           </div>
-          <figure className="portrait" data-reveal style={{ "--d": "200ms" }}>
+          <figure className="portrait">
             <div className="portrait-frame">
               <Image src={site.photo} alt={`${site.name}, SEO, AEO and GEO consultant`} width={786} height={1085} priority sizes="(max-width: 900px) 90vw, 450px" />
             </div>
@@ -59,7 +60,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Platform console ── */}
+      {/* ── Search showcase ── */}
       <section className="dark console-sec" id="platforms">
         <div className="wrap">
           <div className="s-head">
@@ -68,15 +69,15 @@ export default function Home() {
               <h2 className="h2" data-reveal>Your business, at the top of <em>every answer.</em></h2>
             </div>
             <p className="lead" data-reveal>
-              Buyers search on Google, scan the map, and ask AI for a shortlist. I build one strategy that puts you first
-              in all of them. Here’s how it looks.
+              Buyers search on Google and ask AI for a shortlist. Here is how that looks for {project.name}, my featured
+              ranking project, across six platforms.
             </p>
           </div>
-          <div data-reveal><PlatformConsole /></div>
-          <div className="console-note">
-            <span>Searches shown are illustrations. Every number is a real client result from that industry.</span>
-            <Link href="/services" className="text-link">How I make it happen <span className="arr">→</span></Link>
-          </div>
+          <SearchShowcase label={`Search showcase: ${project.name} across six platforms`} />
+          <p className="console-note">
+            These are illustrations of sample placements, not live results. No platform endorses this site.
+            <Link href="/services" className="text-link">How I make it happen <span className="arr" aria-hidden="true">→</span></Link>
+          </p>
         </div>
       </section>
 
@@ -86,26 +87,20 @@ export default function Home() {
           <div className="s-head">
             <div>
               <span className="kicker" data-reveal><b>02</b> Client results</span>
-              <h2 className="h2" data-reveal>Growth you can see <em>in the numbers.</em></h2>
+              <h2 className="h2" data-reveal>Documented results, <em>case by case.</em></h2>
             </div>
-            <p className="lead" data-reveal>Six businesses, five countries, one focus: more of the right customers from search.</p>
+            <p className="lead" data-reveal>Documented outcomes, with the starting point, the work and the source behind every number.</p>
           </div>
-          <div className="results">
-            {results.map((r, k) => (
-              <article key={r.industry} className="res" data-reveal style={{ "--d": `${(k % 3) * 90}ms`, "--p": r.months / 12 }}>
-                <div className="n"><CountUp to={r.metric.to} dec={r.metric.dec || 0} prefix={r.metric.prefix || ""} suffix={r.metric.suffix || ""} /></div>
-                <div className="what">{r.label}</div>
-                <div className="ind">{r.industry}<span>{r.country}</span></div>
-                <div className="timeline">
-                  <div className="track"><i /></div>
-                  <div className="lbls"><span>Start</span><span>{r.months} months</span></div>
-                </div>
-              </article>
-            ))}
-          </div>
-          <div className="btn-row" style={{ marginTop: 48 }} data-reveal>
+          {homeResults.length > 0 ? (
+            <div className="rgrid">{homeResults.map((r) => <ResultCard key={r.slug} r={r} />)}</div>
+          ) : (
+            <div className="empty">
+              <p><b>Detailed case studies are being prepared with my clients’ approval.</b> Ask me about relevant work on a call.</p>
+            </div>
+          )}
+          <div className="btn-row" style={{ marginTop: 40 }}>
             <BookButton className="btn">Get results like these</BookButton>
-            <span className="muted" style={{ fontSize: 15 }}>Full case details shared on our call.</span>
+            <Link href="/results" className="btn btn-line">View all results <span className="arr" aria-hidden="true">→</span></Link>
           </div>
         </div>
       </section>
@@ -154,8 +149,7 @@ export default function Home() {
               My focus is simple: the searches that bring buyers, the answers AI gives about your business, and the revenue
               that follows.
             </p>
-            <div className="sig" data-reveal>Tariq Riaz Dina</div>
-            <div className="btn-row" data-reveal>
+                        <div className="btn-row" data-reveal>
               <BookButton className="btn">Hire me as your strategist</BookButton>
               <Link href="/about" className="btn btn-line">My story <span className="arr">→</span></Link>
             </div>

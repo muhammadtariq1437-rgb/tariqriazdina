@@ -3,11 +3,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import BookButton from "./BookButton";
-import Monogram from "./Monogram";
+import Logo from "./Logo";
 
 const links = [
   { href: "/services", label: "Services" },
-  { href: "/#results", label: "Results" },
+  { href: "/results", label: "Results" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -22,6 +22,7 @@ export default function Header() {
     const onScroll = () => {
       setScrolled(window.scrollY > 10);
       const hero = document.querySelector(".hero, .page-hero");
+      if (!hero) { setShowSticky(window.scrollY > 600); return; }
       const limit = hero ? hero.offsetTop + hero.offsetHeight - 80 : 600;
       setShowSticky(window.scrollY > limit);
     };
@@ -35,29 +36,29 @@ export default function Header() {
     <>
       <header className={`header ${scrolled || open ? "scrolled" : ""}`}>
         <div className="wrap">
-          <Link href="/" className="logo" aria-label="Tariq Riaz Dina, home">
-            <Monogram /> <span className="logo-text">Tariq Riaz Dina</span>
+          <Link href="/" className="logo">
+            <Logo alt="Tariq Riaz Dina, home" />
           </Link>
           <nav className="nav" aria-label="Main">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} className={pathname === l.href ? "active" : ""}>{l.label}</Link>
+              <Link key={l.href} href={l.href} className={pathname === l.href || pathname.startsWith(l.href + "/") ? "active" : ""} aria-current={pathname === l.href ? "page" : undefined}>{l.label}</Link>
             ))}
           </nav>
           <div className="header-cta">
             <BookButton className="btn btn-sm">Book a strategy call</BookButton>
           </div>
-          <button className="menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <button type="button" className="menu-btn" aria-label="Menu" aria-controls="mobile-nav" aria-expanded={open} onClick={() => setOpen(!open)}>
             <span /><span />
           </button>
         </div>
       </header>
-      <div className={`mobile-nav ${open ? "open" : ""}`}>
+      <nav id="mobile-nav" aria-label="Mobile" className={`mobile-nav ${open ? "open" : ""}`} inert={!open ? true : undefined}>
         <Link href="/" className="item" onClick={() => setOpen(false)}>Home</Link>
         {links.map((l) => (
           <Link key={l.href} href={l.href} className="item" onClick={() => setOpen(false)}>{l.label}</Link>
         ))}
         <BookButton className="btn">Book a strategy call</BookButton>
-      </div>
+      </nav>
       <div className={`sticky-cta ${showSticky && !open ? "show" : ""}`}>
         <BookButton className="btn">Book a call</BookButton>
         <Link href="/services" className="btn btn-line">Services</Link>

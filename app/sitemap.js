@@ -1,6 +1,9 @@
 import { site } from "@/lib/site";
+import { getPublishedResults } from "@/lib/results";
+
+// Only approved case studies (and /results once one exists) are listed.
 export default function sitemap() {
-  return ["", "/services", "/about", "/contact"].map((p) => ({
-    url: `${site.url}${p}`, lastModified: new Date(), changeFrequency: "monthly", priority: p === "" ? 1 : 0.8,
-  }));
+  const published = getPublishedResults();
+  const paths = ["", "/services", "/about", "/contact", ...(published.length ? ["/results", ...published.map((r) => `/results/${r.slug}`)] : [])];
+  return paths.map((p) => ({ url: `${site.url}${p}`, lastModified: new Date(), changeFrequency: "monthly", priority: p === "" ? 1 : 0.8 }));
 }

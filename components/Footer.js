@@ -2,7 +2,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
 import BookButton from "./BookButton";
-import Monogram from "./Monogram";
+import Logo from "./Logo";
 
 export default function Footer() {
   const socials = site.socials.filter((s) => s.href);
@@ -15,7 +15,7 @@ export default function Footer() {
         </div>
         <div className="footer-grid">
           <div>
-            <div className="logo"><Monogram color="#f7f3ec" /> <span className="logo-text">{site.name}</span></div>
+            <div className="logo"><Logo variant="white" height={28} /></div>
             <p style={{ maxWidth: "34ch" }}>SEO, AEO and GEO strategist helping businesses get found on Google and recommended by AI.</p>
             {site.email && <p><a href={`mailto:${site.email}`} className="link-u" style={{ color: "var(--ivory)" }}>{site.email}</a></p>}
           </div>
@@ -30,7 +30,7 @@ export default function Footer() {
           <div>
             <h4>Explore</h4>
             <ul>
-              <li><Link href="/#results">Client results</Link></li>
+              <li><Link href="/results">Client results</Link></li>
               <li><Link href="/about">About Tariq</Link></li>
               <li><Link href="/contact">Contact</Link></li>
               {socials.map((s) => <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}

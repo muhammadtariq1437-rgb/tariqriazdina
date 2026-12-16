@@ -1,34 +1,48 @@
 "use client";
 import { useEffect, useState } from "react";
+import { project, scenes } from "@/lib/showcase";
 
-const items = [
-  { where: "Google", tag: "Rank #1", line: "“personal injury lawyer near me”" },
-  { where: "AI Overview", tag: "Cited", line: "“how to choose a therapist”" },
-  { where: "ChatGPT", tag: "Recommended", line: "“best off-plan agency in Dubai”" },
-  { where: "Perplexity", tag: "Source [1]", line: "“top landscapers for a garden redesign”" },
-  { where: "Gemini", tag: "Top pick", line: "“who should I hire for a loft conversion”" },
-  { where: "Google Maps", tag: "Map pack #1", line: "“kitchen remodeling near me”" },
-];
-
+// Small rotating panel under the portrait: where ST Revolution is shown in the
+// search showcase. Illustrations only, labelled as such. Pausable.
 export default function HeroPlate() {
   const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hold, setHold] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => { setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setI((n) => (n + 1) % items.length), 2600);
+    if (reduced || paused || hold) return;
+    const id = setInterval(() => setI((n) => (n + 1) % scenes.length), 3200);
     return () => clearInterval(id);
-  }, []);
-  const prev = (i - 1 + items.length) % items.length;
+  }, [reduced, paused, hold]);
+  const s = scenes[i];
   return (
-    <div className="plate" aria-label="Platforms I optimise for">
-      <span className="plate-label">Built to win<br />everywhere</span>
-      <div className="plate-stage" aria-live="off">
-        {items.map((it, k) => (
-          <div key={it.where} className={`plate-item ${k === i ? "on" : k === prev ? "off" : ""}`} aria-hidden={k !== i}>
-            <b>{it.where} <i>{it.tag}</i></b>
-            <span>e.g. {it.line}</span>
-          </div>
-        ))}
+    <div
+      className="plate"
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") setHold(true); }}
+      onPointerLeave={() => setHold(false)}
+      onFocus={(e) => { if (e.target.matches(":focus-visible")) setHold(true); }}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHold(false); }}
+    >
+      <p className="plate-label">Illustration · Sample placement, not a live result</p>
+      <div className="plate-row">
+        <div className="plate-stage">
+          {scenes.map((sc, k) => (
+            <div key={sc.id} className={`plate-item ${k === i ? "on" : ""}`} aria-hidden={k !== i}>
+              <b>{sc.tab}</b>
+              <span>{project.name} shown first · <a href={project.url} target="_blank" rel="noopener noreferrer" className="st-link" tabIndex={k === i ? 0 : -1}>{project.domain}<span className="sr-only"> (opens in a new tab)</span></a></span>
+            </div>
+          ))}
+        </div>
+        {!reduced && (
+          <button type="button" className="plate-btn" onClick={() => setPaused((v) => !v)} aria-pressed={paused} aria-label={paused ? "Resume rotating examples" : "Pause rotating examples"}>
+            {paused
+              ? <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor" /></svg>
+              : <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor" /></svg>}
+          </button>
+        )}
       </div>
+      <span className="sr-only" aria-live="off">Current example: {s.tab}</span>
     </div>
   );
 }

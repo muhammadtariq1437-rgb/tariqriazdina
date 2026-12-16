@@ -1,6 +1,6 @@
 import Link from "next/link";
 import BookButton from "./BookButton";
-import Monogram from "./Monogram";
+import { Mark } from "./Logo";
 
 export default function FinalCTA({
   kicker = "Let’s talk",
@@ -10,7 +10,7 @@ export default function FinalCTA({
 }) {
   return (
     <section className="cta-band">
-      <div className="mark-bg" aria-hidden><Monogram color="#f7f3ec" height={340} /></div>
+      <div className="mark-bg" aria-hidden="true"><Mark variant="white" height={340} /></div>
       <div className="wrap">
         <div className="cta-inner">
           <span className="kicker" data-reveal>{kicker}</span>

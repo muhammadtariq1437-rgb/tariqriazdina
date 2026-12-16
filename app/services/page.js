@@ -5,7 +5,7 @@ import ServiceNav from "@/components/ServiceNav";
 import ServiceVisual from "@/components/ServiceVisuals";
 import { site } from "@/lib/site";
 import { pillars, services, engagements } from "@/lib/services";
-import { results } from "@/lib/content";
+import { getVisibleResults, toPublic } from "@/lib/results";
 
 export const metadata = {
   title: "SEO, AEO & GEO Services",
@@ -45,6 +45,9 @@ const schema = [
   },
 ];
 
+// Proof only from a case that actually included this service.
+const proofFor = (slug) => getVisibleResults().map(toPublic).find((r) => (r.services || []).includes(slug) && r.headline?.value);
+
 export default function ServicesPage() {
   let n = 0;
   return (
@@ -77,7 +80,7 @@ export default function ServicesPage() {
             </div>
             {services.filter((s) => s.pillar === p.id).map((s) => {
               n += 1;
-              const r = results[s.proof];
+              const r = proofFor(s.slug);
               return (
                 <article key={s.slug} id={s.slug} className={`svc ${n % 2 === 0 ? "flip" : ""}`}>
                   <div className="svc-copy">
@@ -86,10 +89,12 @@ export default function ServicesPage() {
                     <h2 className="h2" data-reveal>{s.headline}</h2>
                     <p data-reveal>{s.body}</p>
                     <ul className="incl" data-reveal>{s.includes.map((i) => <li key={i}>{i}</li>)}</ul>
-                    <div className="proof" data-reveal>
-                      <b>{r.metric.prefix || ""}{r.metric.dec ? r.metric.to.toFixed(r.metric.dec) : r.metric.to}{r.metric.suffix || ""}</b>
-                      <span>{r.label} for a {r.industry.toLowerCase()} in {r.country === "United States" || r.country === "United Kingdom" || r.country === "United Arab Emirates" ? "the " : ""}{r.country}, in {r.months} months</span>
-                    </div>
+                    {r && r.headline?.value && (
+                      <div className="proof" data-reveal>
+                        <b>{r.headline.value}</b>
+                        <span>{r.headline.label} · {r.client}{r.status !== "approved" ? " · pending verification" : ""} · <Link href={`/results/${r.slug}`} className="card-link">case study</Link></span>
+                      </div>
+                    )}
                     <div className="btn-row" data-reveal>
                       <BookButton className="btn">{s.cta}</BookButton>
                     </div>
@@ -131,7 +136,7 @@ export default function ServicesPage() {
           <div>
             <span className="kicker" data-reveal>Questions</span>
             <h2 className="h2" data-reveal>Choosing the <em>right start.</em></h2>
-            <p className="lead" data-reveal style={{ marginTop: 20 }}>See the results behind these services on the <Link href="/#results" className="link-u">client results</Link> section.</p>
+            <p className="lead" data-reveal style={{ marginTop: 20 }}>See documented outcomes on the <Link href="/results" className="link-u">results page</Link>.</p>
           </div>
           <div className="faq" data-reveal>
             {svcFaqs.map((f, k) => (
