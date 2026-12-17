@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { site, whatsappHref } from "@/lib/site";
 import { services } from "@/lib/services";
 import BookButton from "./BookButton";
 import Logo from "./Logo";
@@ -19,7 +19,7 @@ export default function Footer() {
             <p style={{ maxWidth: "34ch" }}>SEO, AEO and GEO strategist helping businesses get found on Google and recommended by AI.</p>
             <ul className="foot-contact">
               <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-              <li><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></li>
+              <li><a href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${site.phoneDisplay} (opens WhatsApp)`}>WhatsApp {site.phoneDisplay}</a></li>
               <li><a href={site.bookingUrl} target="_blank" rel="noopener noreferrer">Book a 30-minute call<span className="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
           </div>

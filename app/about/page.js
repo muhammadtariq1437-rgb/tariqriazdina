@@ -5,7 +5,7 @@ import FinalCTA from "@/components/FinalCTA";
 import { Crumbs, Faq, Schema } from "@/components/ServiceParts";
 import { getPublishedResults } from "@/lib/results";
 import { caseStudies } from "@/lib/caseStudies";
-import { site } from "@/lib/site";
+import { site, whatsappHref } from "@/lib/site";
 import { story, principles } from "@/lib/content";
 
 export const metadata = {
@@ -68,7 +68,7 @@ export default function About() {
             </p>
             <ul className="about-contact">
               <li><span>Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
-              <li><span>Phone</span><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></li>
+              <li><span>WhatsApp</span><a href={whatsappHref} target="_blank" rel="noopener noreferrer">{site.phoneDisplay}<span className="sr-only"> (opens WhatsApp)</span></a></li>
             </ul>
             <div className="btn-row">
               <BookButton className="btn">Book a call with me</BookButton>

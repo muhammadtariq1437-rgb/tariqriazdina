@@ -3,7 +3,7 @@ import ContactForm from "@/components/ContactForm";
 import CalEmbed from "@/components/CalEmbed";
 import AskAIBook from "@/components/AskAIBook";
 import { Crumbs, Schema } from "@/components/ServiceParts";
-import { site } from "@/lib/site";
+import { site, whatsappHref } from "@/lib/site";
 
 export const metadata = {
   title: { absolute: "Contact Tariq Riaz Dina | Book a Free SEO Strategy Call" },
@@ -15,14 +15,14 @@ export const metadata = {
 const channels = [
   { k: "Book a call", v: "30 minutes, free", href: site.bookingUrl, ext: true, icon: "cal" },
   { k: "Email", v: site.email, href: `mailto:${site.email}`, icon: "mail" },
-  { k: "Phone", v: site.phoneDisplay, href: `tel:${site.phone}`, icon: "phone" },
+  { k: "WhatsApp", v: site.phoneDisplay, href: whatsappHref, ext: true, icon: "whatsapp" },
 ];
 
 const Icon = ({ name }) => {
   const p = {
     cal: <><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></>,
     mail: <><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></>,
-    phone: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
+    whatsapp: <><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z" /><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9A5 5 0 0 1 11 11l.9-1-1-2z" /></>,
   }[name];
   return <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{p}</svg>;
 };
