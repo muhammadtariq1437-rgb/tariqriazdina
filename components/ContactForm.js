@@ -2,23 +2,41 @@
 import { useState } from "react";
 import { site } from "@/lib/site";
 
-// Posts to /api/contact, which emails the enquiry to site.email.
+// Sends each enquiry to site.email through FormSubmit (formsubmit.co).
+// The first submission triggers a one-time "Activate form" email to that
+// address; once activated, every enquiry arrives as an email.
 export default function ContactForm() {
   const [state, setState] = useState({ status: "idle", error: "" });
 
   async function onSubmit(e) {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form));
+    const d = Object.fromEntries(new FormData(form));
+    if (d._honey) return; // spam bots fill hidden fields
     setState({ status: "sending", error: "" });
+    const fields = [
+      ["Name", d.name], ["Email", d.email], ["Phone", d.phone], ["Website", d.website],
+      ["Markets", d.markets], ["Needs help with", d.service], ["Message", d.message],
+    ].filter(([, v]) => v && String(v).trim());
     try {
-      const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      // FormSubmit only accepts submissions sent from the visitor's browser.
+      const r = await fetch(`https://formsubmit.co/ajax/${site.email}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...Object.fromEntries(fields),
+          _subject: `New enquiry from ${d.name}${d.service && d.service !== "Not sure yet" ? ` · ${d.service}` : ""}`,
+          _replyto: d.email,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.ok) throw new Error(j.error || "Something went wrong.");
+      if (!r.ok || String(j.success) === "false") throw new Error(j.message || "");
       form.reset();
       setState({ status: "sent", error: "" });
-    } catch (err) {
-      setState({ status: "error", error: err.message || `Please email ${site.email} instead.` });
+    } catch {
+      setState({ status: "error", error: `Sorry, your message didn’t send. Please email ${site.email} or book a call instead.` });
     }
   }
 
@@ -59,7 +77,7 @@ export default function ContactForm() {
       </div>
       <label>Tell me about your goals<textarea name="message" placeholder="Where are you now, and where do you want search to take you?" /></label>
       <div className="hp" aria-hidden="true">
-        <label>Leave this empty<input name="company_url" tabIndex={-1} autoComplete="off" /></label>
+        <label>Leave this empty<input name="_honey" tabIndex={-1} autoComplete="off" /></label>
       </div>
       {state.status === "error" && <p className="form-err" role="alert">{state.error}</p>}
       <button className="btn" type="submit" disabled={state.status === "sending"}>
