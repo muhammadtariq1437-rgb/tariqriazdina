@@ -28,7 +28,6 @@ export default function Home() {
   const caseSlugs = getVisibleResults().map((r) => r.slug);
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       {/* ── Hero ── */}
       <section className="hero">
@@ -76,8 +75,7 @@ export default function Home() {
             </p>
           </div>
           <SearchShowcase label="Search showcase: my ranking projects across six platforms" caseStudies={caseSlugs} />
-          <p className="console-note">
-            Recreated search examples using each site’s live title and description.
+          <p className="console-note console-note-end">
             <Link href="/services" className="text-link">How I make it happen <span className="arr" aria-hidden="true">→</span></Link>
           </p>
         </div>
@@ -221,6 +219,7 @@ export default function Home() {
       </section>
 
       <FinalCTA />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
     </>
   );
 }

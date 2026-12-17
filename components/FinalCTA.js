@@ -7,6 +7,7 @@ export default function FinalCTA({
   title = <>Your next customers are searching <em>right now.</em></>,
   text = "Book a 30-minute strategy call. You’ll leave with a clear view of where you stand on Google and in AI answers, and three priorities to act on first.",
   cta = "Book my strategy call",
+  secondary = { href: "/services", label: "Explore services" },
 }) {
   return (
     <section className="cta-band">
@@ -18,7 +19,7 @@ export default function FinalCTA({
           <p className="lead" data-reveal>{text}</p>
           <div className="btn-row" data-reveal>
             <BookButton className="btn">{cta}</BookButton>
-            <Link href="/services" className="btn btn-line">Explore services</Link>
+            {secondary && <Link href={secondary.href} className="btn btn-line">{secondary.label}</Link>}
           </div>
           <p className="cta-note" data-reveal>Free · 30 minutes · Straight answers</p>
         </div>

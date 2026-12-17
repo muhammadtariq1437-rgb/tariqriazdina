@@ -6,15 +6,13 @@ import ServiceVisual from "@/components/ServiceVisuals";
 import { site } from "@/lib/site";
 import { pillars, services, engagements } from "@/lib/services";
 import { getVisibleResults, toPublic } from "@/lib/results";
-import { servicePages } from "@/lib/servicePages";
+import { Schema } from "@/components/ServiceParts";
 
 export const metadata = {
   title: "SEO, AEO & GEO Services",
   description: "Local SEO, international SEO, technical audits, Answer Engine Optimization, Generative Engine Optimization, SEO consulting and fractional SEO strategy, all in one place.",
   alternates: { canonical: "/services" },
 };
-
-const caseSlugs = getVisibleResults().map((r) => r.slug);
 
 const svcFaqs = [
   { q: "Where should I start?", a: "Most businesses start with a strategy call and an audit. It shows exactly where the biggest opportunities are, so every hour and every budget goes where it counts." },
@@ -55,7 +53,6 @@ export default function ServicesPage() {
   let n = 0;
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <section className="page-hero">
         <div className="wrap">
           <span className="kicker" data-reveal>Services</span>
@@ -69,9 +66,9 @@ export default function ServicesPage() {
             <Link href="#hire" className="btn btn-line">Ways to hire me</Link>
           </div>
           <nav className="svc-pillars" aria-label="Core services" data-reveal>
-            {servicePages.map((sp) => (
-              <Link key={sp.slug} href={`/services/${sp.slug}`} className="svc-pillar">
-                <b>{sp.name}</b><span>{sp.long}</span><i>Explore {sp.name}</i>
+            {[["seo", "SEO", "Search Engine Optimization"], ["aeo", "AEO", "Answer Engine Optimization"], ["geo", "GEO", "Generative Engine Optimization"]].map(([slug, n, long]) => (
+              <Link key={slug} href={`/services/${slug}`} className="svc-pillar">
+                <b>{n}</b><span>{long}</span><i>Explore {n} services</i>
               </Link>
             ))}
           </nav>
@@ -98,6 +95,7 @@ export default function ServicesPage() {
                     <h3 className="svc-name" data-reveal>{s.name}</h3>
                     <h2 className="h2" data-reveal>{s.headline}</h2>
                     <p data-reveal>{s.body}</p>
+                    {s.more && <p className="svc-more" data-reveal>{s.more.pre} <Link href={s.more.href} className="body-link">{s.more.text}</Link>.</p>}
                     <ul className="incl" data-reveal>{s.includes.map((i) => <li key={i}>{i}</li>)}</ul>
                     {r && r.headline?.value && (
                       <div className="proof" data-reveal>
@@ -109,7 +107,7 @@ export default function ServicesPage() {
                       <BookButton className="btn">{s.cta}</BookButton>
                     </div>
                   </div>
-                  <div data-reveal><ServiceVisual slug={s.slug} caseStudies={caseSlugs} /></div>
+                  <div data-reveal><ServiceVisual slug={s.slug} /></div>
                 </article>
               );
             })}
@@ -159,7 +157,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <FinalCTA title={<>Let’s find your <em>fastest win.</em></>} cta="Book my free strategy call" />
+      <FinalCTA title={<>Let’s find your <em>fastest win.</em></>} cta="Book my free strategy call" secondary={null} />
+      <Schema data={schema} />
     </>
   );
 }

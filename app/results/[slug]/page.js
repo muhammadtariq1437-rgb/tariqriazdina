@@ -81,7 +81,6 @@ export default async function CasePage({ params }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <section className="page-hero hero-iris">
         <div className="wrap">
           <nav aria-label="Breadcrumb" className="crumbs">
@@ -186,6 +185,7 @@ export default async function CasePage({ params }) {
           </div>
         </section>
       </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     </>
   );
 }
