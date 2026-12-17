@@ -2,96 +2,143 @@ import Link from "next/link";
 import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/FinalCTA";
 import ResultsGrid from "@/components/ResultsGrid";
-import EvidenceGallery from "@/components/EvidenceGallery";
 import ListingCard from "@/components/ListingCard";
+import { Crumbs, Schema } from "@/components/ServiceParts";
 import { getPublishedResults, getVisibleResults, previewMode, toPublic } from "@/lib/results";
+import { caseStudies } from "@/lib/caseStudies";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 
 const published = getPublishedResults();
 
 export const metadata = {
-  title: "Client results & case studies",
-  description: "SEO, AEO and GEO case studies: businesses ranked on Google and recommended in AI search.",
+  title: { absolute: "SEO, AEO & GEO Case Studies | Tariq Riaz Dina" },
+  description: "Case studies from a construction company, an online hypnotherapy practice and a digital agency: how each is set up to win on Google and in AI search.",
   alternates: { canonical: "/results" },
-  // Kept out of search until at least one case study is approved.
   robots: published.length ? { index: true, follow: true } : { index: false, follow: true },
-  openGraph: { title: `Client results & case studies | ${site.name}`, url: `${site.url}/results` },
+  openGraph: { title: `SEO, AEO & GEO case studies | ${site.name}`, url: `${site.url}/results` },
 };
 
 const serviceNames = Object.fromEntries(services.map((s) => [s.slug, s.name]));
+const domainOf = (u) => u?.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+const reporting = [
+  ["Real numbers only", "Rankings, traffic and leads appear here only with a source, a date range and the client’s permission."],
+  ["Dated captures", "Every Google or AI appearance is logged with the exact query, date, location and device."],
+  ["Leads over vanity", "Calls, bookings and enquiries matter more than impressions. Reports lead with them."],
+  ["Plain English", "Monthly reports a business owner can read in five minutes and act on."],
+];
 
 export default function ResultsPage() {
-  const visible = getVisibleResults().map(toPublic);
-  const featured = visible.find((r) => r.featured) || null;
-  const rest = featured ? visible.filter((r) => r.slug !== featured.slug) : visible;
-  const pendingCount = visible.filter((r) => r.status !== "approved").length;
+  const approved = published.map(toPublic);
+  const pending = previewMode ? getVisibleResults().filter((r) => r.status !== "approved").map(toPublic) : [];
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Client case studies",
+    url: `${site.url}/results`,
+    hasPart: approved.map((r) => ({ "@type": "Article", headline: `${r.client} case study`, url: `${site.url}/results/${r.slug}` })),
+  };
 
   return (
     <>
       <section className="page-hero hero-iris">
-        <div className="wrap">
-          <nav aria-label="Breadcrumb" className="crumbs"><ol><li><Link href="/">Home</Link></li><li aria-current="page">Results</li></ol></nav>
-          <span className="kicker">Results</span>
-          <h1 className="h1">Client results & case studies</h1>
-          <p className="lead">Businesses I’ve helped get found on Google and in AI search.</p>
-          {previewMode && pendingCount > 0 && (
-            <p className="preview-note" role="note">
-              <b>Preview:</b> {pendingCount} {pendingCount === 1 ? "case is" : "cases are"} pending your approval and evidence.
-              Pending cases never appear in a production build.
+        <div className="wrap res-hero">
+          <div>
+            <Crumbs name="Results" trail={[]} />
+            <span className="kicker">Client work</span>
+            <h1 className="h1">Three very different businesses. <em>One search strategy.</em></h1>
+            <p className="lead">
+              A family contractor, an online hypnotherapy practice and a digital agency. Different buyers, different
+              markets, the same goal: be the business Google ranks and AI recommends.
             </p>
-          )}
+            <BookButton className="btn">Get a plan for my business</BookButton>
+          </div>
+          <ol className="res-index" aria-label="Case studies on this page">
+            {approved.map((r, k) => (
+              <li key={r.slug}>
+                <a href={`#${r.slug}`}>
+                  <span className="ri-n">0{k + 1}</span>
+                  <span><b>{r.client}</b><small>{[r.industry, r.geography].filter(Boolean).join(" · ")}</small></span>
+                  <span className="arr" aria-hidden="true">↓</span>
+                </a>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {visible.length === 0 ? (
+      {approved.length === 0 ? (
         <section className="section-sm">
           <div className="wrap">
             <div className="empty empty-lg">
               <h2 className="h3">Case studies are on their way</h2>
-              <p>I’m preparing detailed, documented case studies with my clients’ approval. In the meantime, I’m happy to walk you through relevant work on a call.</p>
+              <p>I’m preparing detailed case studies with my clients’ approval. I’m happy to walk you through relevant work on a call.</p>
               <BookButton className="btn">Book a strategy call</BookButton>
             </div>
           </div>
         </section>
       ) : (
-        <>
-          {featured && (
-            <section className="section-sm">
-              <div className="wrap feat">
+        approved.map((r, k) => {
+          const cs = caseStudies[r.slug];
+          return (
+            <section key={r.slug} id={r.slug} className={`section res-row ${k % 2 ? "res-flip paper" : ""}`}>
+              <div className="wrap res-row-grid">
                 <div>
-                  <span className="kicker">Featured project</span>
-                  {featured.status !== "approved" && <span className="badge-pending">Pending verification · preview only</span>}
-                  <h2 className="h2">{featured.client}</h2>
-                  {featured.headline?.value && <p className="feat-n"><span>{featured.headline.value}</span> {featured.headline.label}</p>}
-                  {featured.summary && <p className="lead">{featured.summary}</p>}
-                  {featured.challenge && <p>{featured.challenge}</p>}
-                  {featured.disclosure && <p className="disclosure">{featured.disclosure}</p>}
-                  {featured.status !== "approved" && featured.missing?.length > 0 && (
-                    <div className="needs"><b>Needed before this can be published</b><ul>{featured.missing.map((m) => <li key={m}>{m}</li>)}</ul></div>
+                  <span className="kicker">0{k + 1} · {r.industry}{r.geography ? ` · ${r.geography}` : ""}</span>
+                  <h2 className="h2">{r.client}</h2>
+                  <p className="lead">{cs?.lead || r.summary}</p>
+                  {cs?.snapshot && (
+                    <ul className="mini-snap">{cs.snapshot.slice(0, 3).map(([v, l]) => <li key={l}><b>{v}</b><span>{l}</span></li>)}</ul>
                   )}
                   <div className="btn-row">
-                    <Link href={`/results/${featured.slug}`} className="btn">Read the case study <span className="arr" aria-hidden="true">→</span></Link>
-                    {featured.url && <a href={featured.url} className="card-link" target="_blank" rel="noopener noreferrer">{featured.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}<span className="sr-only"> (opens in a new tab)</span></a>}
+                    <Link href={`/results/${r.slug}`} className="btn">Read the {r.client} case study <span className="arr" aria-hidden="true">→</span></Link>
+                    {r.url && <a href={r.url} className="card-link" target="_blank" rel="noopener noreferrer">Visit {domainOf(r.url)}<span className="sr-only"> (opens in a new tab)</span></a>}
                   </div>
                 </div>
-                {featured.evidence?.length > 0 ? <div className="feat-ev"><EvidenceGallery items={featured.evidence.slice(0, 1)} /></div> : <ListingCard r={featured} />}
+                <div className="res-shot">
+                  <div className="res-browser">
+                    <div className="rb-bar"><i /><i /><i /><span>google.com/search</span></div>
+                    <ListingCard r={r} />
+                    {cs?.role && <p className="rb-role">My role: <b>{cs.role}</b></p>}
+                  </div>
+                </div>
               </div>
             </section>
-          )}
-
-          {rest.length > 0 && (
-            <section className="section-sm sand">
-              <div className="wrap">
-                <h2 className="h2" style={{ marginBottom: 32 }}>All case studies</h2>
-                <ResultsGrid items={rest} serviceNames={serviceNames} />
-              </div>
-            </section>
-          )}
-        </>
+          );
+        })
       )}
 
-      <FinalCTA kicker="Your results next" title={<>Let’s plan <em>your growth.</em></>} cta="Book a strategy call" />
+      {pending.length > 0 && (
+        <section className="section-sm sand">
+          <div className="wrap">
+            <p className="preview-note" role="note"><b>Preview only:</b> {pending.length} pending cases. They never appear in production.</p>
+            <ResultsGrid items={pending} serviceNames={serviceNames} />
+          </div>
+        </section>
+      )}
+
+      <section className="section dark">
+        <div className="wrap">
+          <div className="s-head">
+            <div>
+              <span className="kicker">How I report results</span>
+              <h2 className="h2">Numbers you can <em>check.</em></h2>
+            </div>
+            <p className="lead">
+              Search is full of screenshots without context. Every result I publish carries its source, its dates and the
+              client’s permission, and every client gets the same standard in their reports.
+            </p>
+          </div>
+          <div className="report-grid">
+            {reporting.map(([t, b], k) => <div key={t}><span>0{k + 1}</span><h3>{t}</h3><p>{b}</p></div>)}
+          </div>
+        </div>
+      </section>
+
+      <FinalCTA kicker="Your results next" title={<>Let’s plan <em>your growth.</em></>} cta="Book my strategy call" secondary={{ href: "/contact#enquiry", label: "Send an enquiry" }} />
+      <Schema data={schema} />
     </>
   );
 }

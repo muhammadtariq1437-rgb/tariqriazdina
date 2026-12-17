@@ -17,7 +17,11 @@ export default function Footer() {
           <div>
             <div className="logo"><Logo variant="white" height={28} /></div>
             <p style={{ maxWidth: "34ch" }}>SEO, AEO and GEO strategist helping businesses get found on Google and recommended by AI.</p>
-            {site.email && <p><a href={`mailto:${site.email}`} className="link-u" style={{ color: "var(--ivory)" }}>{site.email}</a></p>}
+            <ul className="foot-contact">
+              <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+              <li><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></li>
+              <li><a href={site.bookingUrl} target="_blank" rel="noopener noreferrer">Book a 30-minute call<span className="sr-only"> (opens in a new tab)</span></a></li>
+            </ul>
           </div>
           <div>
             <h4>Get found</h4>

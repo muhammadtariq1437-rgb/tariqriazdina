@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BookButton from "@/components/BookButton";
-import EvidenceGallery from "@/components/EvidenceGallery";
+import FinalCTA from "@/components/FinalCTA";
 import ListingCard from "@/components/ListingCard";
+import ResultCard from "@/components/ResultCard";
+import EvidenceGallery from "@/components/EvidenceGallery";
+import { CaseVisual } from "@/components/CaseVisual";
+import { Schema } from "@/components/ServiceParts";
 import { getResult, getVisibleResults, toPublic } from "@/lib/results";
-import { getService } from "@/lib/services";
+import { caseStudies } from "@/lib/caseStudies";
 import { site } from "@/lib/site";
 
 // Only visible records are built; any other slug returns 404.
@@ -13,49 +17,42 @@ export function generateStaticParams() {
   return getVisibleResults().map((r) => ({ slug: r.slug }));
 }
 
-const describe = (r) =>
-  r.summary ||
-  [r.headline?.value && `${r.headline.value} ${r.headline.label}`, r.industry, r.geography].filter(Boolean).join(" · ") ||
-  `Case study: ${r.client}`;
+const domainOf = (u) => u?.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const r = getResult(slug);
   if (!r) return {};
-  const title = `${r.client} case study`;
-  const description = describe(r);
+  const cs = caseStudies[slug];
+  const title = `${r.client} Case Study: ${cs?.role || "SEO"} | ${site.name}`;
+  const description = cs?.lead || r.summary || `Case study: ${r.client}`;
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: `/results/${r.slug}` },
     robots: r.status === "approved" ? { index: true, follow: true } : { index: false, follow: false },
-    openGraph: { type: "article", title: `${title} | ${site.name}`, description, url: `${site.url}/results/${r.slug}` },
+    openGraph: { type: "article", title, description, url: `${site.url}/results/${r.slug}` },
     twitter: { card: "summary_large_image", title, description },
   };
 }
 
-const appearanceText = (a) => {
-  // Precise wording: an AI citation is not a Google ranking.
-  if (a.appearance === "ranked") return `Ranked #${a.position} on ${a.platform}`;
-  if (a.appearance === "cited") return `Cited as a source in ${a.platform}`;
-  if (a.appearance === "recommended") return `Recommended in ${a.platform}`;
-  return `Mentioned in ${a.platform}`;
-};
+const ext = { target: "_blank", rel: "noopener noreferrer" };
 
 export default async function CasePage({ params }) {
   const { slug } = await params;
   const found = getResult(slug);
   if (!found) notFound();
   const r = toPublic(found);
+  const cs = caseStudies[slug];
   const pending = r.status !== "approved";
-  const svc = (r.services || []).map(getService).filter(Boolean);
+  const others = getVisibleResults().filter((o) => o.slug !== slug).map(toPublic).slice(0, 2);
+
   const facts = [
     ["Business", r.client],
-    ["Industry", r.industry !== r.client ? r.industry : null],
+    ["Industry", r.industry],
     ["Market", r.geography],
-    ["Timeline", r.dates?.start && r.dates?.end ? `${r.dates.start} – ${r.dates.end}` : r.dates?.months ? `${r.dates.months} months` : null],
-    ["My role", r.contribution],
-    ["Website", r.url ? <a href={r.url} className="card-link" target="_blank" rel="noopener noreferrer">{r.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}<span className="sr-only"> (opens in a new tab)</span></a> : null],
+    ["My role", cs?.role || r.contribution],
+    ["Website", r.url ? <a href={r.url} className="card-link" {...ext}>{domainOf(r.url)}<span className="sr-only"> (opens in a new tab)</span></a> : null],
   ].filter(([, v]) => v);
 
   const schema = [
@@ -70,122 +67,143 @@ export default async function CasePage({ params }) {
     },
     {
       "@context": "https://schema.org",
-      "@type": "CreativeWork",
-      name: `${r.client} case study`,
-      description: describe(r),
+      "@type": "Article",
+      headline: `${r.client} case study`,
+      description: cs?.lead || r.summary,
       url: `${site.url}/results/${r.slug}`,
       author: { "@type": "Person", name: site.name, url: site.url },
-      ...(r.dates?.end ? { dateCreated: r.dates.end } : {}),
+      about: { "@type": "Organization", name: r.client, url: r.url },
+      dateModified: "2026-12-17",
     },
   ];
 
   return (
     <>
-      <section className="page-hero hero-iris">
-        <div className="wrap">
-          <nav aria-label="Breadcrumb" className="crumbs">
-            <ol><li><Link href="/">Home</Link></li><li><Link href="/results">Results</Link></li><li aria-current="page">{r.client}</li></ol>
-          </nav>
-          {pending && <span className="badge-pending">Pending verification · preview only</span>}
-          <span className="kicker">Case study</span>
-          <h1 className="h1">{r.client}</h1>
-          {r.headline?.value && <p className="feat-n"><span>{r.headline.value}</span> {r.headline.label}{r.dates?.months ? ` · ${r.dates.months} months` : ""}</p>}
-          {r.summary && <p className="lead">{r.summary}</p>}
-          {r.disclosure && <p className="disclosure">{r.disclosure}</p>}
-          {facts.length > 0 && (
+      <section className={`page-hero case-hero ct-${cs?.theme || "iris"}`}>
+        <div className="wrap case-hero-grid">
+          <div>
+            <nav aria-label="Breadcrumb" className="crumbs">
+              <ol><li><Link href="/">Home</Link></li><li><Link href="/results">Results</Link></li><li aria-current="page">{r.client}</li></ol>
+            </nav>
+            {pending && <span className="badge-pending">Pending verification · preview only</span>}
+            <span className="kicker">Case study · {r.industry}</span>
+            <h1 className="h1 case-h1">{cs?.h1 || r.client}</h1>
+            <p className="lead">{cs?.lead || r.summary}</p>
             <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          </div>
+          {r.listing && (
+            <div className="case-serp">
+              <span className="case-serp-l">How {r.client} describes itself to Google</span>
+              <ListingCard r={r} />
+              {cs?.services && (
+                <p className="case-svc">Services: {cs.services.map(([l, h], i) => <span key={h}>{i ? " · " : ""}<Link href={h} className="card-link">{l}</Link></span>)}</p>
+              )}
+            </div>
           )}
-          {svc.length > 0 && <p className="muted" style={{ marginTop: 16 }}>Services: {svc.map((s, i) => <span key={s.slug}>{i ? ", " : ""}<Link href={s.page || `/services#${s.slug}`} className="card-link">{s.name}</Link></span>)}</p>}
         </div>
       </section>
 
-      <div className="wrap case">
-        {pending && r.missing?.length > 0 && (
-          <div className="needs" role="note">
-            <b>Preview: needed before this case can be published</b>
-            <ul>{r.missing.map((m) => <li key={m}>{m}</li>)}</ul>
-          </div>
-        )}
-
-        {r.listing && (
-          <section>
-            <h2 className="h3">How it appears in search</h2>
-            <ListingCard r={r} />
-          </section>
-        )}
-
-        {r.goal && <section><h2 className="h3">What the business wanted</h2><p>{r.goal}</p></section>}
-        {r.challenge && <section><h2 className="h3">The challenge</h2><p>{r.challenge}</p></section>}
-
-        {r.metrics?.some((m) => m.baseline) && (
-          <section>
-            <h2 className="h3">Baseline</h2>
-            <ul className="plain">{r.metrics.filter((m) => m.baseline).map((m) => <li key={m.label}><b>{m.label}:</b> {m.baseline}{m.period ? ` (${m.period})` : ""}</li>)}</ul>
-          </section>
-        )}
-
-        {r.actions?.length > 0 && (
-          <section><h2 className="h3">My strategy and actions</h2><ol className="steps-list">{r.actions.map((a) => <li key={a}>{a}</li>)}</ol></section>
-        )}
-
-        {r.outcomes?.length > 0 && (
-          <section><h2 className="h3">Outcomes</h2><ul className="plain">{r.outcomes.map((o) => <li key={o.date + o.text}><b>{o.date}:</b> {o.text}</li>)}</ul></section>
-        )}
-
-        {r.metrics?.length > 0 && (
-          <section>
-            <h2 className="h3">The numbers</h2>
-            <div className="table-wrap">
-              <table className="mtable">
-                <thead><tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Periods compared</th><th scope="col">Source</th></tr></thead>
-                <tbody>
-                  {r.metrics.map((m) => (
-                    <tr key={m.label}>
-                      <th scope="row">{m.label}{m.definition && <small>{m.definition}</small>}</th>
-                      <td>{m.baseline || "—"}</td><td>{m.final || m.value}</td>
-                      <td>{[m.period, m.comparison].filter(Boolean).join(" vs ") || "—"}</td><td>{m.source || "—"}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+      <div className={`ct-${cs?.theme || "iris"}`}>
+      {!cs ? (
+        <section className="section-sm"><div className="wrap"><p className="lead">{r.summary}</p></div></section>
+      ) : (
+        <>
+          <section className="case-snap">
+            <div className="wrap">
+              <ul className="snap">{cs.snapshot.map(([v, l]) => <li key={l}><b>{v}</b><span>{l}</span></li>)}</ul>
+              <p className="snap-note">{cs.snapshotNote}</p>
             </div>
           </section>
-        )}
 
-        {r.appearances?.length > 0 && (
-          <section>
-            <h2 className="h3">Search and AI appearances</h2>
-            <ul className="plain">
-              {r.appearances.map((a) => (
-                <li key={a.platform + a.query + a.date}>
-                  <b>{appearanceText(a)}</b> for “{a.query}” · {[a.mode, a.date, a.location, a.language, a.device].filter(Boolean).join(" · ")}
-                  {a.linkedUrl && <> · linked page: <a href={a.linkedUrl} className="card-link" target="_blank" rel="noopener noreferrer">{a.linkedUrl}</a></>}
-                </li>
-              ))}
-            </ul>
+          <section className="section">
+            <div className="wrap split top">
+              <div>
+                <span className="kicker">The business</span>
+                <h2 className="h2">Who they are and <em>who they serve.</em></h2>
+                {cs.business.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
+              </div>
+              <div className="challenge">
+                <span className="kicker">The challenge</span>
+                <h3 className="h3">{cs.challenge.title}</h3>
+                {cs.challenge.body.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
+                <ul className="ch-points">{cs.challenge.points.map((p) => <li key={p}>{p}</li>)}</ul>
+              </div>
+            </div>
           </section>
-        )}
 
-        {r.evidence?.length > 0 && (
-          <section><h2 className="h3">Evidence</h2><EvidenceGallery items={r.evidence} /></section>
-        )}
+          <section className="section paper">
+            <div className="wrap">
+              <div className="s-head">
+                <div>
+                  <span className="kicker">The strategy</span>
+                  <h2 className="h2">Four moves that <em>do the work.</em></h2>
+                </div>
+                <p className="lead">Search, answer engines and AI assistants reward the same things: clear relevance, direct answers and visible proof.</p>
+              </div>
+              <ol className="strat">
+                {cs.strategy.map((s, k) => <li key={s.t}><span>0{k + 1}</span><h3>{s.t}</h3><p>{s.b}</p></li>)}
+              </ol>
+            </div>
+          </section>
 
-        {r.quote?.approved && (
-          <figure className="quote"><blockquote>“{r.quote.text}”</blockquote><figcaption>{r.quote.by}</figcaption></figure>
-        )}
+          <section className="section">
+            <div className="wrap split">
+              <CaseVisual v={cs.visual} />
+              <div>
+                <span className="kicker">On the live site</span>
+                <h2 className="h2">{cs.questions.title}</h2>
+                <ul className="qlinks">
+                  {cs.questions.items.map(([q, u]) => (
+                    <li key={u}><a href={u} {...ext}>{q}<span className="sr-only"> (opens in a new tab)</span></a></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
 
-        {r.limitations && <section><h2 className="h3">Limitations</h2><p>{r.limitations}</p></section>}
+          <section className="section-sm sand">
+            <div className="wrap trust-grid">
+              <div>
+                <span className="kicker">Trust pages</span>
+                <h2 className="h3">Proof buyers and AI can check</h2>
+                <ul className="tchips">{cs.trust.map(([l, u]) => <li key={u}><a href={u} {...ext}>{l}<span className="sr-only"> (opens in a new tab)</span></a></li>)}</ul>
+              </div>
+              <div>
+                <span className="kicker">What I track</span>
+                <h2 className="h3">How progress is measured</h2>
+                <ul className="tick-list">{cs.measure.map((m) => <li key={m}>{m}</li>)}</ul>
+              </div>
+            </div>
+          </section>
 
-        <section className="case-cta">
-          <h2 className="h2">Want results like this?</h2>
-          <p className="lead">Book a 30-minute strategy call and see where you stand on Google and in AI answers.</p>
-          <div className="btn-row">
-            <BookButton className="btn">{r.cta || "Book a strategy call"}</BookButton>
-            <Link href="/results" className="btn btn-line">All results</Link>
+          {r.evidence?.length > 0 && (
+            <section className="section-sm"><div className="wrap"><h2 className="h3">Evidence</h2><EvidenceGallery items={r.evidence} /></div></section>
+          )}
+
+          <section className="section-sm">
+            <div className="wrap">
+              <div className="takeaway">
+                <span className="kicker">Key takeaway</span>
+                <p>{cs.takeaway}</p>
+                <BookButton className="btn">Plan this for my business</BookButton>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+      </div>
+
+      {others.length > 0 && (
+        <section className="section-sm paper">
+          <div className="wrap">
+            <h2 className="h3" style={{ marginBottom: 24 }}>More client work</h2>
+            <div className="rgrid rgrid-2">{others.map((o) => <ResultCard key={o.slug} r={o} />)}</div>
           </div>
         </section>
-      </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      )}
+
+      <FinalCTA kicker="Your business next" title={<>Want a plan like this for <em>your market?</em></>} cta="Book my strategy call" secondary={{ href: "/results", label: "All client work" }} />
+      <Schema data={schema} />
     </>
   );
 }

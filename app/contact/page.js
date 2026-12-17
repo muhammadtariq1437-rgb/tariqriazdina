@@ -1,66 +1,120 @@
-import BookButton from "@/components/BookButton";
+import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
+import CalEmbed from "@/components/CalEmbed";
+import AskAIBook from "@/components/AskAIBook";
+import { Crumbs, Schema } from "@/components/ServiceParts";
 import { site } from "@/lib/site";
 
 export const metadata = {
-  title: "Contact & Book a Strategy Call",
-  description: "Book a free 30-minute strategy call with Tariq Riaz Dina, or send an enquiry about SEO, AEO, GEO, local or international SEO.",
+  title: { absolute: "Contact Tariq Riaz Dina | Book a Free SEO Strategy Call" },
+  description: "Book a free 30-minute SEO, AEO and GEO strategy call with Tariq Riaz Dina, or email, call or send an enquiry. Pick a time that suits you on the calendar.",
   alternates: { canonical: "/contact" },
+  openGraph: { title: "Book a free SEO strategy call with Tariq Riaz Dina", url: `${site.url}/contact` },
 };
 
-const steps = [
-  { t: "You reach out", b: "Book a call or send the form. Every message is read and answered by me personally." },
-  { t: "We talk strategy", b: "Thirty minutes on your business, your buyers and where you stand on Google and in AI." },
-  { t: "You get a plan", b: "Three clear priorities to act on, and a proposal if we decide to work together." },
+const channels = [
+  { k: "Book a call", v: "30 minutes, free", href: site.bookingUrl, ext: true, icon: "cal" },
+  { k: "Email", v: site.email, href: `mailto:${site.email}`, icon: "mail" },
+  { k: "Phone", v: site.phoneDisplay, href: `tel:${site.phone}`, icon: "phone" },
 ];
+
+const Icon = ({ name }) => {
+  const p = {
+    cal: <><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></>,
+    mail: <><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></>,
+    phone: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
+  }[name];
+  return <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{p}</svg>;
+};
+
+const agenda = [
+  ["Where you stand", "How Google, Maps and AI assistants show your business today, next to the competitors you lose work to."],
+  ["Searches worth winning", "The questions and keywords your buyers use before they pick a provider in your market."],
+  ["Your first three moves", "The highest-impact fixes and pages, in order. Yours to keep, whether we work together or not."],
+];
+
+const next = [
+  ["You book or write", "Pick a time on the calendar, or send the form. Either way it comes straight to me."],
+  ["I do my homework", "Before we talk I look at your site, your rankings and how AI assistants describe you."],
+  ["We talk for 30 minutes", "Straight answers on what’s working, what isn’t and what to do first."],
+  ["You get a clear proposal", "Only if it’s a fit: a fixed scope, timeline and price, in writing."],
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: "Contact Tariq Riaz Dina",
+  url: `${site.url}/contact`,
+  mainEntity: {
+    "@type": "Person",
+    name: site.name,
+    email: site.email,
+    telephone: site.phone,
+    url: site.url,
+  },
+};
 
 export default function Contact() {
   return (
     <>
-      <section className="page-hero">
-        <div className="wrap">
-          <span className="kicker" data-reveal>Contact</span>
-          <h1 className="h1" data-reveal>Let’s make you <em>the answer.</em></h1>
-          <p className="lead" data-reveal>Tell me where you want to grow. I’ll show you how search and AI can get you there.</p>
+      <section className="page-hero hero-iris">
+        <div className="wrap contact-hero">
+          <div>
+            <Crumbs name="Contact" trail={[]} />
+            <span className="kicker">Contact</span>
+            <h1 className="h1">Book your free <em>SEO strategy call.</em></h1>
+            <p className="lead">
+              Thirty minutes on your business, your buyers and where you stand on Google and in AI answers. You leave with three
+              clear priorities, even if we never work together.
+            </p>
+            <AskAIBook />
+          </div>
+          <ul className="channels" aria-label="Ways to reach me">
+            {channels.map((c) => (
+              <li key={c.k}>
+                <a href={c.href} {...(c.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                  <span className="ch-ic"><Icon name={c.icon} /></span>
+                  <span><small>{c.k}</small><b>{c.v}</b></span>
+                  <span className="arr" aria-hidden="true">→</span>
+                  {c.ext && <span className="sr-only"> (opens in a new tab)</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="section-sm" style={{ paddingTop: 0 }}>
-        <div className="wrap contact-grid">
-          <div className="book-card" data-reveal>
-            <span className="kicker">Free strategy call</span>
-            <h2 className="h3">30 minutes. Three clear priorities.</h2>
-            <p>The fastest way to see what’s possible for your business on Google, in Maps and in AI answers.</p>
-            <ul>
-              <li><span>01</span>Where you rank and get recommended today</li>
-              <li><span>02</span>The searches worth winning in your market</li>
-              <li><span>03</span>Your three highest-impact next steps</li>
-            </ul>
-            <BookButton className="btn">Book my strategy call</BookButton>
-            {site.email && <p className="mail">Prefer email? <a href={`mailto:${site.email}`} className="link-u">{site.email}</a></p>}
+      <section className="section-sm" id="book">
+        <div className="wrap book-grid">
+          <div className="book-side">
+            <span className="kicker">Pick a time</span>
+            <h2 className="h2">What we’ll <em>cover.</em></h2>
+            <ol className="agenda">
+              {agenda.map(([t, b], k) => <li key={t}><span>0{k + 1}</span><div><b>{t}</b><p>{b}</p></div></li>)}
+            </ol>
+            <p className="muted">Times show in your own time zone. Need a different slot? Email <a href={`mailto:${site.email}`} className="link-u">{site.email}</a>.</p>
           </div>
-          <div className="form-card" data-reveal style={{ "--d": "120ms" }} id="enquiry">
-            <h2 className="h3">Send an enquiry</h2>
-            <p>A few details help me prepare a more useful first conversation.</p>
+          <CalEmbed />
+        </div>
+      </section>
+
+      <section className="section sand" id="enquiry">
+        <div className="wrap enquiry-grid">
+          <div className="form-card">
+            <h2 className="h3">Rather write first?</h2>
+            <p>Share a few details and I’ll reply by email. The more you tell me, the more useful my answer.</p>
             <ContactForm />
           </div>
-        </div>
-      </section>
-
-      <section className="section-sm">
-        <div className="wrap">
-          <span className="kicker" data-reveal>What happens next</span>
-          <div className="next-steps">
-            {steps.map((s, k) => (
-              <div key={s.t} data-reveal style={{ "--d": `${k * 100}ms` }}>
-                <span>0{k + 1}</span>
-                <h3>{s.t}</h3>
-                <p>{s.b}</p>
-              </div>
-            ))}
+          <div>
+            <span className="kicker">What happens next</span>
+            <ol className="next-vtl">
+              {next.map(([t, b]) => <li key={t}><b>{t}</b><p>{b}</p></li>)}
+            </ol>
+            <p className="muted">Want to see the kind of businesses I work with first? <Link href="/results" className="link-u">Browse client work</Link>.</p>
           </div>
         </div>
       </section>
+      <Schema data={schema} />
     </>
   );
 }

@@ -9,10 +9,10 @@ export function Schema({ data }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
 
-export function Crumbs({ name }) {
+export function Crumbs({ name, trail = [["/services", "Services"]] }) {
   return (
     <nav aria-label="Breadcrumb" className="crumbs">
-      <ol><li><Link href="/">Home</Link></li><li><Link href="/services">Services</Link></li><li aria-current="page">{name}</li></ol>
+      <ol><li><Link href="/">Home</Link></li>{trail.map(([h, l]) => <li key={h}><Link href={h}>{l}</Link></li>)}<li aria-current="page">{name}</li></ol>
     </nav>
   );
 }

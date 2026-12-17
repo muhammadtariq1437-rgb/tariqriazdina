@@ -29,12 +29,15 @@ const personSchema = {
   description: site.description,
   image: `${site.url}${site.photo}`,
   knowsAbout: ["Search Engine Optimization", "International SEO", "Answer Engine Optimization", "Generative Engine Optimization", "Local SEO", "Technical SEO"],
+  email: `mailto:${site.email}`,
+  telephone: site.phone,
+  contactPoint: { "@type": "ContactPoint", contactType: "sales", email: site.email, telephone: site.phone, url: site.bookingUrl },
   sameAs: site.socials.map((s) => s.href).filter(Boolean),
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
       <head>
         {/* Marks JS as available before first paint: no-JS visitors get fully static, readable content. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

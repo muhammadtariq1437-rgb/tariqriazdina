@@ -1,0 +1,48 @@
+"use client";
+import { useEffect, useState } from "react";
+import { site } from "@/lib/site";
+
+const NS = "30min";
+
+// Cal.com's official inline embed loader (app.cal.com/embed/embed.js).
+function loadCal() {
+  if (window.Cal) return;
+  (function (C, A, L) {
+    const p = (a, ar) => a.q.push(ar);
+    const d = C.document;
+    C.Cal = C.Cal || function () {
+      const cal = C.Cal; const ar = arguments;
+      if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; }
+      if (ar[0] === L) {
+        const api = function () { p(api, arguments); };
+        const namespace = ar[1]; api.q = api.q || [];
+        if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar);
+        return;
+      }
+      p(cal, ar);
+    };
+  })(window, "https://app.cal.com/embed/embed.js", "init");
+}
+
+/** Inline booking calendar. Falls back to a plain link if the embed can't load. */
+export default function CalEmbed() {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    loadCal();
+    const Cal = window.Cal;
+    if (!Cal.ns?.[NS]) Cal("init", NS, { origin: "https://app.cal.com" });
+    Cal.ns[NS]("inline", { elementOrSelector: "#cal-inline", config: { layout: "month_view" }, calLink: site.calLink });
+    Cal.ns[NS]("ui", { hideEventTypeDetails: false, layout: "month_view", cssVarsPerTheme: { light: { "cal-brand": "#5756A6" }, dark: { "cal-brand": "#B9B8F5" } } });
+    // If nothing has rendered after a while (blocked script, offline), show the fallback link.
+    const t = setTimeout(() => { if (!document.querySelector("#cal-inline iframe")) setFailed(true); }, 9000);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <div className="cal-wrap">
+      <div id="cal-inline" className="cal-inline" />
+      <p className={`cal-fallback ${failed ? "show" : ""}`}>
+        Calendar not loading? <a href={site.bookingUrl} className="link-u" target="_blank" rel="noopener noreferrer">Open it on Cal.com<span className="sr-only"> (opens in a new tab)</span></a>.
+      </p>
+    </div>
+  );
+}
