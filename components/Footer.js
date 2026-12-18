@@ -3,6 +3,7 @@ import { site, whatsappHref } from "@/lib/site";
 import { services } from "@/lib/services";
 import BookButton from "./BookButton";
 import Logo from "./Logo";
+import CookieSettingsButton from "./CookieSettingsButton";
 
 export default function Footer() {
   const socials = site.socials.filter((s) => s.href);
@@ -46,6 +47,7 @@ export default function Footer() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} {site.name}</span>
+          <span className="foot-legal"><Link href="/privacy-policy">Privacy Policy</Link><CookieSettingsButton /></span>
           <span>{site.title}</span>
         </div>
       </div>
