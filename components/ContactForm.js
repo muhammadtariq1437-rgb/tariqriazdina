@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { site } from "@/lib/site";
+import { track } from "@/lib/analytics";
 
 // Sends each enquiry to site.email through FormSubmit (formsubmit.co).
 // The first submission triggers a one-time "Activate form" email to that
@@ -35,6 +36,8 @@ export default function ContactForm() {
       if (!r.ok || String(j.success) === "false") throw new Error(j.message || "");
       form.reset();
       setState({ status: "sent", error: "" });
+      // Only the chosen service category is sent: nothing the visitor typed.
+      track("contact_form_submit", { service_interest: d.service || "Not sure yet" });
     } catch {
       setState({ status: "error", error: `Sorry, your message didn’t send. Please email ${site.email} or book a call instead.` });
     }

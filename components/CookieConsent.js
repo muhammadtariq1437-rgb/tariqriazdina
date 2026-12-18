@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { GoogleTagManager } from "@next/third-parties/google";
+import { setAnalyticsOn } from "@/lib/analytics";
 import { GTM_ID, OPEN_EVENT, PRODUCTION_HOSTS, readConsent, saveConsent, grantAnalytics, denyAnalytics, setDefaultConsent } from "@/lib/consent";
 
 /**
@@ -75,6 +76,11 @@ export default function CookieConsent({ analytics = false }) {
   }, [visible, choice, close]);
 
   useEffect(() => () => clearTimeout(hideTimer.current), []);
+
+  // Custom events (lib/analytics) are sent only while GTM is actually running with consent.
+  useEffect(() => {
+    setAnalyticsOn(Boolean(loadTag && trackingHost && choice === "granted"));
+  }, [loadTag, trackingHost, choice]);
 
   const decide = (value) => {
     saveConsent(value);

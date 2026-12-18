@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
+import { track } from "@/lib/analytics";
 
 const NS = "30min";
 
@@ -33,6 +34,14 @@ export default function CalEmbed() {
     if (!Cal.ns?.[NS]) Cal("init", NS, { origin: "https://app.cal.com" });
     Cal.ns[NS]("inline", { elementOrSelector: "#cal-inline", config: { layout: "month_view" }, calLink: site.calLink });
     Cal.ns[NS]("ui", { hideEventTypeDetails: false, layout: "month_view", cssVarsPerTheme: { light: { "cal-brand": "#5756A6" }, dark: { "cal-brand": "#B9B8F5" } } });
+    // Confirmed bookings only (Cal.com reports them from inside the embed). No booking details are sent.
+    if (!window.__trdCalBookingHook) {
+      window.__trdCalBookingHook = true;
+      let last = 0;
+      const done = () => { if (Date.now() - last < 10000) return; last = Date.now(); track("booking_completed", { booking_source: "contact_page_calendar" }); };
+      Cal.ns[NS]("on", { action: "bookingSuccessfulV2", callback: done });
+      Cal.ns[NS]("on", { action: "bookingSuccessful", callback: done });
+    }
     // If nothing has rendered after a while (blocked script, offline), show the fallback link.
     const t = setTimeout(() => { if (!document.querySelector("#cal-inline iframe")) setFailed(true); }, 9000);
     return () => clearTimeout(t);

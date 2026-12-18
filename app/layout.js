@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import CookieConsent from "@/components/CookieConsent";
+import AnalyticsEvents from "@/components/AnalyticsEvents";
 import { site } from "@/lib/site";
 
 const sans = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans", display: "swap" });
@@ -54,6 +55,7 @@ export default function RootLayout({ children }) {
         <Reveal />
         {/* Analytics loads only after consent, only on Vercel production builds and only on the live domain. */}
         <CookieConsent analytics={process.env.VERCEL_ENV === "production"} />
+        <AnalyticsEvents />
       </body>
     </html>
   );

@@ -71,12 +71,12 @@ export default function PrivacyPolicy() {
             <h3>WhatsApp and email</h3>
             <p>WhatsApp links on this site open WhatsApp, a service run by Meta, with a suggested first message. Nothing is sent until you choose to send it. This site does not load any WhatsApp code. If you email or message me, I receive your message and contact details and use them to reply.</p>
             <h3>Analytics (only with your consent)</h3>
-            <p>If you accept analytics cookies, Google Analytics 4 measures how the site is used: pages viewed, how far you scroll, clicks on links to other websites, file downloads and interactions with forms (not what you type in them), along with general information such as device type, browser and approximate location. I use this to see which pages help visitors and to improve the site. Advertising features stay switched off.</p>
+            <p>If you accept analytics cookies, Google Analytics 4 measures how the site is used: pages viewed, how far you scroll, clicks on links to other websites, file downloads and interactions with forms (not what you type in them), along with general information such as device type, browser and approximate location. I also count a few actions that show whether the site is useful: clicks on “book a call”, WhatsApp and email links, the first click into the booking calendar, a booking confirmed through the calendar on the contact page, a sent contact form (only the service you picked, never what you typed), and views of service and case study pages. These events never include your name, email address, phone number or message. I use this to see which pages help visitors and to improve the site. Advertising features stay switched off.</p>
             <h3>Hosting</h3>
             <p>The site is hosted on <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>. Like any web host, Vercel processes technical data such as your IP address and browser details to deliver pages and keep the service secure. Fonts are served from this website’s own domain, not loaded from Google Fonts.</p>
 
             <h2 id="cookies">Cookies and analytics</h2>
-            <p>This site sets no cookies until you make a choice. Your cookie choice itself is saved in your browser’s local storage (not a cookie). The table below lists what can be stored.</p>
+            <p>This website sets no cookies of its own, and no analytics cookies are set until you accept. Your cookie choice itself is saved in your browser’s local storage (not a cookie). The table below lists what can be stored.</p>
             <div className="table-scroll">
               <table>
                 <thead><tr><th scope="col">Name</th><th scope="col">Set by</th><th scope="col">Purpose</th><th scope="col">Duration</th></tr></thead>
@@ -84,11 +84,12 @@ export default function PrivacyPolicy() {
                   <tr><td><code>trd-consent</code> (local storage)</td><td>This website</td><td>Remembers whether you accepted or rejected analytics</td><td>6 months, then you are asked again</td></tr>
                   <tr><td><code>_ga</code></td><td>Google Analytics (only after you accept)</td><td>Distinguishes visitors</td><td>Up to 2 years</td></tr>
                   <tr><td><code>_ga_MXRL246R4Z</code></td><td>Google Analytics (only after you accept)</td><td>Keeps track of the current visit</td><td>Up to 2 years</td></tr>
+                  <tr><td><code>__cf_bm</code></td><td>Cloudflare, for Cal.com (contact page calendar)</td><td>Protects Cal.com against automated traffic</td><td>Short-lived (Cloudflare documents 30 minutes)</td></tr>
                 </tbody>
               </table>
             </div>
             <p>Analytics is loaded through Google Tag Manager, which is itself only loaded after you accept. Google’s own cookie and data practices are described in <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites that use its services</a>.</p>
-            <p>Cal.com’s booking calendar on the contact page is delivered from Cal.com’s own website and may use its own storage to make booking work. See <a href="https://cal.com/privacy" target="_blank" rel="noopener noreferrer">Cal.com’s privacy policy</a>.</p>
+            <p>The booking calendar on the contact page is delivered from Cal.com’s own website (app.cal.com) and loads whether or not you accept analytics, because it is how calls are booked. When I checked it, it set one cookie, <code>__cf_bm</code>, on cal.com. This is a short-lived security cookie from Cloudflare, Cal.com’s network provider, used to filter out automated traffic. The contact page also shows small AI-assistant logos loaded from app.cal.com. See <a href="https://cal.com/privacy" target="_blank" rel="noopener noreferrer">Cal.com’s privacy policy</a>.</p>
 
             <h2 id="consent">Your cookie choices</h2>
             <p>The first time you visit, a small card asks whether you accept analytics cookies. You can ignore it and keep browsing: everything on the site works either way, and analytics stays off unless you accept.</p>
