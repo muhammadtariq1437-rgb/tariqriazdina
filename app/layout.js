@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import Analytics from "@/components/Analytics";
 import { site } from "@/lib/site";
 
 const sans = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans", display: "swap" });
@@ -51,6 +52,8 @@ export default function RootLayout({ children }) {
         <Footer />
         <WhatsAppFloat />
         <Reveal />
+        {/* Only production builds on Vercel include the tag; the component also checks the hostname. */}
+        {process.env.VERCEL_ENV === "production" && <Analytics />}
       </body>
     </html>
   );
