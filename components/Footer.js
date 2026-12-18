@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { site, whatsappHref } from "@/lib/site";
 import { services } from "@/lib/services";
-import BookButton from "./BookButton";
 import Logo from "./Logo";
 import CookieSettingsButton from "./CookieSettingsButton";
 
@@ -10,10 +9,6 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
-        <div className="footer-top">
-          <h2 className="h2">Ready to be <em>the answer</em> in your market?</h2>
-          <BookButton className="btn btn-light">Book a free 30-minute call</BookButton>
-        </div>
         <div className="footer-grid">
           <div>
             <div className="logo"><Logo variant="white" height={28} /></div>
@@ -25,19 +20,18 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Get found</h4>
-            <ul>{services.filter((s) => s.pillar === "rank").map((s) => <li key={s.slug}><Link href={`/services#${s.slug}`}>{s.name.replace(" & Google Business Profile", "")}</Link></li>)}</ul>
+            <h2 className="foot-h">Get found</h2>
+            <ul>{services.filter((s) => s.pillar === "rank").map((s) => <li key={s.slug}><Link href={s.page || `/services#${s.slug}`}>{s.name.replace(" & Google Business Profile", "")}</Link></li>)}</ul>
           </div>
           <div>
-            <h4>AI search & strategy</h4>
-            <ul>{services.filter((s) => s.pillar !== "rank").map((s) => <li key={s.slug}><Link href={`/services#${s.slug}`}>{s.name}</Link></li>)}</ul>
+            <h2 className="foot-h">AI search & strategy</h2>
+            <ul>{services.filter((s) => s.pillar !== "rank").map((s) => <li key={s.slug}><Link href={s.page || `/services#${s.slug}`}>{s.name}</Link></li>)}</ul>
           </div>
           <div>
-            <h4>Explore</h4>
+            <h2 className="foot-h">Explore</h2>
             <ul>
+              <li><Link href="/services">Ways to work together</Link></li>
               <li><Link href="/services/seo">SEO services</Link></li>
-              <li><Link href="/services/aeo">AEO services</Link></li>
-              <li><Link href="/services/geo">GEO services</Link></li>
               <li><Link href="/results">Selected Work</Link></li>
               <li><Link href="/about">About Tariq</Link></li>
               <li><Link href="/contact">Contact</Link></li>

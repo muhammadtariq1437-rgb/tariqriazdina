@@ -1,13 +1,12 @@
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import CalEmbed from "@/components/CalEmbed";
-import AskAIBook from "@/components/AskAIBook";
 import { Crumbs, Schema } from "@/components/ServiceParts";
 import { site, whatsappHref, shareImage } from "@/lib/site";
 
 export const metadata = {
   title: { absolute: "Contact Tariq Riaz Dina | Book a Free SEO Strategy Call" },
-  description: "Book a free 30-minute SEO, AEO and GEO strategy call with Tariq Riaz Dina, or email, call or send an enquiry. Pick a time that suits you on the calendar.",
+  description: "Book a free 30-minute SEO, AEO and GEO strategy call with Tariq Riaz Dina, or email, message on WhatsApp or send an inquiry. Choose a time on the calendar.",
   alternates: { canonical: "/contact" },
   openGraph: { images: [shareImage], title: "Book a free SEO strategy call with Tariq Riaz Dina", url: `${site.url}/contact` },
   twitter: { card: "summary_large_image", images: [shareImage.url], title: "Book a free SEO strategy call with Tariq Riaz Dina" },
@@ -35,7 +34,7 @@ const agenda = [
 ];
 
 const next = [
-  ["You book or write", "Pick a time on the calendar, or send the form. Either way it comes straight to me."],
+  ["You book or write", "Choose a time on the calendar, or send the form. Either way it comes straight to me."],
   ["I do my homework", "Before we talk I look at your site, your rankings and how AI assistants describe you."],
   ["We talk for 30 minutes", "Straight answers on what’s working, what isn’t and what to do first."],
   ["You get a clear proposal", "Only if it’s a fit: a fixed scope, timeline and price, in writing."],
@@ -68,7 +67,9 @@ export default function Contact() {
               Thirty minutes on your business, your buyers and where you stand on Google and in AI answers. You leave with three
               clear priorities, even if we never work together.
             </p>
-            <AskAIBook />
+            <div className="btn-row">
+              <a href="#book" className="btn">Choose a time</a>
+            </div>
           </div>
           <ul className="channels" aria-label="Ways to reach me">
             {channels.map((c) => (
@@ -88,16 +89,24 @@ export default function Contact() {
       <section className="section-sm" id="book">
         <div className="wrap book-grid">
           <div className="book-side">
-            <span className="kicker">Pick a time</span>
+            <span className="kicker">Free 30-minute call</span>
             <h2 className="h2">What will I take away from <em>a free 30-minute call?</em></h2>
-            <p className="answer">You’ll leave with three priorities for improving how customers find and contact you.</p>
+            <p className="answer">Three priorities for improving how customers find and contact you.</p>
             <ol className="agenda">
               {agenda.map(([t, b], k) => <li key={t}><span>0{k + 1}</span><div><b>{t}</b><p>{b}</p></div></li>)}
             </ol>
             <p className="bring"><b>What to bring:</b> your website, the services and areas that matter most, and Search Console or GA4 access if you have it.</p>
-            <p className="muted">To book, pick a time on the calendar. Times show in your own time zone. Need a different slot? Email <a href={`mailto:${site.email}`} className="link-u">{site.email}</a>.</p>
+            <p className="muted">Times show in your own time zone, and you get a calendar invite straight away. Need a different slot? Email <a href={`mailto:${site.email}`} className="link-u">{site.email}</a>.</p>
           </div>
-          <CalEmbed />
+          <div className="cal-col">
+            <h2 className="h3 cal-head" id="choose-time">Choose a time</h2>
+            <CalEmbed />
+            <p className="cal-alt">
+              Prefer to write? <a href={`mailto:${site.email}`} className="link-u">Email me</a> or{" "}
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="link-u">message me on WhatsApp<span className="sr-only"> (opens WhatsApp)</span></a>.
+              {" "}Calendar not loading? <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="link-u">Open it on Cal.com<span className="sr-only"> (opens in a new tab)</span></a>.
+            </p>
+          </div>
         </div>
       </section>
 

@@ -42,8 +42,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
       <head>
-        {/* Marks JS as available before first paint: no-JS visitors get fully static, readable content. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Marks JS as available before first paint: no-JS visitors get fully static, readable content.
+            If the page's scripts fail to start, the class is removed after 4s so hidden content shows. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__trdReveal)document.documentElement.classList.remove('js')},4000)" }} />
       </head>
       <body>
         <a href="#main" className="skip">Skip to content</a>

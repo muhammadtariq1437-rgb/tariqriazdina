@@ -4,10 +4,10 @@ import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/FinalCTA";
 import SearchShowcase from "@/components/SearchShowcase";
 import { AioAnatomy, QuestionCloud, SchemaCard } from "@/components/Illustrations";
-import { Crumbs, Faq, Projects, Schema, serviceSchema } from "@/components/ServiceParts";
+import { Crumbs, Faq, RelatedProject, SampleLabel, Schema, serviceSchema } from "@/components/ServiceParts";
 
-const title = "Answer Engine Optimization (AEO) Services | Tariq Riaz Dina";
-const description = "AEO services that make your content the answer Google quotes in AI Overviews, AI Mode, featured snippets and voice results, with your business cited as the source.";
+const title = "Answer Engine Optimization for Service Businesses | Tariq Riaz Dina";
+const description = "Answer engine optimization (AEO) for service businesses: clear, well-structured answers that are easier for Google’s AI Overviews, AI Mode and featured snippets to quote.";
 
 export const metadata = {
   title: { absolute: title },
@@ -21,7 +21,7 @@ const faqs = [
   { q: "What is the difference between AEO and SEO?", a: "SEO earns your page a position in the search results. AEO earns your content a place inside the answer itself, in AI Overviews, AI Mode, featured snippets and voice results. AEO builds on SEO, so I plan them together." },
   { q: "Which pages should be optimized for AEO first?", a: "The pages that answer high-intent questions: service pages, pricing and process pages, and FAQs. They influence buying decisions most and are the pages Google is most likely to quote." },
   { q: "Does schema markup guarantee an AI Overview citation?", a: "No. Schema helps search engines understand your content, but Google chooses its sources based on how well a page answers the question and how much it trusts the site." },
-  { q: "How do you measure AEO results?", a: "I track a fixed set of priority questions each month and record whether your business is quoted or cited in AI Overviews, AI Mode and snippets, alongside the traffic and enquiries those pages bring." },
+  { q: "How do you measure AEO results?", a: "I track a fixed set of priority questions each month and record whether your business is quoted or cited in AI Overviews, AI Mode and snippets, alongside the traffic and inquiries those pages bring." },
   { q: "Is AEO worth it for a local business?", a: "Yes. Local buyers ask Google questions before they call, such as cost, timelines and what to look for. Being the source Google quotes puts your name in front of them at that moment." },
 ];
 
@@ -29,7 +29,7 @@ const rows = [
   ["Goal", "Rank a page in the results", "Be quoted inside Google’s answer", "Be recommended by AI assistants"],
   ["Where it shows", "Google’s organic results and Maps", "AI Overviews, AI Mode, snippets, voice", "ChatGPT, Gemini, Perplexity"],
   ["What wins", "Relevance, technical health, authority", "Clear, direct, well-structured answers", "A trusted brand mentioned across the web"],
-  ["How it’s measured", "Rankings, traffic, enquiries", "Citations for priority questions", "Share of voice across assistants"],
+  ["How it’s measured", "Rankings, traffic, inquiries", "Citations for priority questions", "Share of voice across assistants"],
 ];
 
 const method = [
@@ -40,6 +40,19 @@ const method = [
   { t: "Track and refine", d: "Monthly checks of who Google cites for each question, then updates where a competitor is quoted instead of you." },
 ];
 
+// Sample before-and-after answer for an illustrative remodeler. Placeholders
+// in brackets stand in for the business's own figures. Not client data.
+const sampleAnswer = {
+  q: "How long does a bathroom remodel take?",
+  before: "Every project is unique, so timelines vary. Contact us to discuss your project and we’ll be happy to help.",
+  after: [
+    ["Answer", "Most of our bathroom remodels take [X–Y] weeks once materials arrive."],
+    ["Conditions", "Moving plumbing, changing the layout or custom tile adds time."],
+    ["Evidence", "Based on our completed bathroom projects in [area] over the last [period]."],
+    ["Exceptions", "Permit reviews can add weeks. We confirm the schedule in your written estimate."],
+  ],
+};
+
 export default function AeoPage() {
   return (
     <>
@@ -47,14 +60,14 @@ export default function AeoPage() {
         <div className="wrap">
           <Crumbs name="AEO" />
           <span className="kicker">Answer Engine Optimization</span>
-          <h1 className="h1">AEO services: become the answer <em>Google gives.</em></h1>
+          <h1 className="h1">Answer engine optimization <em>for service businesses.</em></h1>
           <p className="lead">
-            More searches now end on the results page. I structure your expertise so Google’s AI Overviews, AI Mode and
-            featured snippets quote your answer and name your business as the source.
+            Make your expertise easier to quote. I structure your answers so Google’s AI Overviews, AI Mode and featured
+            snippets can understand them. Google decides what it shows, so no one can promise placement.
           </p>
           <div className="btn-row">
             <BookButton className="btn">Book a free strategy call</BookButton>
-            <Link href="/results" className="btn btn-line">See selected work</Link>
+            <Link href="#sample" className="btn btn-line">See a before-and-after answer</Link>
           </div>
           <QuestionCloud />
         </div>
@@ -64,21 +77,40 @@ export default function AeoPage() {
         <div className="wrap split">
           <div>
             <span className="kicker" data-reveal><b>01</b> The short answer</span>
-            <h2 className="h2" data-reveal>What is answer engine optimization?</h2>
+            <h2 className="h2" data-reveal>How can I make a complex service easier to <em>explain in search results?</em></h2>
             <div className="answer-box" data-reveal>
-              <p>
-                Answer engine optimization (AEO) is the practice of structuring your content so search engines can lift it
-                as a direct answer, in AI Overviews, AI Mode, featured snippets and voice results, and cite your business as
-                the source.
-              </p>
+              <p>Answer one customer question clearly, then show the conditions, evidence and exceptions.</p>
             </div>
             <p data-reveal>
-              It builds on <Link href="/services/seo" className="body-link">SEO</Link>: Google mostly quotes pages it already
-              trusts and ranks. The difference is the target. Instead of a blue link, you win the answer, the source link
-              beside it and the follow-up questions underneath.
+              Answer engine optimization (AEO) structures your content so search engines can lift it as a direct answer, in
+              AI Overviews, AI Mode, featured snippets and voice results. It builds on{" "}
+              <Link href="/services/seo" className="body-link">SEO</Link>: Google mostly quotes pages it already trusts and ranks.
             </p>
           </div>
           <div data-reveal><AioAnatomy /></div>
+        </div>
+      </section>
+
+      <section className="section sand" id="sample">
+        <div className="wrap">
+          <div className="s-head">
+            <div>
+              <span className="kicker" data-reveal><b>02</b> Before and after</span>
+              <h2 className="h2" data-reveal>What does a quotable answer <em>look like?</em></h2>
+            </div>
+            <p className="lead answer" data-reveal>It answers first, then gives the conditions, evidence and exceptions a buyer needs.</p>
+          </div>
+          <div className="before-after" data-reveal>
+            <SampleLabel>Sample · an illustrative remodeler; bracketed figures are placeholders</SampleLabel>
+            <p className="ba-q">“{sampleAnswer.q}”</p>
+            <div className="ba-grid">
+              <div className="ba before"><span>Before</span><p>{sampleAnswer.before}</p></div>
+              <div className="ba after">
+                <span>After</span>
+                <dl>{sampleAnswer.after.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -86,7 +118,7 @@ export default function AeoPage() {
         <div className="wrap">
           <div className="s-head">
             <div>
-              <span className="kicker" data-reveal><b>02</b> Side by side</span>
+              <span className="kicker" data-reveal><b>03</b> Side by side</span>
               <h2 className="h2" data-reveal>SEO, AEO and GEO: <em>what’s the difference?</em></h2>
             </div>
             <p className="lead" data-reveal>
@@ -111,10 +143,10 @@ export default function AeoPage() {
         <div className="wrap">
           <div className="s-head">
             <div>
-              <span className="kicker" data-reveal><b>03</b> In Google’s answers</span>
-              <h2 className="h2" data-reveal>Questions answered, <em>sources cited.</em></h2>
+              <span className="kicker" data-reveal><b>04</b> Illustrative examples</span>
+              <h2 className="h2" data-reveal>How might an answer <em>appear in Google?</em></h2>
             </div>
-            <p className="lead" data-reveal>The kind of questions buyers ask Google before they get in touch, answered with the businesses I work with.</p>
+            <p className="lead answer" data-reveal>These examples are recreated from each site’s live title and description. They aren’t captures of real answers.</p>
           </div>
           <SearchShowcase set="aeo" label="AEO in action" />
         </div>
@@ -124,11 +156,12 @@ export default function AeoPage() {
         <div className="wrap split">
           <div data-reveal><SchemaCard /></div>
           <div>
-            <span className="kicker" data-reveal><b>04</b> My method</span>
-            <h2 className="h2" data-reveal>How I make your content <em>quotable.</em></h2>
+            <span className="kicker" data-reveal><b>05</b> My method</span>
+            <h2 className="h2" data-reveal>How do you make content <em>easier to quote?</em></h2>
+            <p className="answer" data-reveal>Five steps, starting with the questions your buyers actually ask.</p>
             <p data-reveal>
               Every engagement starts with an{" "}
-              <Link href="/services#seo-audit" className="body-link">audit of your search and AI visibility</Link>, then follows five steps.
+              <Link href="/services/seo-audit" className="body-link">audit of your search and AI visibility</Link>.
             </p>
             <ol className="method">
               {method.map((m) => <li key={m.t} data-reveal><div><h3>{m.t}</h3><p>{m.d}</p></div></li>)}
@@ -137,16 +170,21 @@ export default function AeoPage() {
         </div>
       </section>
 
-      <Projects className="section sand" kicker="Projects" title={<>Brands Google <em>can quote.</em></>} lead="Businesses I work with across agency, wellness and construction." />
+      <RelatedProject
+        slug="mazzamuto-construction"
+        question={<>Which project uses <em>question-led pages?</em></>}
+        answer="Mazzamuto Construction answers cost, timeline, permit and hiring questions, one question per page."
+        why="See how the pages are structured, and what would show they work."
+      />
 
       <Faq
         className="section paper"
-        title={<>AEO, <em>answered.</em></>}
+        title={<>What do owners ask <em>about AEO?</em></>}
         aside={<p>Prefer to talk it through? You work with me directly, from the first call onward. <Link href="/about" className="body-link">Meet Tariq</Link>.</p>}
         faqs={faqs}
       />
 
-      <FinalCTA title={<>Let’s make you <em>the answer.</em></>} cta="Book a free strategy call" secondary={null} />
+      <FinalCTA title={<>Which questions should your pages <em>answer first?</em></>} text="Book a free 30-minute call. You’ll leave with three priorities, including the buyer questions to answer first." cta="Book a free strategy call" secondary={null} />
       <Schema data={serviceSchema({ slug: "aeo", name: "Answer Engine Optimization (AEO) services", serviceType: "Answer Engine Optimization", description, faqs })} />
     </>
   );

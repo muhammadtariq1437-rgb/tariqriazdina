@@ -3,12 +3,12 @@ import Image from "next/image";
 import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/FinalCTA";
 import HeroPlate from "@/components/HeroPlate";
-import Industries from "@/components/Industries";
+import EngagementOptions from "@/components/EngagementOptions";
 import SearchShowcase from "@/components/SearchShowcase";
 import ResultCard from "@/components/ResultCard";
 import { site } from "@/lib/site";
-import { pillars, services } from "@/lib/services";
-import { process, faqs } from "@/lib/content";
+import { pillars } from "@/lib/services";
+import { process, faqs, testimonials } from "@/lib/content";
 import { getVisibleResults, toPublic } from "@/lib/results";
 import { caseStudies, projectCard } from "@/lib/caseStudies";
 
@@ -26,9 +26,9 @@ const faqSchema = {
 
 // One example of each problem, linked to the service that solves it.
 const startChecks = [
-  { where: "Google Maps", example: "Your business doesn’t appear when someone nearby searches “kitchen remodel near me”.", link: "Not showing up in Google Maps?", href: "/services#local-seo" },
-  { where: "Your website", example: "Searchers land on a blog post about costs, then leave without opening the matching service page.", link: "Visitors not reaching your service pages?", href: "/services#seo-audit" },
-  { where: "AI search", example: "ChatGPT names three competitors when a buyer asks for a shortlist in your city, and you aren’t one of them.", link: "Left out of AI recommendations?", href: "/services#generative-engine-optimization" },
+  { where: "Google Maps", example: "Your business doesn’t appear when someone nearby searches “kitchen remodel near me”.", link: "Not showing up in Google Maps?", href: "/services/local-seo" },
+  { where: "Your website", example: "Searchers land on a blog post about costs, then leave without opening the matching service page.", link: "Visitors not reaching your service pages?", href: "/services/seo" },
+  { where: "AI search", example: "ChatGPT names three competitors when a buyer asks for a shortlist in your city, and you aren’t one of them.", link: "Left out of AI recommendations?", href: "/services/geo" },
 ];
 
 // Role, observable work and evidence status for each project card. Facts come
@@ -84,41 +84,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Search showcase ── */}
-      <section className="dark console-sec" id="platforms">
-        <div className="wrap">
-          <div className="s-head">
-            <div>
-              <span className="kicker" data-reveal><b>01</b> Where to start</span>
-              <h2 className="h2" data-reveal>Should I focus on Google Maps, my website or <em>AI search first?</em></h2>
-            </div>
-            <p className="lead answer" data-reveal>
-              Start where customers lose you. Check local discovery, then service-page visits, then inquiries.
-            </p>
-          </div>
-          <ol className="start-checks" data-reveal>
-            {startChecks.map((c, k) => (
-              <li key={c.where}>
-                <span className="sc-where">0{k + 1} · {c.where}</span>
-                <p>{c.example}</p>
-                <Link href={c.href} className="text-link">{c.link} <span className="arr" aria-hidden="true">→</span></Link>
-              </li>
-            ))}
-          </ol>
-          <p className="console-intro">What being found looks like: ST Revolution, MindWorx Hypnosis and Mazzamuto Construction across six platforms.</p>
-          <SearchShowcase label="Search showcase: my ranking projects across six platforms" caseStudies={caseSlugs} />
-          <p className="console-note console-note-end">
-            <Link href="/services" className="text-link">How I make it happen <span className="arr" aria-hidden="true">→</span></Link>
-          </p>
-        </div>
-      </section>
-
-      {/* ── Results ── */}
+      {/* ── Selected work ── */}
       <section className="section" id="results">
         <div className="wrap">
           <div className="s-head">
             <div>
-              <span className="kicker" data-reveal><b>02</b> See what I worked on</span>
+              <span className="kicker" data-reveal><b>01</b> See what I worked on</span>
               <h2 className="h2" data-reveal>How can I tell what Tariq actually did <em>on a project?</em></h2>
             </div>
             <p className="lead answer" data-reveal>Each project separates my role, the work and the evidence available.</p>
@@ -137,25 +108,42 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Services ── */}
-      <section className="section sand">
+      {/* ── Interactive example (illustrative) ── */}
+      <section className="section paper console-sec" id="platforms">
+        <div className="wrap">
+          <div className="s-head">
+            <div>
+              <span className="kicker" data-reveal><b>02</b> Illustrative examples</span>
+              <h2 className="h2" data-reveal>How do these projects appear in search <em>and AI answers?</em></h2>
+            </div>
+            <p className="lead answer" data-reveal>These are recreations built from each site’s live title and description, not ranking captures.</p>
+          </div>
+          <SearchShowcase label="Illustrative examples: how three projects could appear across six platforms" caseStudies={caseSlugs} />
+        </div>
+      </section>
+
+      {/* ── Services, with the first 90 days ── */}
+      <section className="section dark">
         <div className="wrap">
           <div className="s-head">
             <div>
               <span className="kicker" data-reveal><b>03</b> What I do</span>
-              <h2 className="h2" data-reveal>Why am I getting more Google traffic but <em>no more calls?</em></h2>
+              <h2 className="h2" data-reveal>Should I focus on Google Maps, my website or <em>AI search first?</em></h2>
             </div>
-            <p className="lead answer" data-reveal>Your visitors may be finding advice when you need them to find a service.</p>
+            <p className="lead answer" data-reveal>
+              Start where customers lose you. Check local discovery, then service-page visits, then inquiries.
+            </p>
           </div>
-          <div className="traffic-check" data-reveal>
-            <h3>How to check before you change any copy</h3>
-            <ol>
-              <li>In Google Search Console, compare the queries that land on your articles with the queries that reach your service pages.</li>
-              <li>In GA4 or your call tracking, count calls, form fills and bookings by landing page, not just visits.</li>
-              <li>If articles win the traffic but service pages win the inquiries, link each article to the service that answers the reader’s next question.</li>
-            </ol>
-          </div>
-          <p className="pillars-intro" data-reveal>Three ways I turn that traffic into calls:</p>
+          <ol className="start-checks" data-reveal>
+            {startChecks.map((c, k) => (
+              <li key={c.where}>
+                <span className="sc-where">0{k + 1} · {c.where}</span>
+                <p>{c.example}</p>
+                <Link href={c.href} className="text-link">{c.link} <span className="arr" aria-hidden="true">→</span></Link>
+              </li>
+            ))}
+          </ol>
+          <p className="pillars-intro" data-reveal>Three ways I turn searches into calls:</p>
           <div className="pillars">
             {pillars.map((p, k) => (
               <div key={p.id} className="pillar" data-reveal style={{ "--d": `${k * 100}ms` }}>
@@ -167,15 +155,30 @@ export default function Home() {
                   {p.ctas?.map((c, i) => (
                     <Link key={c.href} href={c.href} className={`btn ${i ? "btn-line" : ""} btn-sm`}>{c.label} <span className="arr" aria-hidden="true">→</span></Link>
                   ))}
-                  {p.book && <BookButton className="btn btn-sm">{p.book}</BookButton>}
                 </div>
               </div>
             ))}
           </div>
+          <div className="first-90">
+            <h3 className="h3" data-reveal>What happens in the first 90 days?</h3>
+            <p className="answer" data-reveal>A free call, an audit, then the highest-impact fixes first, with progress reviewed every month.</p>
+            <div className="steps" data-reveal>
+              {process.map((s, k) => (
+                <div key={s.title} className="step" style={{ "--d": `${400 + k * 500}ms` }}>
+                  <span className="when">{s.when}</span>
+                  <h4>{s.title}</h4>
+                  <p>{s.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <p className="console-note-end" data-reveal>
+            <Link href="/services" className="text-link">Compare all services <span className="arr" aria-hidden="true">→</span></Link>
+          </p>
         </div>
       </section>
 
-      {/* ── About teaser ── */}
+      {/* ── About ── */}
       <section className="section">
         <div className="wrap intro">
           <div className="intro-img" data-reveal>
@@ -188,63 +191,46 @@ export default function Home() {
             <dl className="roles" data-reveal>
               <div><dt>Me</dt><dd>I run the audit, set the priorities, brief each change and review it before it goes live. Every month I report on progress.</dd></div>
               <div><dt>You</dt><dd>You share access, approve the priorities and tell me which customers and services matter most.</dd></div>
-              <div><dt>Your developer or writers</dt><dd>If you have them, I hand over clear, prioritised tasks. If you don’t, we agree who makes each change before work starts.</dd></div>
+              <div><dt>Your developer or writers</dt><dd>If you have them, I hand over clear, prioritized tasks. If you don’t, we agree who makes each change before work starts.</dd></div>
             </dl>
-                        <div className="btn-row" data-reveal>
-              <BookButton className="btn">Hire me as your strategist</BookButton>
-              <Link href="/about" className="btn btn-line">My story <span className="arr">→</span></Link>
+            <div className="btn-row" data-reveal>
+              <Link href="/about" className="btn btn-line">My story <span className="arr" aria-hidden="true">→</span></Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Process ── */}
-      <section className="section dark">
+      {/* ── Engagement options ── */}
+      <section className="section sand">
         <div className="wrap">
           <div className="s-head">
             <div>
-              <span className="kicker" data-reveal><b>05</b> How it works</span>
-              <h2 className="h2" data-reveal>What happens in <em>the first 90 days?</em></h2>
+              <span className="kicker" data-reveal><b>05</b> Ways to work together</span>
+              <h2 className="h2" data-reveal>Do I need an SEO audit, a project <em>or ongoing support?</em></h2>
             </div>
-            <p className="lead answer" data-reveal>A free call, an audit, then the highest-impact fixes first, with progress reviewed every month.</p>
+            <p className="lead answer" data-reveal>An audit for priorities, a project for one defined change, or ongoing support for regular work.</p>
           </div>
-          <div className="steps" data-reveal>
-            {process.map((s, k) => (
-              <div key={s.title} className="step" style={{ "--d": `${400 + k * 500}ms` }}>
-                <span className="when">{s.when}</span>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-              </div>
-            ))}
-          </div>
-          <div className="btn-row" style={{ marginTop: 56 }} data-reveal>
-            <BookButton className="btn btn-light">Start with a free 30-minute call</BookButton>
-          </div>
+          <EngagementOptions />
         </div>
       </section>
 
-      {/* ── Industries ── */}
-      <section className="section paper">
-        <div className="wrap">
-          <div className="s-head">
-            <div>
-              <span className="kicker" data-reveal><b>06</b> Industries</span>
-              <h2 className="h2" data-reveal>Is my type of business <em>a good fit?</em></h2>
-            </div>
-            <p className="lead answer" data-reveal>Usually, if customers search before they call you. These are the markets I know best.</p>
+      {testimonials.length > 0 && (
+        <section className="section">
+          <div className="wrap">
+            <span className="kicker" data-reveal>Testimonials</span>
+            <h2 className="h2" data-reveal>What do clients say <em>about working with me?</em></h2>
+            <div className="quotes">{testimonials.map((t) => <blockquote key={t.name}><p>{t.quote}</p><cite>{t.name}, {t.role}</cite></blockquote>)}</div>
           </div>
-          <Industries />
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ── FAQ ── */}
       <section className="section paper">
         <div className="wrap faq-grid">
           <div>
-            <span className="kicker" data-reveal><b>07</b> Questions</span>
+            <span className="kicker" data-reveal><b>06</b> Questions</span>
             <h2 className="h2" data-reveal>What do business owners ask <em>before we talk?</em></h2>
-            <p className="lead answer" data-reveal style={{ marginTop: 20 }}>Timelines, industries, markets and results. Straight answers below.</p>
-            <div data-reveal style={{ marginTop: 28 }}><BookButton className="btn">Ask me on a call</BookButton></div>
+            <p className="lead answer" data-reveal style={{ marginTop: 20 }}>Fit, timelines, markets and results. Straight answers below.</p>
           </div>
           <div className="faq" data-reveal>
             {faqs.map((f, k) => (

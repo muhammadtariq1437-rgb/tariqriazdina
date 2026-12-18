@@ -26,7 +26,7 @@ const domainOf = (u) => u?.replace(/^https?:\/\//, "").replace(/\/$/, "");
 const reporting = [
   ["Real numbers only", "Rankings, traffic and leads appear here only with a source, a date range and the client’s permission."],
   ["Dated captures", "Every Google or AI appearance is logged with the exact query, date, location and device."],
-  ["Leads over vanity", "Calls, bookings and enquiries matter more than impressions. Reports lead with them."],
+  ["Leads over vanity", "Calls, bookings and inquiries matter more than impressions. Reports lead with them."],
   ["Plain English", "Monthly reports a business owner can read in five minutes and act on."],
 ];
 
@@ -171,7 +171,7 @@ export default function ResultsPage() {
         </div>
       </section>
 
-      <FinalCTA kicker="Your project next" title={<>Let’s plan <em>your growth.</em></>} cta="Discuss your project" secondary={{ href: "/contact#enquiry", label: "Send an enquiry" }} />
+      <FinalCTA kicker="Your project next" title={<>Let’s plan <em>your growth.</em></>} cta="Discuss your project" secondary={{ href: "/contact#enquiry", label: "Send an inquiry" }} />
       <Schema data={schema} />
     </>
   );

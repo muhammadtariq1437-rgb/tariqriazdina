@@ -1,12 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
 import { projectOf, scenes } from "@/lib/showcase";
+import { useMotionPaused } from "@/lib/motion";
 
 // Small rotating panel under the portrait: where my ranking projects appear in the
-// search showcase. Pausable.
+// search showcase. Illustrative, labelled as such. Its pause is shared with the
+// showcase, so one button stops all rotating examples.
 export default function HeroPlate() {
   const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useMotionPaused();
   const [hold, setHold] = useState(false);
   const [reduced, setReduced] = useState(false);
   useEffect(() => { setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
@@ -24,6 +26,7 @@ export default function HeroPlate() {
       onFocus={(e) => { if (e.target.matches(":focus-visible")) setHold(true); }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHold(false); }}
     >
+      <p className="plate-label">Illustrative examples</p>
       <div className="plate-row">
         <div className="plate-stage">
           {scenes.map((sc, k) => (
@@ -34,7 +37,7 @@ export default function HeroPlate() {
           ))}
         </div>
         {!reduced && (
-          <button type="button" className="plate-btn" onClick={() => setPaused((v) => !v)} aria-pressed={paused} aria-label={paused ? "Resume rotating examples" : "Pause rotating examples"}>
+          <button type="button" className="plate-btn" onClick={() => setPaused(!paused)} aria-pressed={paused} aria-label={paused ? "Resume rotating examples" : "Pause rotating examples"} title={paused ? "Resume rotating examples" : "Pause rotating examples"}>
             {paused
               ? <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor" /></svg>
               : <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor" /></svg>}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ResultCard from "@/components/ResultCard";
 import { getPublishedResults, toPublic } from "@/lib/results";
+import { projectCard } from "@/lib/caseStudies";
 import { site } from "@/lib/site";
 
 // Structured data. Render it LAST on a page: a hidden <script> as the first
@@ -82,6 +83,37 @@ export function Faq({ kicker = "Questions", title, aside, faqs, className = "sec
               <p>{f.a}</p>
             </details>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Marks a sample or illustrative report so it is never read as client data.
+export function SampleLabel({ children = "Sample, not client data" }) {
+  return <p className="sample-label">{children}</p>;
+}
+
+// One project relevant to the page, with the relationship stated.
+export function RelatedProject({ slug, question, answer, why }) {
+  const r = getPublishedResults().find((x) => x.slug === slug);
+  if (!r) return null;
+  const rel = projectCard[slug]?.relation;
+  return (
+    <section className="section-sm">
+      <div className="wrap">
+        <div className="related-proj">
+          <div>
+            <span className="kicker" data-reveal>Related project</span>
+            <h2 className="h2" data-reveal>{question}</h2>
+            <p className="lead answer" data-reveal>{answer}</p>
+          </div>
+          <Link href={`/results/${slug}`} className="rp-card" data-reveal>
+            <small>{rel ? `${rel} · ` : ""}{r.industry}</small>
+            <b>{r.client}</b>
+            <span>{why}</span>
+            <span className="text-link">Read the project <span className="arr" aria-hidden="true">→</span></span>
+          </Link>
         </div>
       </div>
     </section>

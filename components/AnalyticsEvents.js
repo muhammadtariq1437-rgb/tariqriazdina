@@ -16,7 +16,7 @@ function linkLocation(el) {
 }
 
 function viewEvent(path) {
-  const svc = path.match(/^\/services\/(seo|aeo|geo)\/?$/);
+  const svc = path.match(/^\/services\/(seo|local-seo|seo-audit|aeo|geo)\/?$/);
   if (svc) return ["service_view", { service_name: svc[1] }];
   const cs = path.match(/^\/results\/([a-z0-9-]+)\/?$/);
   if (cs) return ["case_study_view", { case_study: cs[1] }];

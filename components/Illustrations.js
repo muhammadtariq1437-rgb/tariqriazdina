@@ -17,7 +17,7 @@ export function MarketMap() {
     ["Germany", "/de-de/", "German"],
   ];
   return (
-    <figure className="ill ill-market" role="img" aria-label="A website structured with one folder per market, each linked by hreflang so every country sees its own page.">
+    <figure className="ill ill-market" role="img" aria-label="A website structured with one folder per market, each linked by hreflang so each country sees its own page.">
       <div className="ill-bar"><span className="dots" aria-hidden="true"><i /><i /><i /></span>yourwebsite.com</div>
       <ul className="mk-rows">
         {rows.map(([c, p, l]) => (
@@ -42,10 +42,10 @@ export function AuditReport() {
     ["AI visibility", "Quick win", "p3", 40],
   ];
   return (
-    <figure className="ill ill-audit" role="img" aria-label="An audit report that groups findings into fix first, high impact and quick wins.">
+    <figure className="ill ill-audit" role="img" aria-label="Sample audit report that groups findings into fix first, high impact and quick wins.">
       <div className="au-head">
         <span className="au-t">SEO &amp; AI visibility audit</span>
-        <span className="au-s">Action plan</span>
+        <span className="au-s">Sample</span>
       </div>
       <ul className="au-rows">
         {rows.map(([n, tag, cls, w]) => (
@@ -56,7 +56,7 @@ export function AuditReport() {
           </li>
         ))}
       </ul>
-      <p className="au-foot"><Tick /> Every recommendation ranked by impact on leads</p>
+      <p className="au-foot"><Tick /> Each recommendation ranked by impact on inquiries</p>
     </figure>
   );
 }
@@ -68,7 +68,7 @@ export function EntityGraph() {
     [392, 252, "Directories"], [92, 262, "Social profiles"], [40, 160, "Q&A forums"],
   ];
   return (
-    <figure className="ill ill-graph" role="img" aria-label="A brand at the centre, connected to its website, reviews, press, directories, social profiles and forums. AI assistants read these sources before recommending a business.">
+    <figure className="ill ill-graph" role="img" aria-label="A brand at the center, connected to its website, reviews, press, directories, social profiles and forums. AI assistants read these sources before recommending a business.">
       <svg viewBox="0 0 520 310" width="100%" aria-hidden="true">
         {nodes.map(([x, y]) => <line key={`${x}-${y}`} x1="260" y1="155" x2={x + 52} y2={y + 14} stroke="#B9B8F5" strokeWidth="1.5" strokeDasharray="4 5" />)}
         <circle cx="260" cy="155" r="62" fill="#5756A6" />
@@ -175,8 +175,8 @@ export function QuestionCloud() {
 export function ReportAnatomy() {
   const rows = [["ChatGPT", 72], ["Gemini", 58], ["Perplexity", 64], ["AI Overviews", 50]];
   return (
-    <figure className="ill ill-report" role="img" aria-label="A monthly AI visibility report: share of voice by assistant, the sources each assistant cites, and next month's actions.">
-      <div className="rp-head"><span className="rp-t">AI visibility report</span><span className="rp-s">Monthly</span></div>
+    <figure className="ill ill-report" role="img" aria-label="Sample monthly AI visibility report: share of voice by assistant, the sources each assistant cites, and next month's actions.">
+      <div className="rp-head"><span className="rp-t">AI visibility report</span><span className="rp-s">Sample report</span></div>
       <div className="rp-sec">
         <span className="rp-l">Share of voice by assistant</span>
         <ul className="rp-bars">{rows.map(([n, w]) => <li key={n}><span>{n}</span><span className="rp-track" aria-hidden="true"><i style={{ width: `${w}%` }} /></span></li>)}</ul>

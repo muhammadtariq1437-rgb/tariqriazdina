@@ -6,6 +6,7 @@ import { useEffect } from "react";
 export default function Reveal() {
   const pathname = usePathname();
   useEffect(() => {
+    window.__trdReveal = true;
     const els = document.querySelectorAll("[data-reveal]:not(.in)");
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),

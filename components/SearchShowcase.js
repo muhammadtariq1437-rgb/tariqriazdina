@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { projectOf, sceneSets, setThemes } from "@/lib/showcase";
+import { useMotionPaused } from "@/lib/motion";
 
 // Interactive search showcase featuring my ranking projects (one per scene).
 // - Server render and no-JS: every scene is shown in its final, readable state.
@@ -168,9 +169,13 @@ function Scene({ s, n }) {
   }
 }
 
+// Shown above every scene before playback starts (and without JS), so a
+// recreation is never read as a real capture.
 function SceneLabel({ s }) {
-  if (s.mode !== "documented") return null;
-  return <p className="sc-label doc">Documented result · {[s.date, s.location, s.device].filter(Boolean).join(" · ")}</p>;
+  if (s.mode === "documented") {
+    return <p className="sc-label doc">Documented result · {[s.source, `“${s.query}”`, s.date, s.market].filter(Boolean).join(" · ")}</p>;
+  }
+  return <p className="sc-label">Illustrative example · {s.tab}, recreated from the site’s live title and description</p>;
 }
 
 export default function SearchShowcase({ set = "home", compact = false, label = "Search showcase", caseStudies = [] }) {
@@ -179,7 +184,7 @@ export default function SearchShowcase({ set = "home", compact = false, label = 
   const [idx, setIdx] = useState(0);
   const [t, setT] = useState(() => timing(scenes[0]).total); // final state for SSR
   const [started, setStarted] = useState(false);
-  const [userPaused, setUserPaused] = useState(false);
+  const [userPaused, setUserPaused] = useMotionPaused();
   const [focus, setFocus] = useState(false);
   const [visible, setVisible] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -222,6 +227,7 @@ export default function SearchShowcase({ set = "home", compact = false, label = 
 
   const select = (k) => { setIdx(k); setT(reduced ? timing(scenes[k]).total : 0); };
   const replay = () => { setUserPaused(false); setT(0); setStarted(true); };
+  const pauseName = userPaused ? "Resume examples" : "Pause examples";
   const onTabKey = (e, k) => {
     const last = scenes.length - 1;
     let next = null;
@@ -304,11 +310,11 @@ export default function SearchShowcase({ set = "home", compact = false, label = 
             </div>
           </div>
           <div className="sc-controls">
-            <button type="button" className="sc-btn" onClick={() => setUserPaused((v) => !v)} disabled={reduced} aria-pressed={userPaused}>
-              {userPaused ? <><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor" /></svg>Resume</> : <><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor" /></svg>Pause</>}
+            <button type="button" className="sc-btn" onClick={() => setUserPaused(!userPaused)} disabled={reduced} aria-pressed={userPaused}>
+              {userPaused ? <><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor" /></svg>{pauseName}</> : <><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor" /></svg>{pauseName}</>}
             </button>
             <button type="button" className="sc-btn" onClick={replay} disabled={reduced}>
-              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5a4.5 4.5 0 1 1-4.2 2.9" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M1 1v3.4h3.4" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>Replay
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5a4.5 4.5 0 1 1-4.2 2.9" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M1 1v3.4h3.4" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>Replay example
             </button>
             <span className="sc-state" aria-hidden="true">{reduced ? "Motion reduced" : paused ? "Paused" : ""}</span>
           </div>

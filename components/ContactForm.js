@@ -3,9 +3,9 @@ import { useState } from "react";
 import { site } from "@/lib/site";
 import { track } from "@/lib/analytics";
 
-// Sends each enquiry to site.email through FormSubmit (formsubmit.co).
+// Sends each inquiry to site.email through FormSubmit (formsubmit.co).
 // The first submission triggers a one-time "Activate form" email to that
-// address; once activated, every enquiry arrives as an email.
+// address; once activated, every inquiry arrives as an email.
 export default function ContactForm() {
   const [state, setState] = useState({ status: "idle", error: "" });
 
@@ -26,7 +26,7 @@ export default function ContactForm() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           ...Object.fromEntries(fields),
-          _subject: `New enquiry from ${d.name}${d.service && d.service !== "Not sure yet" ? ` · ${d.service}` : ""}`,
+          _subject: `New inquiry from ${d.name}${d.service && d.service !== "Not sure yet" ? ` · ${d.service}` : ""}`,
           _replyto: d.email,
           _template: "table",
           _captcha: "false",
@@ -46,7 +46,7 @@ export default function ContactForm() {
   if (state.status === "sent") {
     return (
       <div className="form-done" role="status">
-        <b>Thanks, your enquiry is in.</b>
+        <b>Thanks, your inquiry is in.</b>
         <p>I read every message myself and will reply by email. Prefer to talk sooner? <a href={site.bookingUrl} className="link-u" target="_blank" rel="noopener noreferrer">Pick a time for a call</a>.</p>
       </div>
     );
@@ -84,7 +84,7 @@ export default function ContactForm() {
       </div>
       {state.status === "error" && <p className="form-err" role="alert">{state.error}</p>}
       <button className="btn" type="submit" disabled={state.status === "sending"}>
-        {state.status === "sending" ? "Sending…" : <>Send my enquiry <span className="arr" aria-hidden>→</span></>}
+        {state.status === "sending" ? "Sending…" : <>Send my inquiry <span className="arr" aria-hidden>→</span></>}
       </button>
       <p className="form-note">Goes straight to my inbox. No newsletters, no sharing.</p>
     </form>
