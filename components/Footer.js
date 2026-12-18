@@ -38,7 +38,7 @@ export default function Footer() {
               <li><Link href="/services/seo">SEO services</Link></li>
               <li><Link href="/services/aeo">AEO services</Link></li>
               <li><Link href="/services/geo">GEO services</Link></li>
-              <li><Link href="/results">Client results</Link></li>
+              <li><Link href="/results">Selected Work</Link></li>
               <li><Link href="/about">About Tariq</Link></li>
               <li><Link href="/contact">Contact</Link></li>
               {socials.map((s) => <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}

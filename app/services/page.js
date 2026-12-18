@@ -146,7 +146,7 @@ export default function ServicesPage() {
           <div>
             <span className="kicker" data-reveal>Questions</span>
             <h2 className="h2" data-reveal>Choosing the <em>right start.</em></h2>
-            <p className="lead" data-reveal style={{ marginTop: 20 }}>See the businesses I’ve ranked on the <Link href="/results" className="link-u">results page</Link>.</p>
+            <p className="lead" data-reveal style={{ marginTop: 20 }}>See the projects I’ve worked on in <Link href="/results" className="link-u">selected work</Link>.</p>
           </div>
           <div className="faq" data-reveal>
             {svcFaqs.map((f, k) => (

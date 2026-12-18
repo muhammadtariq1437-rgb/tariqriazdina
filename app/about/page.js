@@ -4,7 +4,7 @@ import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/FinalCTA";
 import { Crumbs, Faq, Schema } from "@/components/ServiceParts";
 import { getPublishedResults } from "@/lib/results";
-import { caseStudies } from "@/lib/caseStudies";
+import { caseStudies, projectCard } from "@/lib/caseStudies";
 import { site, whatsappHref, shareImage } from "@/lib/site";
 import { story, principles } from "@/lib/content";
 
@@ -131,17 +131,17 @@ export default function About() {
           <div className="wrap">
             <div className="s-head">
               <div>
-                <span className="kicker">Work I lead</span>
-                <h2 className="h2">Businesses I help <em>get found.</em></h2>
+                <span className="kicker">Selected Work</span>
+                <h2 className="h2">Which projects do I <em>work on?</em></h2>
               </div>
-              <p className="lead">From a Contra Costa County contractor to an online wellness practice and a digital agency.</p>
+              <p className="lead answer">My own agency, an online wellness practice and a Contra Costa County contractor.</p>
             </div>
             <ul className="work-list">
               {work.map((r) => (
                 <li key={r.slug}>
                   <Link href={`/results/${r.slug}`}>
                     <span className="wl-name"><b>{r.client}</b><small>{r.url?.replace(/^https?:\/\//, "").replace(/\/$/, "")}</small></span>
-                    <span className="wl-ind">{r.industry}</span>
+                    <span className="wl-ind">{projectCard[r.slug]?.relation ? `${projectCard[r.slug].relation} · ` : ""}{r.industry}</span>
                     <span className="wl-role">{caseStudies[r.slug]?.role}</span>
                     <span className="arr" aria-hidden="true">→</span>
                   </Link>

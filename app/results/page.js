@@ -5,19 +5,19 @@ import ResultsGrid from "@/components/ResultsGrid";
 import ListingCard from "@/components/ListingCard";
 import { Crumbs, Schema } from "@/components/ServiceParts";
 import { getPublishedResults, getVisibleResults, previewMode, toPublic } from "@/lib/results";
-import { caseStudies } from "@/lib/caseStudies";
+import { caseStudies, projectCard } from "@/lib/caseStudies";
 import { services } from "@/lib/services";
 import { site, shareImage } from "@/lib/site";
 
 const published = getPublishedResults();
 
 export const metadata = {
-  title: { absolute: "SEO, AEO & GEO Case Studies | Tariq Riaz Dina" },
-  description: "Case studies from a construction company, an online hypnotherapy practice and a digital agency: how each is set up to win on Google and in AI search.",
+  title: { absolute: "Selected Work: SEO and AI Search Projects | Tariq Riaz Dina" },
+  description: "SEO and AI search projects by Tariq Riaz Dina: his own digital agency, an online hypnotherapy practice and a Contra Costa County contractor, with role and evidence for each.",
   alternates: { canonical: "/results" },
   robots: published.length ? { index: true, follow: true } : { index: false, follow: true },
-  openGraph: { images: [shareImage], title: `SEO, AEO & GEO case studies | ${site.name}`, url: `${site.url}/results` },
-  twitter: { card: "summary_large_image", images: [shareImage.url], title: `SEO, AEO & GEO case studies | ${site.name}` },
+  openGraph: { images: [shareImage], title: `Selected Work: SEO and AI search projects | ${site.name}`, url: `${site.url}/results` },
+  twitter: { card: "summary_large_image", images: [shareImage.url], title: `Selected Work: SEO and AI search projects | ${site.name}` },
 };
 
 const serviceNames = Object.fromEntries(services.map((s) => [s.slug, s.name]));
@@ -37,9 +37,9 @@ export default function ResultsPage() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Client case studies",
+    name: "Selected Work: SEO and AI search projects",
     url: `${site.url}/results`,
-    hasPart: approved.map((r) => ({ "@type": "Article", headline: `${r.client} case study`, url: `${site.url}/results/${r.slug}` })),
+    hasPart: approved.map((r) => ({ "@type": "Article", headline: caseStudies[r.slug]?.ownership ? "SEO strategy for ST Revolution" : `${r.client} case study`, url: `${site.url}/results/${r.slug}` })),
   };
 
   return (
@@ -47,21 +47,21 @@ export default function ResultsPage() {
       <section className="page-hero hero-iris">
         <div className="wrap res-hero">
           <div>
-            <Crumbs name="Results" trail={[]} />
-            <span className="kicker">Client work</span>
-            <h1 className="h1">Three very different businesses. <em>One search strategy.</em></h1>
+            <Crumbs name="Selected Work" trail={[]} />
+            <span className="kicker">Selected Work</span>
+            <h1 className="h1">SEO and AI search <em>projects</em></h1>
             <p className="lead">
-              A family contractor, an online hypnotherapy practice and a digital agency. Different buyers, different
-              markets, the same goal: be the business Google ranks and AI recommends.
+              My own agency, an online hypnotherapy practice and a family contractor. Each project shows my role, what is
+              on the site and what evidence is available.
             </p>
-            <BookButton className="btn">Get a plan for my business</BookButton>
+            <BookButton className="btn">Discuss your project</BookButton>
           </div>
-          <ol className="res-index" aria-label="Case studies on this page">
+          <ol className="res-index" aria-label="Projects on this page">
             {approved.map((r, k) => (
               <li key={r.slug}>
                 <a href={`#${r.slug}`}>
                   <span className="ri-n">0{k + 1}</span>
-                  <span><b>{r.client}</b><small>{[r.industry, r.geography].filter(Boolean).join(" · ")}</small></span>
+                  <span><b>{r.client}</b><small>{[projectCard[r.slug]?.relation, r.industry].filter(Boolean).join(" · ")}</small></span>
                   <span className="arr" aria-hidden="true">↓</span>
                 </a>
               </li>
@@ -70,13 +70,43 @@ export default function ResultsPage() {
         </div>
       </section>
 
+      {approved.length > 0 && (
+        <section className="section-sm closest">
+          <div className="wrap">
+            <div className="s-head">
+              <div>
+                <span className="kicker">Find the closest match</span>
+                <h2 className="h2">How do I know which project is <em>closest to my business?</em></h2>
+              </div>
+              <p className="lead answer">Compare the buying journey. A local contractor, online practice and agency attract different searches.</p>
+            </div>
+            <ul className="match-grid">
+              {approved.map((r) => {
+                const pc = projectCard[r.slug] || {};
+                return (
+                  <li key={r.slug}>
+                    <span className={`rcard-rel ${pc.relation === "My agency" ? "is-agency" : ""}`}>{pc.relation}</span>
+                    <h3>{r.client}</h3>
+                    <dl>
+                      <div><dt>Audience</dt><dd>{pc.audience}</dd></div>
+                      <div><dt>Challenge</dt><dd>{pc.challenge}</dd></div>
+                    </dl>
+                    <Link href={`/results/${r.slug}`} className="card-link">Read the project<span className="sr-only">: {r.client}</span></Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {approved.length === 0 ? (
         <section className="section-sm">
           <div className="wrap">
             <div className="empty empty-lg">
-              <h2 className="h3">Case studies are on their way</h2>
-              <p>I’m preparing detailed case studies with my clients’ approval. I’m happy to walk you through relevant work on a call.</p>
-              <BookButton className="btn">Book a strategy call</BookButton>
+              <h2 className="h3">Projects are on their way</h2>
+              <p>I’m preparing detailed project write-ups with approval. I’m happy to walk you through relevant work on a call.</p>
+              <BookButton className="btn">Discuss your project</BookButton>
             </div>
           </div>
         </section>
@@ -87,14 +117,17 @@ export default function ResultsPage() {
             <section key={r.slug} id={r.slug} className={`section res-row ${k % 2 ? "res-flip paper" : ""}`}>
               <div className="wrap res-row-grid">
                 <div>
-                  <span className="kicker">0{k + 1} · {r.industry}{r.geography ? ` · ${r.geography}` : ""}</span>
+                  <span className="kicker">0{k + 1} · {projectCard[r.slug]?.relation} · {r.industry}{r.geography ? ` · ${r.geography}` : ""}</span>
                   <h2 className="h2">{r.client}</h2>
                   <p className="lead">{cs?.lead || r.summary}</p>
                   {cs?.snapshot && (
-                    <ul className="mini-snap">{cs.snapshot.slice(0, 3).map(([v, l]) => <li key={l}><b>{v}</b><span>{l}</span></li>)}</ul>
+                    <>
+                      <ul className="mini-snap">{cs.snapshot.slice(0, 3).map(([v, l]) => <li key={l}><b>{v}</b><span>{l}</span></li>)}</ul>
+                      <p className="snap-date">Site counts observed 17 Dec 2026. Not performance data.</p>
+                    </>
                   )}
                   <div className="btn-row">
-                    <Link href={`/results/${r.slug}`} className="btn">Read the {r.client} case study <span className="arr" aria-hidden="true">→</span></Link>
+                    <Link href={`/results/${r.slug}`} className="btn">Read the {r.client} project <span className="arr" aria-hidden="true">→</span></Link>
                     {r.url && <a href={r.url} className="card-link" target="_blank" rel="noopener noreferrer">Visit {domainOf(r.url)}<span className="sr-only"> (opens in a new tab)</span></a>}
                   </div>
                 </div>
@@ -138,7 +171,7 @@ export default function ResultsPage() {
         </div>
       </section>
 
-      <FinalCTA kicker="Your results next" title={<>Let’s plan <em>your growth.</em></>} cta="Book my strategy call" secondary={{ href: "/contact#enquiry", label: "Send an enquiry" }} />
+      <FinalCTA kicker="Your project next" title={<>Let’s plan <em>your growth.</em></>} cta="Discuss your project" secondary={{ href: "/contact#enquiry", label: "Send an enquiry" }} />
       <Schema data={schema} />
     </>
   );

@@ -113,7 +113,7 @@ export default function Contact() {
             <ol className="next-vtl">
               {next.map(([t, b]) => <li key={t}><b>{t}</b><p>{b}</p></li>)}
             </ol>
-            <p className="muted">Want to see the kind of businesses I work with first? <Link href="/results" className="link-u">Browse client work</Link>.</p>
+            <p className="muted">Want to see the kind of businesses I work with first? <Link href="/results" className="link-u">Browse my selected work</Link>.</p>
           </div>
         </div>
       </section>

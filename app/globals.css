@@ -82,7 +82,7 @@ button { font: inherit; color: inherit; }
 
 .s-head { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px 64px; align-items: end; margin-bottom: clamp(40px, 5vw, 64px); }
 .s-head .lead { margin: 0; }
-@media (max-width: 860px) { .s-head { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .s-head { grid-template-columns: 1fr; align-items: start; } }
 
 .link-u { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .link-u:hover { text-decoration-thickness: 2px; }
@@ -1142,3 +1142,36 @@ html:not(.js) .steps::after, .steps.in::after { transform: scaleX(1); }
 .cta-band .cta-howto dt { color: rgba(255, 255, 255, 0.9); }
 .cta-band .cta-howto dd { color: rgba(255, 255, 255, 0.92); }
 @media (max-width: 560px) { .hero .kicker::after { display: none; } }
+
+/* ── Phase 3: Selected Work ── */
+.offer-note { margin: 18px 0 0; padding: 12px 14px; font-size: 14.5px; border-left: 3px solid var(--ct, var(--iris)); background: rgba(255, 255, 255, 0.7); border-radius: 0 10px 10px 0; max-width: 60ch; }
+.opening { padding-bottom: clamp(40px, 5vw, 72px); }
+.opening-body { max-width: 72ch; margin: 0 0 22px; }
+.group-example { display: grid; grid-template-columns: auto auto auto; justify-content: start; align-items: center; gap: 14px 20px; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--r); background: var(--white); max-width: 860px; }
+.group-example small { display: block; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.group-example a { font-weight: 600; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.group-example .ge-arr { font-size: 20px; color: var(--iris); }
+.group-example p { grid-column: 1 / -1; margin: 4px 0 0; font-size: 15.5px; }
+.plan-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.plan-list li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r); background: var(--white); }
+.plan-list li > span { font: 500 12px/34px var(--f-mono); text-align: center; color: var(--iris); width: 34px; height: 34px; border-radius: 50%; background: var(--tint); border: 1px solid var(--lav); }
+.plan-list b { color: var(--ink); display: block; margin-bottom: 4px; }
+.plan-list p { margin: 0; font-size: 15px; }
+.city-ev table { width: 100%; border-collapse: collapse; font-size: 14.5px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); }
+.city-ev th, .city-ev td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.city-ev thead th { color: var(--ink); background: var(--paper); font-weight: 600; white-space: nowrap; }
+.city-ev tbody th { color: var(--ink); font-weight: 600; min-width: 150px; }
+.city-ev td:nth-child(2) { min-width: 240px; }
+.city-ev .pending-cell { color: var(--muted); font-size: 13.5px; white-space: nowrap; }
+.city-ev .table-scroll { margin-bottom: 16px; }
+.split .answer, .trust-grid .answer { color: var(--ink); font-weight: 500; }
+.muted.small { font-size: 13.5px; margin-top: 10px; }
+.snap-date { margin: -6px 0 20px; font-size: 13px; color: var(--muted); }
+.match-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.match-grid li { display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-radius: var(--r); background: var(--white); }
+.match-grid h3 { font-size: 18px; margin: 0 0 12px; }
+.match-grid dl { margin: 0 0 16px; display: grid; gap: 10px; font-size: 14.5px; }
+.match-grid dt { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+.match-grid dd { margin: 2px 0 0; }
+.match-grid .card-link { margin-top: auto; align-self: flex-start; }
+@media (max-width: 960px) { .plan-list, .match-grid { grid-template-columns: 1fr; } .group-example { grid-template-columns: 1fr; } .group-example .ge-arr { transform: rotate(90deg); justify-self: start; } }

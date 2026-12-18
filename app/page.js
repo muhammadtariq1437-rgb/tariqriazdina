@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 import { pillars, services } from "@/lib/services";
 import { process, faqs } from "@/lib/content";
 import { getVisibleResults, toPublic } from "@/lib/results";
-import { caseStudies } from "@/lib/caseStudies";
+import { caseStudies, projectCard } from "@/lib/caseStudies";
 
 export const metadata = {
   title: { absolute: `${site.name} | ${site.title}` },
@@ -39,10 +39,10 @@ function workDetail(slug) {
   const [n, label] = cs.snapshot[0];
   const [n2, label2] = cs.snapshot[1];
   return {
-    relation: slug === "st-revolution" ? "Agency role" : "Client project",
-    role: slug === "st-revolution" ? `I lead ${cs.role}` : cs.role,
+    relation: projectCard[slug]?.relation,
+    role: cs.role,
     work: `${n} ${label}; ${n2} ${label2}`,
-    evidence: "Public site, counted 17 Dec 2026. Performance data not yet published.",
+    evidence: "Site counts observed 17 Dec 2026. No performance data published yet.",
   };
 }
 
@@ -118,7 +118,7 @@ export default function Home() {
         <div className="wrap">
           <div className="s-head">
             <div>
-              <span className="kicker" data-reveal><b>02</b> Selected work</span>
+              <span className="kicker" data-reveal><b>02</b> See what I worked on</span>
               <h2 className="h2" data-reveal>How can I tell what Tariq actually did <em>on a project?</em></h2>
             </div>
             <p className="lead answer" data-reveal>Each project separates my role, the work and the evidence available.</p>
@@ -131,7 +131,7 @@ export default function Home() {
             </div>
           )}
           <div className="btn-row" style={{ marginTop: 40 }}>
-            <BookButton className="btn">Get results like these</BookButton>
+            <BookButton className="btn">Discuss your project</BookButton>
             <Link href="/results" className="btn btn-line">View all selected work <span className="arr" aria-hidden="true">→</span></Link>
           </div>
         </div>

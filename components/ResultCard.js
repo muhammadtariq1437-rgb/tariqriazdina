@@ -17,9 +17,9 @@ export default function ResultCard({ r, headingLevel = 3, detail = null }) {
       <H className="rcard-h">{r.client}</H>
       {r.url && <p className="rcard-d">{r.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</p>}
       <p className="rcard-meta">{[r.industry !== r.client ? r.industry : null, r.geography, when].filter(Boolean).join(" · ")}</p>
-      {detail && <span className={`rcard-rel ${detail.relation === "Agency role" ? "is-agency" : ""}`}>{detail.relation}</span>}
+      {detail?.relation && <span className={`rcard-rel ${detail.relation === "My agency" ? "is-agency" : ""}`}>{detail.relation}</span>}
       {r.summary && <p className="rcard-s">{r.summary}</p>}
-      {detail && (
+      {detail?.role && (
         <dl className="rcard-dl">
           <div><dt>My role</dt><dd>{detail.role}</dd></div>
           <div><dt>On the live site</dt><dd>{detail.work}</dd></div>
@@ -27,7 +27,7 @@ export default function ResultCard({ r, headingLevel = 3, detail = null }) {
         </dl>
       )}
       <Link href={`/results/${r.slug}`} className="card-link">
-        Read the case study<span className="sr-only">: {r.client}</span>
+        Read the project<span className="sr-only">: {r.client}</span>
       </Link>
     </article>
   );

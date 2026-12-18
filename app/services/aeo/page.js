@@ -54,7 +54,7 @@ export default function AeoPage() {
           </p>
           <div className="btn-row">
             <BookButton className="btn">Book a free strategy call</BookButton>
-            <Link href="/results" className="btn btn-line">See client results</Link>
+            <Link href="/results" className="btn btn-line">See selected work</Link>
           </div>
           <QuestionCloud />
         </div>
