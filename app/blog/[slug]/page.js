@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Crumbs, Schema } from "@/components/ServiceParts";
-import { Downloads, Src } from "@/components/BlogParts";
+import { Downloads, Src, PostImage } from "@/components/BlogParts";
 import { getPost, getVisiblePosts, sources, fmtDate, SOURCES_CHECKED } from "@/lib/blog";
 import { site, shareImage } from "@/lib/site";
 import GbpChecklist from "@/components/posts/google-business-profile-optimization-checklist";
@@ -26,6 +26,7 @@ export async function generateMetadata({ params }) {
   if (!p) return {};
   const url = `${site.url}/blog/${p.slug}`;
   const og = p.ogImage || shareImage;
+  const ogAbs = { ...og, url: og.url.startsWith("http") ? og.url : `${site.url}${og.url}` };
   return {
     title: { absolute: p.titleTag },
     description: p.description,
@@ -33,11 +34,11 @@ export async function generateMetadata({ params }) {
     robots: p.status === "published" ? { index: true, follow: true } : { index: false, follow: false },
     authors: [{ name: site.name, url: `${site.url}/about` }],
     openGraph: {
-      type: "article", title: p.titleTag, description: p.description, url, images: [og],
+      type: "article", title: p.titleTag, description: p.description, url, images: [ogAbs],
       ...(p.published && { publishedTime: p.published, modifiedTime: p.updated || p.published }),
       authors: [`${site.url}/about`],
     },
-    twitter: { card: "summary_large_image", images: [og.url], title: p.titleTag, description: p.description },
+    twitter: { card: "summary_large_image", images: [{ url: ogAbs.url, alt: ogAbs.alt }], title: p.titleTag, description: p.description },
   };
 }
 
@@ -73,6 +74,13 @@ export default async function PostPage({ params }) {
             </p>
           </div>
         </header>
+
+        {p.image && (
+          <div className="wrap post-wrap">
+            {/* Largest element above the fold: loaded eagerly with high priority. */}
+            <PostImage image={p.image} priority className="post-figure" sizes="(max-width: 840px) calc(100vw - 40px), 760px" />
+          </div>
+        )}
 
         <div className="wrap post-wrap post-body">
           {p.toc?.length > 0 && (
@@ -142,7 +150,7 @@ export default async function PostPage({ params }) {
           url,
           mainEntityOfPage: url,
           ...(p.published && { datePublished: p.published, dateModified: p.updated || p.published }),
-          ...(p.image && { image: [`${site.url}${p.image.src}`] }),
+          ...(p.image && { image: [`${site.url}${p.image.stem}.webp`, ...(p.ogImage ? [`${site.url}${p.ogImage.url}`] : [])] }),
           author: { "@type": "Person", name: site.name, url: `${site.url}/about` },
           publisher: { "@type": "Person", name: site.name, url: site.url },
         },

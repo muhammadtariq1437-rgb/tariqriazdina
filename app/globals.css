@@ -1363,3 +1363,9 @@ html:not(.js) .steps::after, .steps.in::after { transform: scaleX(1); }
 .guide-link { margin: 16px 0 0; font-size: 15.5px; color: var(--body); }
 .guide-link a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .post-body .answer-box p { margin: 0; }
+/* Phase 6: blog images */
+.post-figure { display: block; margin-top: calc(-1 * clamp(20px, 3vw, 40px)); }
+.post-figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--r); border: 1px solid var(--line); background: var(--tint); }
+.post-card { display: grid; grid-template-columns: 300px 1fr; gap: clamp(18px, 2.4vw, 28px); align-items: start; }
+.post-card-img img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--tint); }
+@media (max-width: 700px) { .post-card { grid-template-columns: 1fr; } }

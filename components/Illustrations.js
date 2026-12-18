@@ -112,7 +112,7 @@ export function Roadmap() {
 export function PhotoMonthly() {
   return (
     <figure className="ill-photo">
-      <Image src={site.photo} alt={`${site.name}, fractional SEO strategist`} width={786} height={1085} sizes="(max-width: 900px) 90vw, 460px" />
+      <Image src={site.photo} alt={`Photo of ${site.name}, fractional SEO strategist`} width={786} height={1085} sizes="(max-width: 900px) 90vw, 460px" />
       <figcaption className="ph-card">
         <b>This month with me</b>
         <ul>
@@ -193,7 +193,7 @@ export function ReportAnatomy() {
 export function PlanPortrait() {
   return (
     <figure className="ill-photo ill-photo-plan">
-      <Image src={site.photo} alt={`${site.name}, SEO consultant`} width={786} height={1085} priority sizes="(max-width: 900px) 90vw, 420px" />
+      <Image src={site.photo} alt={`Photo of ${site.name}, SEO consultant`} width={786} height={1085} priority sizes="(max-width: 900px) 90vw, 420px" />
       <figcaption className="ph-card">
         <b>Your SEO plan</b>
         <ol>

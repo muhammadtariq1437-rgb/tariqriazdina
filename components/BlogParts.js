@@ -110,3 +110,24 @@ export function GuideLink({ slug, before, anchor, after = "." }) {
   if (!href) return null;
   return <p className="guide-link">{before}<Link href={href}>{anchor}</Link>{after}</p>;
 }
+
+/** Responsive 16:9 post image: AVIF, then WebP, with fixed dimensions to avoid layout shift. */
+export function PostImage({ image, sizes, priority = false, decorative = false, className }) {
+  if (!image) return null;
+  const set = (ext) => `${image.stem}-800.${ext} 800w, ${image.stem}.${ext} 1600w`;
+  return (
+    <picture className={className}>
+      <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
+      <source type="image/webp" srcSet={set("webp")} sizes={sizes} />
+      <img
+        src={`${image.stem}.webp`}
+        width={image.width}
+        height={image.height}
+        alt={decorative ? "" : image.alt}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
+        decoding="async"
+      />
+    </picture>
+  );
+}

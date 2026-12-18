@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Crumbs, Schema } from "@/components/ServiceParts";
+import { PostImage } from "@/components/BlogParts";
 import { getVisiblePosts, getPublishedPosts, fmtDate } from "@/lib/blog";
 import { site, shareImage } from "@/lib/site";
 
@@ -39,8 +40,11 @@ export default function BlogIndex() {
         <div className="wrap">
           <h2 className="sr-only">Latest guides</h2>
           <ol className="post-cards">
-            {posts.map((p) => (
+            {posts.map((p, i) => (
               <li key={p.slug} className="post-card">
+                {/* The thumbnail repeats the linked title, so it is decorative here (alt=""). */}
+                <PostImage image={p.image} decorative priority={i === 0} className="post-card-img" sizes="(max-width: 700px) calc(100vw - 80px), 300px" />
+                <div className="post-card-body">
                 {p.status === "draft" && <span className="badge-pending">Draft · preview only</span>}
                 <h3 className="h3"><Link href={`/blog/${p.slug}`}>{p.h1}</Link></h3>
                 <p>{p.summary}</p>
@@ -48,6 +52,7 @@ export default function BlogIndex() {
                   {p.published ? <time dateTime={p.published}>{fmtDate(p.published)}</time> : <>Draft of <time dateTime={p.drafted}>{fmtDate(p.drafted)}</time></>}
                   {" · "}By <Link href="/about">{site.name}</Link>{" · "}{p.readMinutes} min read
                 </p>
+                </div>
               </li>
             ))}
           </ol>

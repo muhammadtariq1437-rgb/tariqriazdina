@@ -77,7 +77,7 @@ export default function Home() {
           </div>
           <figure className="portrait">
             <div className="portrait-frame">
-              <Image src={site.photo} alt={`${site.name}, SEO, Local SEO, AEO and GEO consultant`} width={786} height={1085} priority sizes="(max-width: 900px) 90vw, 450px" />
+              <Image src={site.photo} alt={`Photo of ${site.name}, SEO, Local SEO, AEO and GEO consultant`} width={786} height={1085} priority sizes="(max-width: 900px) 90vw, 450px" />
             </div>
             <figcaption><HeroPlate /></figcaption>
           </figure>

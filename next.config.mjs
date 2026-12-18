@@ -1,5 +1,5 @@
-// Blog downloads (public/downloads) belong to draft posts until phase 7.
-// Production returns 404 for them until this is set to true at publication.
+// Blog downloads (public/downloads) and images (public/images/blog) belong to draft
+// posts until phase 7. Production returns 404 for them until this is set to true at publication.
 const BLOG_DOWNLOADS_LIVE = false;
 const blogPreview = process.env.BLOG_PREVIEW === "1" || process.env.VERCEL_ENV === "preview";
 const hideDownloads = !BLOG_DOWNLOADS_LIVE && !blogPreview;
@@ -8,10 +8,10 @@ const hideDownloads = !BLOG_DOWNLOADS_LIVE && !blogPreview;
 const nextConfig = {
   poweredByHeader: false,
   async rewrites() {
-    return { beforeFiles: hideDownloads ? [{ source: "/downloads/:path*", destination: "/_hidden-download" }] : [] };
+    return { beforeFiles: hideDownloads ? ["/downloads/:path*", "/images/blog/:path*"].map((source) => ({ source, destination: "/_hidden-download" })) : [] };
   },
   async headers() {
-    return BLOG_DOWNLOADS_LIVE ? [] : [{ source: "/downloads/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }];
+    return BLOG_DOWNLOADS_LIVE ? [] : ["/downloads/:path*", "/images/blog/:path*"].map((source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex" }] }));
   },
   async redirects() {
     return [
