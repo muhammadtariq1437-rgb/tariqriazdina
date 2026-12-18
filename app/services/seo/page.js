@@ -1,3 +1,4 @@
+import { shareImage } from "@/lib/site";
 import Link from "next/link";
 import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/FinalCTA";
@@ -12,8 +13,8 @@ export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/services/seo" },
-  openGraph: { title, description, url: "/services/seo" },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { images: [shareImage], title, description, url: "/services/seo" },
+  twitter: { card: "summary_large_image", images: [shareImage.url], title, description },
 };
 
 const faqs = [
@@ -75,7 +76,7 @@ export default function SeoPage() {
               that move you up Google, city by city and market by market.
             </p>
             <div className="btn-row">
-              <BookButton className="btn">Book an SEO strategy call</BookButton>
+              <BookButton className="btn">Book a free strategy call</BookButton>
               <Link href="/results" className="btn btn-line">See client results</Link>
             </div>
           </div>
@@ -161,7 +162,7 @@ export default function SeoPage() {
               You work with a senior strategist, not an account manager. I lead the plan, guide whoever ships the work and
               report on what it brings in. <Link href="/about" className="body-link">Read how I work</Link>.
             </p>
-            <div className="btn-row" data-reveal><BookButton className="btn">Start with a free call</BookButton></div>
+            <div className="btn-row" data-reveal><BookButton className="btn">Book a free strategy call</BookButton></div>
           </div>
           <ol className="vtl">
             {steps.map((s, k) => (
@@ -196,7 +197,7 @@ export default function SeoPage() {
 
       <Faq title={<>SEO, <em>answered.</em></>} faqs={faqs} className="section paper" />
 
-      <FinalCTA title={<>Let’s get you <em>found first.</em></>} cta="Book my SEO strategy call" secondary={null} />
+      <FinalCTA title={<>Let’s get you <em>found first.</em></>} cta="Book a free strategy call" secondary={null} />
       <Schema data={serviceSchema({ slug: "seo", name: "SEO services", serviceType: "Search Engine Optimization", description, faqs })} />
     </>
   );

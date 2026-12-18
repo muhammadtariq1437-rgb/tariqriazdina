@@ -9,7 +9,7 @@ import { CaseVisual } from "@/components/CaseVisual";
 import { Schema } from "@/components/ServiceParts";
 import { getResult, getVisibleResults, toPublic } from "@/lib/results";
 import { caseStudies } from "@/lib/caseStudies";
-import { site } from "@/lib/site";
+import { site, shareImage } from "@/lib/site";
 
 // Only visible records are built; any other slug returns 404.
 export const dynamicParams = false;
@@ -31,8 +31,8 @@ export async function generateMetadata({ params }) {
     description,
     alternates: { canonical: `/results/${r.slug}` },
     robots: r.status === "approved" ? { index: true, follow: true } : { index: false, follow: false },
-    openGraph: { type: "article", title, description, url: `${site.url}/results/${r.slug}` },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { images: [shareImage], type: "article", title, description, url: `${site.url}/results/${r.slug}` },
+    twitter: { card: "summary_large_image", images: [shareImage.url], title, description },
   };
 }
 

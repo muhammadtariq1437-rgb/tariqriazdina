@@ -10,9 +10,10 @@ import { site } from "@/lib/site";
 import { pillars, services } from "@/lib/services";
 import { process, faqs } from "@/lib/content";
 import { getVisibleResults, toPublic } from "@/lib/results";
+import { caseStudies } from "@/lib/caseStudies";
 
 export const metadata = {
-  title: { absolute: `${site.name} | SEO, AEO & GEO Consultant` },
+  title: { absolute: `${site.name} | ${site.title}` },
   description: site.description,
   alternates: { canonical: "/" },
 };
@@ -22,6 +23,28 @@ const faqSchema = {
   "@type": "FAQPage",
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
+
+// One example of each problem, linked to the service that solves it.
+const startChecks = [
+  { where: "Google Maps", example: "Your business doesn’t appear when someone nearby searches “kitchen remodel near me”.", link: "Not showing up in Google Maps?", href: "/services#local-seo" },
+  { where: "Your website", example: "Searchers land on a blog post about costs, then leave without opening the matching service page.", link: "Visitors not reaching your service pages?", href: "/services#seo-audit" },
+  { where: "AI search", example: "ChatGPT names three competitors when a buyer asks for a shortlist in your city, and you aren’t one of them.", link: "Left out of AI recommendations?", href: "/services#generative-engine-optimization" },
+];
+
+// Role, observable work and evidence status for each project card. Facts come
+// from lib/caseStudies.js (public site counts, dated); no unverified actions.
+function workDetail(slug) {
+  const cs = caseStudies[slug];
+  if (!cs) return null;
+  const [n, label] = cs.snapshot[0];
+  const [n2, label2] = cs.snapshot[1];
+  return {
+    relation: slug === "st-revolution" ? "Agency role" : "Client project",
+    role: slug === "st-revolution" ? `I lead ${cs.role}` : cs.role,
+    work: `${n} ${label}; ${n2} ${label2}`,
+    evidence: "Public site, counted 17 Dec 2026. Performance data not yet published.",
+  };
+}
 
 export default function Home() {
   const homeResults = getVisibleResults().slice(0, 3).map(toPublic);
@@ -33,19 +56,19 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div>
-            <span className="kicker">Search & AI visibility strategist</span>
+            <span className="kicker">SEO, Local SEO, AEO & GEO Consultant</span>
             <h1 className="display">
               Be the business Google ranks first <em>and AI recommends.</em>
             </h1>
             <p className="lead">
-              I help businesses of every kind, from clinics and health and wellness brands to law firms, real estate and
-              home services, win the searches that bring customers: on Google, in Maps and inside ChatGPT, Gemini,
-              Perplexity and AI Overviews.
+              I’m Tariq Riaz Dina. I help service businesses attract more calls and inquiries through Google Search, Maps
+              and AI search. You work directly with me, from your first audit to your monthly review.
             </p>
             <div className="btn-row">
-              <BookButton className="btn">Book a strategy call</BookButton>
-              <Link href="#results" className="btn btn-line">See client results</Link>
+              <BookButton className="btn">Book a free 30-minute call</BookButton>
+              <Link href="#results" className="btn btn-line">Explore selected work</Link>
             </div>
+            <p className="hero-promise">Leave with three priorities you can act on, even if we never work together.</p>
             <div className="hero-meta">
               <div><b>{site.stats.years}</b><span>years in search</span></div>
               <div><b>{site.stats.industries}</b><span>industries served</span></div>
@@ -54,7 +77,7 @@ export default function Home() {
           </div>
           <figure className="portrait">
             <div className="portrait-frame">
-              <Image src={site.photo} alt={`${site.name}, SEO, AEO and GEO consultant`} width={786} height={1085} priority sizes="(max-width: 900px) 90vw, 450px" />
+              <Image src={site.photo} alt={`${site.name}, SEO, Local SEO, AEO and GEO consultant`} width={786} height={1085} priority sizes="(max-width: 900px) 90vw, 450px" />
             </div>
             <figcaption><HeroPlate /></figcaption>
           </figure>
@@ -66,14 +89,23 @@ export default function Home() {
         <div className="wrap">
           <div className="s-head">
             <div>
-              <span className="kicker" data-reveal><b>01</b> Every place buyers ask</span>
-              <h2 className="h2" data-reveal>Your business, at the top of <em>every answer.</em></h2>
+              <span className="kicker" data-reveal><b>01</b> Where to start</span>
+              <h2 className="h2" data-reveal>Should I focus on Google Maps, my website or <em>AI search first?</em></h2>
             </div>
-            <p className="lead" data-reveal>
-              Buyers search on Google and ask AI for a shortlist. Watch ST Revolution, MindWorx Hypnosis and Mazzamuto
-              Construction show up across six platforms.
+            <p className="lead answer" data-reveal>
+              Start where customers lose you. Check local discovery, then service-page visits, then inquiries.
             </p>
           </div>
+          <ol className="start-checks" data-reveal>
+            {startChecks.map((c, k) => (
+              <li key={c.where}>
+                <span className="sc-where">0{k + 1} · {c.where}</span>
+                <p>{c.example}</p>
+                <Link href={c.href} className="text-link">{c.link} <span className="arr" aria-hidden="true">→</span></Link>
+              </li>
+            ))}
+          </ol>
+          <p className="console-intro">What being found looks like: ST Revolution, MindWorx Hypnosis and Mazzamuto Construction across six platforms.</p>
           <SearchShowcase label="Search showcase: my ranking projects across six platforms" caseStudies={caseSlugs} />
           <p className="console-note console-note-end">
             <Link href="/services" className="text-link">How I make it happen <span className="arr" aria-hidden="true">→</span></Link>
@@ -86,13 +118,13 @@ export default function Home() {
         <div className="wrap">
           <div className="s-head">
             <div>
-              <span className="kicker" data-reveal><b>02</b> Client results</span>
-              <h2 className="h2" data-reveal>Real businesses, <em>found first.</em></h2>
+              <span className="kicker" data-reveal><b>02</b> Selected work</span>
+              <h2 className="h2" data-reveal>How can I tell what Tariq actually did <em>on a project?</em></h2>
             </div>
-            <p className="lead" data-reveal>Projects I’ve ranked on Google and in AI search, from a digital agency to a hypnotherapist and a California contractor.</p>
+            <p className="lead answer" data-reveal>Each project separates my role, the work and the evidence available.</p>
           </div>
           {homeResults.length > 0 ? (
-            <div className="rgrid">{homeResults.map((r) => <ResultCard key={r.slug} r={r} />)}</div>
+            <div className="rgrid">{homeResults.map((r) => <ResultCard key={r.slug} r={r} detail={workDetail(r.slug)} />)}</div>
           ) : (
             <div className="empty">
               <p><b>Detailed case studies are being prepared with my clients’ approval.</b> Ask me about relevant work on a call.</p>
@@ -100,7 +132,7 @@ export default function Home() {
           )}
           <div className="btn-row" style={{ marginTop: 40 }}>
             <BookButton className="btn">Get results like these</BookButton>
-            <Link href="/results" className="btn btn-line">View all results <span className="arr" aria-hidden="true">→</span></Link>
+            <Link href="/results" className="btn btn-line">View all selected work <span className="arr" aria-hidden="true">→</span></Link>
           </div>
         </div>
       </section>
@@ -111,10 +143,19 @@ export default function Home() {
           <div className="s-head">
             <div>
               <span className="kicker" data-reveal><b>03</b> What I do</span>
-              <h2 className="h2" data-reveal>Three ways I grow <em>your pipeline.</em></h2>
+              <h2 className="h2" data-reveal>Why am I getting more Google traffic but <em>no more calls?</em></h2>
             </div>
-            <p className="lead" data-reveal>Pick the outcome you need most, or let me lead all three. Every engagement starts with a free strategy call.</p>
+            <p className="lead answer" data-reveal>Your visitors may be finding advice when you need them to find a service.</p>
           </div>
+          <div className="traffic-check" data-reveal>
+            <h3>How to check before you change any copy</h3>
+            <ol>
+              <li>In Google Search Console, compare the queries that land on your articles with the queries that reach your service pages.</li>
+              <li>In GA4 or your call tracking, count calls, form fills and bookings by landing page, not just visits.</li>
+              <li>If articles win the traffic but service pages win the inquiries, link each article to the service that answers the reader’s next question.</li>
+            </ol>
+          </div>
+          <p className="pillars-intro" data-reveal>Three ways I turn that traffic into calls:</p>
           <div className="pillars">
             {pillars.map((p, k) => (
               <div key={p.id} className="pillar" data-reveal style={{ "--d": `${k * 100}ms` }}>
@@ -142,15 +183,13 @@ export default function Home() {
           </div>
           <div>
             <span className="kicker" data-reveal><b>04</b> Who you’ll work with</span>
-            <h2 className="h2" data-reveal>Hi, I’m Tariq. <em>Your strategist,</em> start to finish.</h2>
-            <p data-reveal>
-              For {site.stats.years} years I’ve helped businesses turn search into their most reliable source of customers.
-              You work with me directly, from the first call to every monthly review.
-            </p>
-            <p data-reveal>
-              My focus is simple: the searches that bring buyers, the answers AI gives about your business, and the revenue
-              that follows.
-            </p>
+            <h2 className="h2" data-reveal>Who works on my website <em>after the first call?</em></h2>
+            <p className="answer" data-reveal>You work directly with me on priorities and progress. We agree who implements each change.</p>
+            <dl className="roles" data-reveal>
+              <div><dt>Me</dt><dd>I run the audit, set the priorities, brief each change and review it before it goes live. Every month I report on progress.</dd></div>
+              <div><dt>You</dt><dd>You share access, approve the priorities and tell me which customers and services matter most.</dd></div>
+              <div><dt>Your developer or writers</dt><dd>If you have them, I hand over clear, prioritised tasks. If you don’t, we agree who makes each change before work starts.</dd></div>
+            </dl>
                         <div className="btn-row" data-reveal>
               <BookButton className="btn">Hire me as your strategist</BookButton>
               <Link href="/about" className="btn btn-line">My story <span className="arr">→</span></Link>
@@ -165,9 +204,9 @@ export default function Home() {
           <div className="s-head">
             <div>
               <span className="kicker" data-reveal><b>05</b> How it works</span>
-              <h2 className="h2" data-reveal>Your first <em>90 days,</em> mapped out.</h2>
+              <h2 className="h2" data-reveal>What happens in <em>the first 90 days?</em></h2>
             </div>
-            <p className="lead" data-reveal>A clear plan from day one, with the highest-impact work shipped first and results reviewed every month.</p>
+            <p className="lead answer" data-reveal>A free call, an audit, then the highest-impact fixes first, with progress reviewed every month.</p>
           </div>
           <div className="steps" data-reveal>
             {process.map((s, k) => (
@@ -179,7 +218,7 @@ export default function Home() {
             ))}
           </div>
           <div className="btn-row" style={{ marginTop: 56 }} data-reveal>
-            <BookButton className="btn btn-light">Start with a strategy call</BookButton>
+            <BookButton className="btn btn-light">Start with a free 30-minute call</BookButton>
           </div>
         </div>
       </section>
@@ -190,9 +229,9 @@ export default function Home() {
           <div className="s-head">
             <div>
               <span className="kicker" data-reveal><b>06</b> Industries</span>
-              <h2 className="h2" data-reveal>Built for businesses where <em>every enquiry counts.</em></h2>
+              <h2 className="h2" data-reveal>Is my type of business <em>a good fit?</em></h2>
             </div>
-            <p className="lead" data-reveal>I work with businesses of every kind. These are the markets I know best.</p>
+            <p className="lead answer" data-reveal>Usually, if customers search before they call you. These are the markets I know best.</p>
           </div>
           <Industries />
         </div>
@@ -203,8 +242,8 @@ export default function Home() {
         <div className="wrap faq-grid">
           <div>
             <span className="kicker" data-reveal><b>07</b> Questions</span>
-            <h2 className="h2" data-reveal>Good questions, <em>straight answers.</em></h2>
-            <p className="lead" data-reveal style={{ marginTop: 20 }}>Anything else? Ask me directly on a call.</p>
+            <h2 className="h2" data-reveal>What do business owners ask <em>before we talk?</em></h2>
+            <p className="lead answer" data-reveal style={{ marginTop: 20 }}>Timelines, industries, markets and results. Straight answers below.</p>
             <div data-reveal style={{ marginTop: 28 }}><BookButton className="btn">Ask me on a call</BookButton></div>
           </div>
           <div className="faq" data-reveal>
@@ -218,7 +257,18 @@ export default function Home() {
         </div>
       </section>
 
-      <FinalCTA />
+      <FinalCTA
+        kicker="Let’s talk"
+        title={<>What will I take away from <em>a free 30-minute call?</em></>}
+        text="You’ll leave with three priorities for improving how customers find and contact you."
+        cta="Book a free 30-minute call"
+        extra={
+          <dl className="cta-howto">
+            <div><dt>What to bring</dt><dd>Your website, the services and areas that matter most, and Search Console or GA4 access if you have it.</dd></div>
+            <div><dt>How to book</dt><dd>Pick a time on my calendar. Slots show in your own time zone, and you get a calendar invite straight away.</dd></div>
+          </dl>
+        }
+      />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
     </>
   );

@@ -7,7 +7,7 @@ import { Crumbs, Schema } from "@/components/ServiceParts";
 import { getPublishedResults, getVisibleResults, previewMode, toPublic } from "@/lib/results";
 import { caseStudies } from "@/lib/caseStudies";
 import { services } from "@/lib/services";
-import { site } from "@/lib/site";
+import { site, shareImage } from "@/lib/site";
 
 const published = getPublishedResults();
 
@@ -16,7 +16,8 @@ export const metadata = {
   description: "Case studies from a construction company, an online hypnotherapy practice and a digital agency: how each is set up to win on Google and in AI search.",
   alternates: { canonical: "/results" },
   robots: published.length ? { index: true, follow: true } : { index: false, follow: true },
-  openGraph: { title: `SEO, AEO & GEO case studies | ${site.name}`, url: `${site.url}/results` },
+  openGraph: { images: [shareImage], title: `SEO, AEO & GEO case studies | ${site.name}`, url: `${site.url}/results` },
+  twitter: { card: "summary_large_image", images: [shareImage.url], title: `SEO, AEO & GEO case studies | ${site.name}` },
 };
 
 const serviceNames = Object.fromEntries(services.map((s) => [s.slug, s.name]));

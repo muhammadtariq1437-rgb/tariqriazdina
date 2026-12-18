@@ -1,3 +1,4 @@
+import { shareImage } from "@/lib/site";
 import Link from "next/link";
 import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/FinalCTA";
@@ -12,8 +13,8 @@ export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/services/geo" },
-  openGraph: { title, description, url: "/services/geo" },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { images: [shareImage], title, description, url: "/services/geo" },
+  twitter: { card: "summary_large_image", images: [shareImage.url], title, description },
 };
 
 const faqs = [
@@ -59,7 +60,7 @@ export default function GeoPage() {
               citable content those assistants rely on, so your business makes the list.
             </p>
             <div className="btn-row">
-              <BookButton className="btn">Check my AI visibility</BookButton>
+              <BookButton className="btn">Book a free strategy call</BookButton>
               <Link href="/results" className="btn btn-line">See client results</Link>
             </div>
           </div>
@@ -138,7 +139,7 @@ export default function GeoPage() {
               GEO works best on top of solid <Link href="/services/seo" className="body-link">SEO</Link>, because many assistants
               search the web before they answer. Your report shows both, in plain English, with next month’s priorities.
             </p>
-            <div className="btn-row" data-reveal><BookButton className="btn">See where you stand</BookButton></div>
+            <div className="btn-row" data-reveal><BookButton className="btn">Book a free strategy call</BookButton></div>
           </div>
           <div className="tiles" style={{ gridTemplateColumns: "1fr 1fr" }}>
             {tiles.map(([b, s]) => <div key={b} data-reveal><b>{b}</b><span>{s}</span></div>)}
@@ -155,7 +156,7 @@ export default function GeoPage() {
         faqs={faqs}
       />
 
-      <FinalCTA title={<>Let’s get you <em>on the shortlist.</em></>} cta="Check my AI visibility" secondary={null} />
+      <FinalCTA title={<>Let’s get you <em>on the shortlist.</em></>} cta="Book a free strategy call" secondary={null} />
       <Schema data={serviceSchema({ slug: "geo", name: "Generative Engine Optimization (GEO) services", serviceType: "Generative Engine Optimization", description, faqs })} />
     </>
   );

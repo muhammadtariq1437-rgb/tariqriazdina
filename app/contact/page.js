@@ -3,13 +3,14 @@ import ContactForm from "@/components/ContactForm";
 import CalEmbed from "@/components/CalEmbed";
 import AskAIBook from "@/components/AskAIBook";
 import { Crumbs, Schema } from "@/components/ServiceParts";
-import { site, whatsappHref } from "@/lib/site";
+import { site, whatsappHref, shareImage } from "@/lib/site";
 
 export const metadata = {
   title: { absolute: "Contact Tariq Riaz Dina | Book a Free SEO Strategy Call" },
   description: "Book a free 30-minute SEO, AEO and GEO strategy call with Tariq Riaz Dina, or email, call or send an enquiry. Pick a time that suits you on the calendar.",
   alternates: { canonical: "/contact" },
-  openGraph: { title: "Book a free SEO strategy call with Tariq Riaz Dina", url: `${site.url}/contact` },
+  openGraph: { images: [shareImage], title: "Book a free SEO strategy call with Tariq Riaz Dina", url: `${site.url}/contact` },
+  twitter: { card: "summary_large_image", images: [shareImage.url], title: "Book a free SEO strategy call with Tariq Riaz Dina" },
 };
 
 const channels = [
@@ -88,11 +89,13 @@ export default function Contact() {
         <div className="wrap book-grid">
           <div className="book-side">
             <span className="kicker">Pick a time</span>
-            <h2 className="h2">What we’ll <em>cover.</em></h2>
+            <h2 className="h2">What will I take away from <em>a free 30-minute call?</em></h2>
+            <p className="answer">You’ll leave with three priorities for improving how customers find and contact you.</p>
             <ol className="agenda">
               {agenda.map(([t, b], k) => <li key={t}><span>0{k + 1}</span><div><b>{t}</b><p>{b}</p></div></li>)}
             </ol>
-            <p className="muted">Times show in your own time zone. Need a different slot? Email <a href={`mailto:${site.email}`} className="link-u">{site.email}</a>.</p>
+            <p className="bring"><b>What to bring:</b> your website, the services and areas that matter most, and Search Console or GA4 access if you have it.</p>
+            <p className="muted">To book, pick a time on the calendar. Times show in your own time zone. Need a different slot? Email <a href={`mailto:${site.email}`} className="link-u">{site.email}</a>.</p>
           </div>
           <CalEmbed />
         </div>

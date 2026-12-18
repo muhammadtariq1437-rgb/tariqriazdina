@@ -3,7 +3,7 @@ import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/FinalCTA";
 import ServiceNav from "@/components/ServiceNav";
 import ServiceVisual from "@/components/ServiceVisuals";
-import { site } from "@/lib/site";
+import { site, shareImage } from "@/lib/site";
 import { pillars, services, engagements } from "@/lib/services";
 import { getVisibleResults, toPublic } from "@/lib/results";
 import { Schema } from "@/components/ServiceParts";
@@ -12,6 +12,8 @@ export const metadata = {
   title: "SEO, AEO & GEO Services",
   description: "Local SEO, international SEO, technical audits, Answer Engine Optimization, Generative Engine Optimization, SEO consulting and fractional SEO strategy, all in one place.",
   alternates: { canonical: "/services" },
+  openGraph: { images: [shareImage], title: "SEO, AEO & GEO Services | Tariq Riaz Dina", url: "https://tariqriazdina.com/services" },
+  twitter: { card: "summary_large_image", images: [shareImage.url], title: "SEO, AEO & GEO Services | Tariq Riaz Dina" },
 };
 
 const svcFaqs = [
@@ -62,7 +64,7 @@ export default function ServicesPage() {
             AI assistants they trust.
           </p>
           <div className="btn-row" data-reveal>
-            <BookButton className="btn">Book a strategy call</BookButton>
+            <BookButton className="btn">Book a free strategy call</BookButton>
             <Link href="#hire" className="btn btn-line">Ways to hire me</Link>
           </div>
           <nav className="svc-pillars" aria-label="Core services" data-reveal>
@@ -104,7 +106,7 @@ export default function ServicesPage() {
                       </div>
                     )}
                     <div className="btn-row" data-reveal>
-                      <BookButton className="btn">{s.cta}</BookButton>
+                      <BookButton className="btn">Book a free strategy call</BookButton>
                     </div>
                   </div>
                   <div data-reveal><ServiceVisual slug={s.slug} /></div>
@@ -132,7 +134,7 @@ export default function ServicesPage() {
                 <div className="role">{e.role}</div>
                 <p className="desc">{e.desc}</p>
                 <ul>{e.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
-                <BookButton className="btn">{e.cta}</BookButton>
+                <BookButton className="btn">Book a free strategy call</BookButton>
               </div>
             ))}
           </div>
@@ -157,7 +159,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <FinalCTA title={<>Let’s find your <em>fastest win.</em></>} cta="Book my free strategy call" secondary={null} />
+      <FinalCTA title={<>Let’s find your <em>fastest win.</em></>} cta="Book a free strategy call" secondary={null} />
       <Schema data={schema} />
     </>
   );

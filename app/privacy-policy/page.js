@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Crumbs, Schema } from "@/components/ServiceParts";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
-import { site } from "@/lib/site";
+import { site, shareImage } from "@/lib/site";
 
 const UPDATED = "18 December 2026";
 const UPDATED_ISO = "2026-12-18";
@@ -10,7 +10,8 @@ export const metadata = {
   title: { absolute: "Privacy Policy | Tariq Riaz Dina" },
   description: "How tariqriazdina.com handles your data: analytics cookies (only with your consent), contact form enquiries, Cal.com bookings and WhatsApp messages.",
   alternates: { canonical: "/privacy-policy" },
-  openGraph: { title: "Privacy Policy | Tariq Riaz Dina", url: `${site.url}/privacy-policy` },
+  openGraph: { images: [shareImage], title: "Privacy Policy | Tariq Riaz Dina", url: `${site.url}/privacy-policy` },
+  twitter: { card: "summary_large_image", images: [shareImage.url], title: "Privacy Policy | Tariq Riaz Dina" },
 };
 
 const toc = [

@@ -5,9 +5,10 @@ import { Mark } from "./Logo";
 export default function FinalCTA({
   kicker = "Let’s talk",
   title = <>Your next customers are searching <em>right now.</em></>,
-  text = "Book a 30-minute strategy call. You’ll leave with a clear view of where you stand on Google and in AI answers, and three priorities to act on first.",
-  cta = "Book my strategy call",
+  text = "A free 30-minute call. You’ll leave with three priorities for improving how customers find and contact you, even if we never work together.",
+  cta = "Book a free strategy call",
   secondary = { href: "/services", label: "Explore services" },
+  extra = null,
 }) {
   return (
     <section className="cta-band">
@@ -17,6 +18,7 @@ export default function FinalCTA({
           <span className="kicker" data-reveal>{kicker}</span>
           <h2 className="h1" data-reveal>{title}</h2>
           <p className="lead" data-reveal>{text}</p>
+          {extra && <div data-reveal>{extra}</div>}
           <div className="btn-row" data-reveal>
             <BookButton className="btn">{cta}</BookButton>
             {secondary && <Link href={secondary.href} className="btn btn-line">{secondary.label}</Link>}

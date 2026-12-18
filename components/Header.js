@@ -45,7 +45,7 @@ export default function Header() {
             ))}
           </nav>
           <div className="header-cta">
-            <BookButton className="btn btn-sm">Book a strategy call</BookButton>
+            <BookButton className="btn btn-sm">Book a free 30-minute call</BookButton>
           </div>
           <button type="button" className="menu-btn" aria-label="Menu" aria-controls="mobile-nav" aria-expanded={open} onClick={() => setOpen(!open)}>
             <span /><span />
@@ -57,10 +57,10 @@ export default function Header() {
         {links.map((l) => (
           <Link key={l.href} href={l.href} className="item" onClick={() => setOpen(false)}>{l.label}</Link>
         ))}
-        <BookButton className="btn">Book a strategy call</BookButton>
+        <BookButton className="btn">Book a free 30-minute call</BookButton>
       </nav>
       <div className={`sticky-cta ${showSticky && !open ? "show" : ""}`}>
-        <BookButton className="btn">Book a call</BookButton>
+        <BookButton className="btn">Book a free call</BookButton>
         <Link href="/services" className="btn btn-line">Services</Link>
       </div>
     </>

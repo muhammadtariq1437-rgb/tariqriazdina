@@ -1,3 +1,4 @@
+import { shareImage } from "@/lib/site";
 import Link from "next/link";
 import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/FinalCTA";
@@ -12,8 +13,8 @@ export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/services/aeo" },
-  openGraph: { title, description, url: "/services/aeo" },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { images: [shareImage], title, description, url: "/services/aeo" },
+  twitter: { card: "summary_large_image", images: [shareImage.url], title, description },
 };
 
 const faqs = [
@@ -52,7 +53,7 @@ export default function AeoPage() {
             featured snippets quote your answer and name your business as the source.
           </p>
           <div className="btn-row">
-            <BookButton className="btn">Get my AEO roadmap</BookButton>
+            <BookButton className="btn">Book a free strategy call</BookButton>
             <Link href="/results" className="btn btn-line">See client results</Link>
           </div>
           <QuestionCloud />
@@ -145,7 +146,7 @@ export default function AeoPage() {
         faqs={faqs}
       />
 
-      <FinalCTA title={<>Let’s make you <em>the answer.</em></>} cta="Get my AEO roadmap" secondary={null} />
+      <FinalCTA title={<>Let’s make you <em>the answer.</em></>} cta="Book a free strategy call" secondary={null} />
       <Schema data={serviceSchema({ slug: "aeo", name: "Answer Engine Optimization (AEO) services", serviceType: "Answer Engine Optimization", description, faqs })} />
     </>
   );

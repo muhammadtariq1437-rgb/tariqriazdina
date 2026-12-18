@@ -5,14 +5,15 @@ import FinalCTA from "@/components/FinalCTA";
 import { Crumbs, Faq, Schema } from "@/components/ServiceParts";
 import { getPublishedResults } from "@/lib/results";
 import { caseStudies } from "@/lib/caseStudies";
-import { site, whatsappHref } from "@/lib/site";
+import { site, whatsappHref, shareImage } from "@/lib/site";
 import { story, principles } from "@/lib/content";
 
 export const metadata = {
-  title: { absolute: "About Tariq Riaz Dina | SEO, AEO & GEO Consultant" },
-  description: "Tariq Riaz Dina is an SEO, AEO and GEO consultant with 7+ years in search, helping businesses get found on Google and recommended by ChatGPT, Gemini and Perplexity.",
+  title: { absolute: "About Tariq Riaz Dina | SEO, Local SEO, AEO & GEO Consultant" },
+  description: "Tariq Riaz Dina is an SEO, Local SEO, AEO and GEO consultant with 7+ years in search, helping businesses get found on Google and recommended by ChatGPT, Gemini and Perplexity.",
   alternates: { canonical: "/about" },
-  openGraph: { type: "profile", title: "About Tariq Riaz Dina", url: `${site.url}/about` },
+  openGraph: { images: [shareImage], type: "profile", title: "About Tariq Riaz Dina", url: `${site.url}/about` },
+  twitter: { card: "summary_large_image", images: [shareImage.url], title: "About Tariq Riaz Dina" },
 };
 
 const toolkit = [
@@ -26,7 +27,7 @@ const faqs = [
   { q: "Who is Tariq Riaz Dina?", a: "Tariq Riaz Dina is an SEO, AEO and GEO consultant with more than seven years in search. He helps businesses rank on Google, get quoted in Google’s AI answers and get recommended by AI assistants such as ChatGPT, Gemini and Perplexity." },
   { q: "What does an SEO, AEO and GEO consultant do?", a: "An SEO, AEO and GEO consultant plans how a business gets found across every place buyers search: Google’s organic results and Maps (SEO), Google’s AI Overviews and featured snippets (AEO), and AI assistants like ChatGPT and Perplexity (GEO). I set the strategy, prioritise the work and measure the leads it brings in." },
   { q: "Will I work with you directly?", a: "Yes. You work with me from the first call. I lead the strategy and the priorities, and I can work alongside your developer, writers or agency on delivery." },
-  { q: "How do I start working with you?", a: `Book a free 30-minute strategy call, or email ${site.email}. We look at where you stand today and agree three priorities, and if it’s a fit you get a fixed proposal.` },
+  { q: "How do I start working with you?", a: `Book a free 30-minute Discovery Call with Tariq, or email ${site.email}. We look at where you stand today and agree three priorities, and if it’s a fit you get a fixed proposal.` },
 ];
 
 export default function About() {
@@ -71,7 +72,7 @@ export default function About() {
               <li><span>WhatsApp</span><a href={whatsappHref} target="_blank" rel="noopener noreferrer">{site.phoneDisplay}<span className="sr-only"> (opens WhatsApp)</span></a></li>
             </ul>
             <div className="btn-row">
-              <BookButton className="btn">Book a call with me</BookButton>
+              <BookButton className="btn">Book a Discovery Call with Tariq</BookButton>
             </div>
           </div>
           <figure className="about-photo">
@@ -171,7 +172,7 @@ export default function About() {
 
       <Faq kicker="Questions" title={<>About <em>working with me.</em></>} faqs={faqs} />
 
-      <FinalCTA kicker="Work with me" title={<>Let’s make you <em>the obvious choice.</em></>} cta="Book a call with me" secondary={{ href: "/contact", label: "Other ways to reach me" }} />
+      <FinalCTA kicker="Work with me" title={<>Let’s make you <em>the obvious choice.</em></>} cta="Book a Discovery Call with Tariq" text="A free 30-minute Discovery Call with Tariq. You’ll leave with three priorities for improving how customers find and contact you, even if we never work together." secondary={{ href: "/contact", label: "Other ways to reach me" }} />
       <Schema data={schema} />
     </>
   );
