@@ -4,6 +4,7 @@ import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/FinalCTA";
 import SearchShowcase from "@/components/SearchShowcase";
 import { Crumbs, Faq, RelatedProject, SampleLabel, Schema, serviceSchema } from "@/components/ServiceParts";
+import { GuideLink } from "@/components/BlogParts";
 
 const title = "Local SEO for Businesses That Depend on Nearby Customers | Tariq Riaz Dina";
 const description = "Local SEO for Google Maps, Business Profiles and local calls: what affects where you appear, what distance limits, and a sample profile audit.";
@@ -128,6 +129,7 @@ export default function LocalSeoPage() {
                 <tbody>{profileAudit.map(([c, f, x]) => <tr key={c}><th scope="row">{c}</th><td>{f}</td><td>{x}</td></tr>)}</tbody>
               </table>
             </div>
+            <GuideLink slug="google-business-profile-optimization-checklist" before="To run these checks on your own profile, use the " anchor="Google Business Profile checklist and tracking sheet" />
           </div>
         </div>
       </section>

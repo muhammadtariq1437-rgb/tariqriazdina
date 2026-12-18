@@ -5,6 +5,7 @@ import FinalCTA from "@/components/FinalCTA";
 import SearchShowcase from "@/components/SearchShowcase";
 import { ReportAnatomy } from "@/components/Illustrations";
 import { Crumbs, Faq, RelatedProject, SampleLabel, Schema, serviceSchema } from "@/components/ServiceParts";
+import { GuideLink } from "@/components/BlogParts";
 
 const title = "GEO: How AI Assistants Describe Your Business | Tariq Riaz Dina";
 const description = "Generative engine optimization (GEO): track how ChatGPT, Gemini and Perplexity describe your business, which sources they use and where the facts are wrong.";
@@ -125,6 +126,7 @@ export default function GeoPage() {
               </table>
             </div>
             <p className="muted small">Each check is repeated on a later date with the same prompt and market, so changes can be compared.</p>
+            <GuideLink slug="generative-engine-optimization" before="To run a check like this yourself, follow the " anchor="three-tool AI citation test and worksheet" />
           </div>
         </div>
       </section>

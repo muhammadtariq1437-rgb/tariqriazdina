@@ -5,6 +5,7 @@ import FinalCTA from "@/components/FinalCTA";
 import SearchShowcase from "@/components/SearchShowcase";
 import { AioAnatomy, QuestionCloud, SchemaCard } from "@/components/Illustrations";
 import { Crumbs, Faq, RelatedProject, SampleLabel, Schema, serviceSchema } from "@/components/ServiceParts";
+import { GuideLink } from "@/components/BlogParts";
 
 const title = "Answer Engine Optimization for Service Businesses | Tariq Riaz Dina";
 const description = "Answer engine optimization (AEO) for service businesses: clear, well-structured answers that are easier for Google’s AI Overviews, AI Mode and featured snippets to quote.";
@@ -110,6 +111,7 @@ export default function AeoPage() {
                 <dl>{sampleAnswer.after.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
               </div>
             </div>
+            <GuideLink slug="answer-engine-optimization" before="For a rewrite of a real published passage, with every edit annotated, see " anchor="the AEO guide with worked examples" />
           </div>
         </div>
       </section>

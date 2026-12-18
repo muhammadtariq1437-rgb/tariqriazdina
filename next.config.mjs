@@ -1,6 +1,18 @@
+// Blog downloads (public/downloads) belong to draft posts until phase 7.
+// Production returns 404 for them until this is set to true at publication.
+const BLOG_DOWNLOADS_LIVE = false;
+const blogPreview = process.env.BLOG_PREVIEW === "1" || process.env.VERCEL_ENV === "preview";
+const hideDownloads = !BLOG_DOWNLOADS_LIVE && !blogPreview;
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  async rewrites() {
+    return { beforeFiles: hideDownloads ? [{ source: "/downloads/:path*", destination: "/_hidden-download" }] : [] };
+  },
+  async headers() {
+    return BLOG_DOWNLOADS_LIVE ? [] : [{ source: "/downloads/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }];
+  },
   async redirects() {
     return [
       // Old per-service URLs point at their hub sections. /services/seo, /aeo,
