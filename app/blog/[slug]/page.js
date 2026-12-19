@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Crumbs, Schema } from "@/components/ServiceParts";
-import { Downloads, Src, PostImage } from "@/components/BlogParts";
+import { Downloads, PostImage } from "@/components/BlogParts";
 import { getPost, getVisiblePosts, sources, fmtDate, SOURCES_CHECKED } from "@/lib/blog";
 import { site, shareImage } from "@/lib/site";
 import GbpChecklist from "@/components/posts/google-business-profile-optimization-checklist";
@@ -123,8 +123,7 @@ export default async function PostPage({ params }) {
             <p className="post-small">
               An AI writing assistant drafted this guide from a brief by {site.name}. Every rule and platform feature
               was then checked against the primary sources above, and he reviews the text before it is published.
-              Examples marked “illustrative” explain a method; they are not client data or test results. This note follows
-              Google’s suggestion to give readers context on how automation was used. <Src id="gs-genai" />
+              Examples marked “illustrative” explain a method; they are not client data or test results.
             </p>
           </section>
 

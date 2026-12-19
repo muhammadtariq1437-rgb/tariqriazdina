@@ -1197,7 +1197,6 @@ html:not(.js) .steps::after, .steps.in::after { transform: scaleX(1); }
 .fit-list b { font-size: 17px; font-weight: 600; line-height: 1.4; }
 .fit-list .arr { color: var(--iris); }
 @media (max-width: 760px) { .fit-list { grid-template-columns: 1fr; } }
-.svc-copy .svc-name { margin: 0; }
 .pillar-head .answer { color: var(--ink); font-weight: 500; }
 
 .sample-label { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 6px 12px; border-radius: 999px; background: #fff4d6; color: #6b4e00; font-size: 13px; font-weight: 600; }
@@ -1252,7 +1251,6 @@ html:not(.js) .steps::after, .steps.in::after { transform: scaleX(1); }
 .dark .pillars-intro { color: var(--white); }
 .first-90 { margin-top: clamp(48px, 6vw, 72px); padding-top: clamp(32px, 4vw, 44px); border-top: 1px solid var(--line-d); }
 .first-90 .answer { color: var(--white); font-weight: 500; margin: 8px 0 28px; max-width: 62ch; }
-.console-note-end { margin: 36px 0 0; }
 
 /* hero plate label + showcase labels */
 .plate-label { display: block; }
@@ -1273,8 +1271,9 @@ html:not(.js) .steps::after, .steps.in::after { transform: scaleX(1); }
   .row2 { grid-template-columns: 1fr; }
 }
 @media (max-width: 400px) {
-  .rd-head, .rd-rows li { grid-template-columns: 96px 1fr; }
-  .rd-m i { font-size: 9.5px; letter-spacing: 0.02em; }
+  /* .ill-road-orig: the restored original pages keep the original roadmap layout. */
+  .ill-road:not(.ill-road-orig) :is(.rd-head, .rd-rows li) { grid-template-columns: 96px 1fr; }
+  .ill-road:not(.ill-road-orig) .rd-m i { font-size: 9.5px; letter-spacing: 0.02em; }
 }
 .dark .pillar .h3, .dark .pillar h3 { color: var(--ink); }
 .dark .pillar p { color: var(--body); }

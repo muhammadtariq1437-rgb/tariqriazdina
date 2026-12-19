@@ -1,205 +1,201 @@
 import Link from "next/link";
-import { Answer, Q, Src, Table, Checklist, Exercise, Note } from "@/components/BlogParts";
+import { Answer, Q, Ext, Table, Checklist, Exercise, Note, PostLink } from "@/components/BlogParts";
 import { gbpChecklist as checklist } from "@/lib/blog-checklists.mjs";
-
 
 export default function Body() {
   return (
     <>
       <p className="post-lead">
-        A Google Business Profile (the listing that shows your business on Google Search and Maps) is the part of local
-        search you can edit directly. This checklist helps you audit your own profile in an afternoon, fix what Google’s
-        rules ask for, and record a dated baseline so you can tell whether the changes helped. Every rule below links to the
-        Google help page it comes from. Google changes these features, so treat each one as correct on the date shown and
-        recheck before acting.
+        For a lot of local customers, your Google Business Profile is the first thing they see. It shows up before your
+        website, and sometimes instead of it. It’s also the one part of local search you can edit yourself, today, for
+        free. This checklist covers what to fix and in what order, and how to tell afterwards whether any of it made a
+        difference.
       </p>
 
-      <Q id="before-editing">What should you check before editing a profile?</Q>
-      <Answer>Check that the business is eligible and the profile is verified. Then save today’s numbers before changing anything.</Answer>
+      <Q id="start-with-setup">Start with the setup, not the wording</Q>
+      <Answer>Make sure the profile is eligible, verified and the only one for that location. Then save today’s numbers before you touch anything.</Answer>
       <p>
-        Most profile problems start with the setup, not the wording. Fixing a description on a profile that shouldn’t exist,
-        or that Google can’t verify, wastes the afternoon.
+        Owners usually want to jump straight to the description or the photos. Hold off. Most profiles that struggle have
+        a setup problem, and polishing the wording on a profile Google doesn’t trust is wasted effort.
       </p>
-
-      <h3>Eligibility</h3>
       <ul>
         <li>
-          The profile must represent a real location. Google does not accept P.O. boxes or remote mailboxes, and a virtual
-          office, a rented mailing address you don’t operate from, “isn’t eligible for a Business Profile.”{" "}
-          <Src id="gbp-guidelines" />
+          <strong>A real place.</strong> The address has to be somewhere you actually operate. P.O. boxes, mailbox services and
+          virtual offices don’t qualify. A co-working desk only counts if it has your signage, is staffed by your people
+          during business hours and receives customers.
         </li>
         <li>
-          A co-working desk only qualifies if the office has clear signage, receives customers and is staffed by your own
-          people during business hours. <Src id="gbp-guidelines" />
+          <strong>One profile per location.</strong> Search Google Maps for your business name and your phone number. Old
+          duplicates, sometimes set up years ago by a former employee or an agency, split your reviews and confuse Google.
         </li>
         <li>
-          “There should only be one profile per business”: one per real location. Search Google and Maps for your
-          name and phone number to find duplicates before you start. <Src id="gbp-guidelines" />
+          <strong>Verified, with the right owner.</strong> Google decides which verification options you get, whether that’s
+          a phone call, email, video or postcard, so you can’t pick. Make a note of who owns the profile and who manages it.
+          If that person has left the business, sort it out now.
         </li>
       </ul>
-
-      <h3>Verification</h3>
       <p>
-        You can’t choose how you verify. Google says verification methods “are automatically determined by Google and
-        can’t be changed,” and they depend on the business type, public information, region and hours. The options include
-        phone or text, email, a video recording, a live video call and a postcard by mail. After you complete the steps, Google’s verification review can take up to five business days. <Src id="gbp-verify" />{" "}
-        Photos and performance data only appear on verified profiles, so finish this step first.{" "}
-        <Src id="gbp-perf" />
+        All of these rules come from Google’s{" "}
+        <Ext id="gbp-guidelines">guidelines for representing your business</Ext>. It’s worth reading once in full, because
+        the same page decides what gets a profile suspended.
+      </p>
+      <p>
+        <strong>Before you change anything,</strong> open the <strong>Performance</strong> view on your profile, pick the
+        last three full months and write down the calls, website clicks, direction requests and profile views. Take a
+        screenshot of the profile too. It takes ten minutes. Without it, you’ll never know if your changes did anything.
       </p>
 
-      <h3>Record a baseline</h3>
+      <Q id="how-local-ranking-works">How Google decides who shows up</Q>
+      <Answer>Google weighs three things: relevance, distance and prominence. You can improve relevance and prominence. You can’t change distance.</Answer>
       <p>
-        Before editing, open <strong>Performance</strong> on the profile, choose the last full three months and save the figures
-        for calls, website clicks, directions and views in the tracking sheet below, with today’s date. Screenshot the
-        profile as it looks now. Without a “before,” every later change is a guess.
-      </p>
-
-      <Q id="relevance-distance-prominence">How do relevance, distance and prominence affect local results?</Q>
-      <Answer>Google bases local results mainly on relevance, distance and prominence. You can improve two of them, but not distance.</Answer>
-      <p>
-        Google says local results “are mainly based on relevance, distance, and popularity,” and explains the third
-        factor under the heading “Prominence.” It also says “there’s no way to request or pay for a better local
-        ranking.” <Src id="gbp-ranking" />
+        Google is open about the basics. Its page on{" "}
+        <Ext id="gbp-ranking">improving your local ranking</Ext> names the three factors and says plainly that you can’t
+        pay for a better local position.
       </p>
       <ul>
-        <li><strong>Relevance</strong>: “how well a Business Profile matches what someone is searching for.” Google’s advice is complete and detailed business information.</li>
-        <li><strong>Distance</strong>: “how far each business is from the customer who’s searching.” If a customer doesn’t share where they are, Google “uses what it knows about their location.”</li>
-        <li><strong>Prominence</strong>: how well known the business is, based partly on how many websites link to it and how many reviews it has. Google says “more reviews and positive ratings can help.” <Src id="gbp-ranking" /></li>
+        <li><strong>Relevance</strong> is how well your profile matches the search. Complete, accurate details help here more than anything clever.</li>
+        <li><strong>Distance</strong> is how far you are from the person searching, or from the place they typed. This is why you can rank well near your office and vanish across town.</li>
+        <li><strong>Prominence</strong> is how well known you are, online and off. Reviews, ratings and links from other websites all feed into it.</li>
       </ul>
-      <p>The table separates what an owner can change from what they can’t. It is a planning aid, not a list of ranking weights.</p>
+      <p>
+        Knowing which of the three you can control saves a lot of frustration. Here’s how it breaks down:
+      </p>
       <Table
-        caption="What a profile owner controls, and what they don’t"
-        head={["Factor", "You can change", "Outside your control"]}
+        caption="What you control on a Business Profile, and what you don’t"
+        head={["Factor", "What you can do", "What you can’t control"]}
         rows={[
-          ["Relevance", "Categories, services, description, hours, photos", "Which category Google detects from your website and mentions"],
-          ["Distance", "Accurate address or service area", "Where the searcher is, and the place they type"],
-          ["Prominence", "Asking every customer for a review; replying to reviews; earning genuine links", "What customers write; which sites link to you"],
-          ["Verification", "Supplying accurate, consistent details", "Which verification methods Google offers you"],
+          ["Relevance", "Choose the right categories, list your services, fill in hours and the description", "How Google reads your website and mentions of you elsewhere"],
+          ["Distance", "Keep your address or service areas accurate", "Where the searcher is standing"],
+          ["Prominence", "Ask every customer for a review, reply to reviews, earn real links", "What customers write, and who links to you"],
         ]}
       />
 
-      <Q id="categories-services-hours">Which categories, services, business hours and service areas fit?</Q>
-      <Answer>Use the most specific true category, list the services you sell, and publish the hours customers can reach you.</Answer>
+      <Q id="business-details">Get the business details right</Q>
+      <Answer>Use your real name, the most specific category that’s true, the services you actually sell and the hours customers can reach you.</Answer>
+
+      <h3>Business name</h3>
+      <p>
+        Use the name on your sign, your website and your invoices. Nothing more. Say you run Garcia Plumbing in Pasadena.
+        Renaming the profile “Garcia Plumbing | Best Emergency Plumber Pasadena” might look like a quick win, but it breaks
+        Google’s rules, anyone can report it, and it can get the profile suspended.
+      </p>
 
       <h3>Categories</h3>
       <p>
-        Google says the categories you select affect your local ranking. Pick a primary category that is specific, such as
-        “Nail salon” rather than “Salon,” and add other categories only where each one is also true. You can’t create a new
-        category, and changing categories may trigger re-verification. <Src id="gbp-category" />{" "}
-        Google’s guidelines also ask you to “choose the fewest number of categories it takes to describe your overall core
-        business.” <Src id="gbp-guidelines" />
-      </p>
-      <p>
-        A useful test from the same guidelines: finish the sentence “This business IS a …” Use categories that complete
-        it, not ones that only describe something you offer.
+        Google says categories affect local ranking, so choose the most specific one that fits. “Family law attorney” beats
+        “Lawyer.” “Nail salon” beats “Beauty salon.” Then add extra categories only where each one is also true of the
+        business as a whole. Google’s own test is a good one: finish the sentence “This business IS a…” If a category
+        only describes something you offer, it belongs in your services instead.
       </p>
 
       <h3>Services</h3>
       <p>
-        Businesses in some categories can list services, choosing from suggestions or adding custom ones, with optional
-        descriptions and prices. Google automatically rejects custom services that violate policy, and asks you to keep prices,
-        phone numbers and personal information out of custom service names. <Src id="gbp-services" /> Write each service the way customers say it, one service per entry.
+        List each service you sell as its own entry, in the words your customers use. A roofer might list “roof repair,”
+        “roof replacement” and “gutter installation” rather than one vague “roofing services.” Keep prices and phone numbers
+        out of the service names.
       </p>
 
       <h3>Hours</h3>
       <p>
-        Publish regular customer-facing hours. Businesses that operate only by appointment, or with varied schedules,
-        shouldn’t provide hours. <Src id="gbp-guidelines" /> Use special hours for holidays and closures of up to six days in a row, and Google suggests
-        confirming holiday hours even when they don’t change. <Src id="gbp-special-hours" />
+        Show the hours customers can actually reach you. If you work by appointment only, leave regular hours blank rather
+        than inventing a schedule. Set special hours ahead of every holiday, even when you’re open as normal, so customers
+        aren’t left guessing.
       </p>
 
       <h3>Service areas</h3>
       <p>
-        If you visit customers, you can set up to 20 service areas by city, postal code or other area. The overall area
-        shouldn’t extend beyond about two hours’ drive from your base. Service areas are listed areas, not a radius, and
-        edits can take up to 48 hours to appear. <Src id="gbp-servicearea" />{" "}
-        If you don’t serve customers at your address, Google asks you to remove it and list only your service
-        area. <Src id="gbp-servicearea" />
+        If you go to your customers, list the cities or ZIP codes you serve. Google allows{" "}
+        <Ext id="gbp-servicearea">up to 20 service areas</Ext>, and the whole area shouldn’t stretch much beyond about two
+        hours’ drive from your base. If customers don’t come to your address, hide it and show only the service area.
       </p>
 
-      <h3>Name and description</h3>
+      <h3>Description</h3>
       <p>
-        The business name must match the real-world name on your signage and website. Adding keywords, locations or
-        slogans isn’t permitted and can lead to suspension. The description can explain services and history but can’t
-        include links, prices or promotions. <Src id="gbp-guidelines" />
+        Explain what you do, who you do it for and how long you’ve been doing it, in plain language. Links, prices and
+        promotions aren’t allowed here. Write it for a customer comparing three businesses, not for a search engine.
       </p>
 
-      <Q id="photos-reviews">How should you manage photos and request genuine reviews?</Q>
-      <Answer>Post real, recent photos. Ask every customer for a review the same way, with no reward and no filtering.</Answer>
+      <Q id="photos-reviews">Photos and reviews</Q>
+      <Answer>Post real, recent photos of your work and your premises. Ask every customer for a review the same way, with no rewards and no filtering.</Answer>
 
       <h3>Photos</h3>
-      <ul>
-        <li>Photos: JPG or PNG, 10 KB to 5 MB, recommended 720 × 720 pixels, minimum 250 × 250. Videos: up to 30 seconds, up to 75 MB, at least 720p. <Src id="gbp-photos" /></li>
-        <li>Google asks for photos that are in focus, well lit and free of “significant alterations or excessive use of filters or AI.” <Src id="gbp-photoguide" /></li>
-        <li>Google suggests at least three photos of each type that fits your business, such as exterior, interior, products or the services you offer. <Src id="gbp-photoguide" /></li>
-      </ul>
+      <p>
+        Customers use photos to decide whether you look like a real, competent business. Show the outside of your premises
+        so people recognize it when they arrive, the inside, your team and your actual work. Skip stock images and heavy
+        filters. Google asks for photos that are in focus, well lit and not heavily edited or altered with AI. Adding a few new
+        photos every month keeps the profile looking current.
+      </p>
 
       <h3>Reviews</h3>
       <p>
-        Share the review link or QR code from your profile, and reply to reviews. <Src id="gbp-reviews" /> The rules on how you ask are strict:
+        Reviews are where most businesses get into trouble, usually by accident. Google’s{" "}
+        <Ext id="maps-contrib">rules on prohibited review practices</Ext> are strict, and these are the ones that catch
+        people out:
       </p>
       <ul>
-        <li>Offering free or discounted goods or services in exchange for reviews “is considered fake &amp; misleading content and is strictly prohibited.” <Src id="gbp-reviews" /></li>
-        <li>Merchants may not “discourage or prohibit negative reviews, or selectively solicit positive reviews from customers.” Asking only the customers you expect to be happy breaks this rule. <Src id="maps-contrib" /></li>
-        <li>Merchants shouldn’t pressure customers to review on the premises, ask for specific content, or ask staff to collect a set number of reviews. Reviews based on a conflict of interest, such as from employees, are also not allowed. <Src id="maps-contrib" /></li>
+        <li><strong>No rewards.</strong> A discount, a free service or a gift card for a review isn’t allowed, even if you don’t ask for a positive one.</li>
+        <li><strong>No filtering.</strong> Sending the review link only to customers you expect to be happy, known as review gating, breaks the rules.</li>
+        <li><strong>No pressure.</strong> Don’t ask customers to review on the spot at your counter, script what they say or set review quotas for staff.</li>
+        <li><strong>No staff reviews.</strong> Reviews from employees, owners or family members count as a conflict of interest.</li>
       </ul>
       <p>
-        A practical routine: send the same short message with the review link to every customer when a job is finished,
-        and reply to every review within a week, including the critical ones.
+        The routine that works is simple. When a job is finished, send every customer the same short message with the
+        review link from your profile. Then reply to every review within a few days, critical ones included. A calm,
+        specific reply to a bad review shows future customers how you handle problems.
       </p>
 
-      <Q id="did-it-help">How can you tell whether the changes helped?</Q>
-      <Answer>Compare the same date range before and after, using Performance data. Log each change with its date.</Answer>
+      <Q id="measure">Measure before and after</Q>
+      <Answer>Compare the same length of time before and after your changes, using the Performance figures, and write down the date of every change.</Answer>
       <p>
-        The Performance report shows interactions, searches, views, calls, website clicks, directions and, where they
-        apply, messages and bookings. A few details matter when you compare: <Src id="gbp-perf" />
+        The Performance view shows calls, website clicks, direction requests, views and the searches that found you. Two
+        things to know before you read too much into it. Views count each person once a day at most, so they can be lower
+        than the numbers in Google’s emails. And calls only count taps on the call button, so they need a phone number on
+        the profile.
       </p>
-      <ul>
-        <li><strong>Views</strong> count unique people, at most once per person per day, so they can be lower than the numbers in Google’s emails.</li>
-        <li><strong>Searches</strong> update at the start of each month and can take up to five days to appear.</li>
-        <li><strong>Calls</strong> count taps on the call button, so they need a phone number on the profile.</li>
-        <li>You can download a performance spreadsheet from Business Profile Manager for one or more profiles.</li>
-      </ul>
       <p>
-        Wait 8–12 weeks after a batch of changes, then compare it with the same length of time before. Compare against
-        the same months last year as well if your business is seasonal. A rise after a change doesn’t prove the change
-        caused it. Note holidays, weather, advertising and competitor openings in the sheet’s notes column.
+        Give a batch of changes eight to twelve weeks, then compare against the same length of time before. If your business
+        is seasonal, compare with the same months last year as well. A rise after a change doesn’t prove the change caused
+        it, so use the notes column in the tracking sheet for anything else going on, like holidays, an ad campaign or a new
+        competitor down the street.
       </p>
 
-      <Exercise title="Check how distance changes what customers see">
+      <Exercise title="See how distance changes your results">
         <ol>
-          <li>Pick one search a customer would type, such as “emergency plumber.” Don’t add a city.</li>
-          <li>Run it on Google Maps from your premises, then from two areas you serve 15–30 minutes away. Sign out, or use a private window, so your history doesn’t skew the results.</li>
-          <li>Record the date, time, device, location and the businesses shown in the first three results for each place.</li>
-          <li>If you appear near your base but not across town, that is distance, not necessarily a fault in your profile. Focus on relevance and prominence, and on service pages for those areas on your website.</li>
+          <li>Pick one search a customer would type, like “emergency plumber.” Leave out the city.</li>
+          <li>Run it in Google Maps from your premises, then from two areas you serve that are 15 to 30 minutes away. Use a private window so your own history doesn’t skew it.</li>
+          <li>Write down the date, the location and the first three businesses shown each time.</li>
+          <li>If you show up near your base but not across town, that’s distance, not a broken profile. Work on relevance, reviews and useful service-area pages on your website.</li>
         </ol>
       </Exercise>
 
-      <h2 id="more-questions" className="post-h2">Two questions owners often ask</h2>
-      <h3>Why does my Google Business Profile show up near my office but disappear across town?</h3>
+      <h2 id="more-questions" className="post-h2">Two questions owners ask</h2>
+      <h3>Why does my business show up near my office but not across town?</h3>
       <p>
-        <strong>Local results vary by searcher location. Distance can matter even when the profile is complete.</strong> Google lists distance as one of the three main factors and uses the searcher’s
-        location when it knows it. <Src id="gbp-ranking" /> Run the comparison in the exercise above before changing the
-        profile. A complete profile far from the searcher can still rank below a nearby one.
+        <strong>Because distance is one of Google’s three main factors, and it applies even to a perfect profile.</strong>{" "}
+        Google shows people businesses near them. A complete profile 20 miles away can still rank below an average one
+        around the corner. Run the exercise above before you change anything, so you know what you’re dealing with.
       </p>
-      <h3>Should I create a separate Google profile for every city I serve?</h3>
+      <h3>Should I create a separate profile for every city I serve?</h3>
       <p>
-        <strong>Serving a city alone does not qualify a business for another profile.</strong> A service-area business gets
-        one profile for its central office with a service area. Separate profiles are allowed only for separate locations with their
-        own staff and service areas. Virtual offices don’t qualify. <Src id="gbp-guidelines" /> To reach another city, add
-        it as a service area and build a useful page for it on your own website.
+        <strong>No. Serving a city doesn’t qualify you for a profile there.</strong> A service-area business gets one profile
+        with its service areas listed. You only get another profile for another real, staffed location. To reach a new city,
+        add it as a service area and build a genuinely useful page for it on your website. Virtual offices set up just to
+        get a second listing aren’t eligible, and they put your real profile at risk.
       </p>
       <p>
-        For a sample audit of a full profile and website together, see the{" "}
-        <Link href="/services/local-seo#sample">sample Business Profile audit on the local SEO page</Link>.
+        If you want to see how a full profile and website audit fits together, there’s a{" "}
+        <Link href="/services/local-seo#sample">sample Business Profile audit on the local SEO page</Link>. And if customers
+        are asking AI assistants about businesses like yours, the guide to{" "}
+        <PostLink slug="generative-engine-optimization">how AI search tools cite sources</PostLink> picks up where this one
+        leaves off.
       </p>
 
       <h2 id="checklist" className="post-h2">Printable Google Business Profile checklist</h2>
-      <p>Tick each item on screen, or download the PDF and the tracking sheet at the end of this guide.</p>
+      <p>Tick items off on screen, or download the PDF and the tracking sheet below.</p>
       <Checklist id="gbp" groups={checklist} />
 
-      <Note title="Your dated baseline">
-        <p>Fill this in before your first change, then again after 8–12 weeks with the same length of date range.</p>
+      <Note title="Your baseline">
+        <p>Fill this in before your first change, then again after eight to twelve weeks using a date range of the same length.</p>
         <Table
           caption="Baseline for calls, clicks and directions"
           head={["Metric", "Before: date range", "Before: value", "After: date range", "After: value"]}
@@ -207,8 +203,8 @@ export default function Body() {
         />
       </Note>
       <p className="post-next">
-        <strong>Next step:</strong> Today, save your current Performance figures with the date. Then fix the first unticked
-        item in “Before you edit.”
+        <strong>Start here:</strong> save today’s Performance figures with the date, then work through “Before you edit”
+        from the top.
       </p>
     </>
   );

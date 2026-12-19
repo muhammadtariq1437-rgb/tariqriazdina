@@ -1,13 +1,13 @@
-import { shareImage } from "@/lib/site";
 import Link from "next/link";
+import { shareImage } from "@/lib/site";
 import BookButton from "@/components/BookButton";
-import FinalCTA from "@/components/FinalCTA";
-import SearchShowcase from "@/components/SearchShowcase";
-import { PlanPortrait } from "@/components/Illustrations";
-import { Crumbs, Faq, RelatedProject, SampleLabel, Schema, serviceSchema } from "@/components/ServiceParts";
+import FinalCTA from "@/components/original/FinalCTA";
+import SearchShowcase from "@/components/original/SearchShowcase";
+import { PlanPortrait } from "@/components/original/Illustrations";
+import { Crumbs, Faq, Projects, Schema, serviceSchema } from "@/components/original/ServiceParts";
 
-const title = "SEO for Service Businesses | Tariq Riaz Dina";
-const description = "SEO for service businesses: I help your service pages win the searches buyers make when they are ready to call, not just the advice searches around them.";
+const title = "SEO Services That Turn Searches Into Customers | Tariq Riaz Dina";
+const description = "SEO services from a senior consultant: technical SEO, content and authority that rank your business on Google for the searches that bring customers, and set you up for AI search.";
 
 export const metadata = {
   title: { absolute: title },
@@ -20,8 +20,8 @@ export const metadata = {
 const faqs = [
   { q: "How much do SEO services cost?", a: "It depends on how competitive your market is and how much your site needs. After a free strategy call I propose a fixed scope, either a one-off audit and roadmap or a monthly engagement, so you know the cost before you commit." },
   { q: "How long does SEO take to show results?", a: "Technical fixes and better titles can move rankings within weeks. Competitive service keywords usually take three to six months of steady work. I set expectations keyword by keyword after the audit, not before." },
-  { q: "What is included in your SEO services?", a: "Technical SEO, keyword and intent research, service and location pages, on-page optimization, internal linking, schema, authority building and monthly reporting on the inquiries search brings in." },
-  { q: "Do you guarantee first-page rankings?", a: "No honest consultant can, because Google decides rankings. What I guarantee is a clear plan, work prioritized by impact and transparent reporting on what is moving." },
+  { q: "What is included in your SEO services?", a: "Technical SEO, keyword and intent research, service and location pages, on-page optimisation, internal linking, schema, authority building and monthly reporting on the enquiries search brings in." },
+  { q: "Do you guarantee first-page rankings?", a: "No honest consultant can, because Google decides rankings. What I guarantee is a clear plan, work prioritised by impact and transparent reporting on what is moving." },
   { q: "Can you work with my web developer or marketing agency?", a: "Yes. I set the strategy and write briefs your developer, writers or agency can ship, then review the work so it matches the plan." },
 ];
 
@@ -50,23 +50,16 @@ const steps = [
   { when: "Week 1", t: "Discovery call", d: "Your goals, your markets and what a new customer is worth to you." },
   { when: "Weeks 1–3", t: "Audit and opportunity map", d: "Technical health, content gaps and competitors, ranked by impact on leads." },
   { when: "Months 1–3", t: "Fix and build", d: "Technical fixes shipped, key pages rewritten and new pages launched in priority order." },
-  { when: "Month 3 onward", t: "Grow and report", d: "Authority, new content and a monthly review of the inquiries search brings in." },
+  { when: "Month 3 onward", t: "Grow and report", d: "Authority, new content and a monthly review of the enquiries search brings in." },
 ];
 
 const signs = [
   "Competitors outrank you for your main services",
-  "Most inquiries come from referrals or paid ads",
-  "Your site gets visitors but few inquiries",
+  "Most enquiries come from referrals or paid ads",
+  "Your site gets visitors but few enquiries",
   "Traffic dropped after a redesign or migration",
   "You serve several areas but rank in only one",
   "You don’t know which searches bring customers",
-];
-
-// Sample page audit for an illustrative remodeling business. Not client data.
-const audit = [
-  { q: "kitchen remodel cost", now: "Blog: “How much does a kitchen remodel cost?”", should: "The same article. It matches the advice intent.", fix: "Keep it. Add a clear link to the kitchen remodeling service page." },
-  { q: "kitchen remodeling contractor in [town]", now: "Blog: the cost article", should: "Kitchen remodeling service page", fix: "Name the service and town in the service page title and first lines. Link to it from the article." },
-  { q: "bathroom remodel near me", now: "Homepage", should: "Bathroom remodeling service page", fix: "Add the service area, process and project proof to the service page." },
 ];
 
 export default function SeoPage() {
@@ -77,14 +70,14 @@ export default function SeoPage() {
           <div>
             <Crumbs name="SEO" />
             <span className="kicker">SEO services</span>
-            <h1 className="h1">SEO for <em>service businesses.</em></h1>
+            <h1 className="h1">SEO services that turn Google searches into <em>customers.</em></h1>
             <p className="lead">
-              I help your service pages win the searches buyers make when they’re ready to call, not just the advice searches
-              around them.
+              I find the searches your buyers actually use, fix what holds your site back and build the pages and authority
+              that move you up Google, city by city and market by market.
             </p>
             <div className="btn-row">
-              <BookButton className="btn">Book a free strategy call</BookButton>
-              <Link href="#sample" className="btn btn-line">See a sample page audit</Link>
+              <BookButton className="btn">Book an SEO strategy call</BookButton>
+              <Link href="/results" className="btn btn-line">See client results</Link>
             </div>
           </div>
           <PlanPortrait />
@@ -95,15 +88,14 @@ export default function SeoPage() {
         <div className="wrap split top">
           <div>
             <span className="kicker" data-reveal><b>01</b> The short answer</span>
-            <h2 className="h2" data-reveal>Why does my website rank for advice but <em>miss searches for my services?</em></h2>
+            <h2 className="h2" data-reveal>What is SEO?</h2>
             <div className="answer-box" data-reveal>
-              <p>Helpful articles attract readers while service pages leave buyers’ questions unanswered.</p>
+              <p>
+                SEO (search engine optimization) is the work of making your website the page Google chooses to show when
+                someone searches for what you sell. It rests on three things: a site Google can crawl and understand,
+                content that answers what buyers search for, and the authority that makes Google trust you over competitors.
+              </p>
             </div>
-            <p data-reveal>
-              Someone searching “kitchen remodel cost” wants advice. Someone searching “kitchen remodeling contractor” wants
-              to hire. SEO (search engine optimization) makes sure each search lands on the page built for it, and that the
-              service page answers what a buyer needs before they call.
-            </p>
             <p data-reveal>
               Good SEO now feeds AI search too. Google’s AI Overviews and assistants such as ChatGPT lean on pages that
               already rank and explain things clearly, so I plan every project with{" "}
@@ -114,42 +106,11 @@ export default function SeoPage() {
           <div className="trio-aside" data-reveal>
             <h3 className="h3" style={{ marginBottom: 16 }}>Key takeaways</h3>
             <ul className="takeaways">
-              <li>SEO can bring inquiries without paying for each click.</li>
+              <li>SEO brings enquiries every month without paying for each click.</li>
               <li>Google rewards the page that answers the searcher best, not the longest page.</li>
               <li>The same foundations decide whether AI answers mention you.</li>
-              <li>Pages that rank can keep working for you long after they’re published.</li>
+              <li>Results compound: every page that ranks keeps working for you.</li>
             </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="section sand" id="sample">
-        <div className="wrap">
-          <div className="s-head">
-            <div>
-              <span className="kicker" data-reveal><b>02</b> Sample page audit</span>
-              <h2 className="h2" data-reveal>What does a page audit <em>look like?</em></h2>
-            </div>
-            <p className="lead answer" data-reveal>It compares each search with the page that ranks, then fixes the page that should.</p>
-          </div>
-          <div data-reveal>
-            <SampleLabel>Sample · an illustrative remodeling business, not client data</SampleLabel>
-            <div className="table-scroll" role="region" aria-label="Sample query-to-page comparison" tabIndex={0}>
-              <table className="cmp audit-tbl">
-                <thead><tr><th scope="col">Search</th><th scope="col">Page that ranks now</th><th scope="col">Page that should</th><th scope="col">Fix</th></tr></thead>
-                <tbody>
-                  {audit.map((r) => <tr key={r.q}><th scope="row">“{r.q}”</th><td>{r.now}</td><td>{r.should}</td><td>{r.fix}</td></tr>)}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div className="before-after" data-reveal>
-            <SampleLabel>Sample · revised service introduction</SampleLabel>
-            <div className="ba-grid">
-              <div className="ba before"><span>Before</span><p>Welcome to our kitchen remodeling page. We are passionate about quality and have years of experience delivering beautiful results.</p></div>
-              <div className="ba after"><span>After</span><p>Kitchen remodeling in [town] and nearby areas. We handle design, permits and construction, and give you a written estimate before work starts.</p></div>
-            </div>
-            <p className="muted small">The revision names the service and area, then answers what a buyer checks first: who does the work and what happens next.</p>
           </div>
         </div>
       </section>
@@ -158,12 +119,12 @@ export default function SeoPage() {
         <div className="wrap">
           <div className="s-head">
             <div>
-              <span className="kicker" data-reveal><b>03</b> What I work on</span>
-              <h2 className="h2" data-reveal>What does SEO work <em>include?</em></h2>
+              <span className="kicker" data-reveal><b>02</b> What I work on</span>
+              <h2 className="h2" data-reveal>Three levers that <em>move rankings.</em></h2>
             </div>
             <p className="lead" data-reveal>
-              Technical fixes, content and authority. Where you start depends on what holds you back, so most work begins with an{" "}
-              <Link href="/services/seo-audit" className="body-link">SEO and AI visibility audit</Link>.
+              Most sites need all three. Where you start depends on what is holding you back, which is why every engagement
+              begins with a <Link href="/services#seo-audit" className="body-link">technical SEO and AI visibility audit</Link>.
             </p>
           </div>
           <div className="trio">
@@ -183,10 +144,10 @@ export default function SeoPage() {
         <div className="wrap">
           <div className="s-head">
             <div>
-              <span className="kicker" data-reveal><b>04</b> Illustrative examples</span>
-              <h2 className="h2" data-reveal>How might a service page <em>appear in Google?</em></h2>
+              <span className="kicker" data-reveal><b>03</b> On the results page</span>
+              <h2 className="h2" data-reveal>What a first-page <em>result looks like.</em></h2>
             </div>
-            <p className="lead answer" data-reveal>These examples are recreated from each site’s live title and description. They aren’t ranking captures.</p>
+            <p className="lead" data-reveal>Searches buyers make every day, and how three of the businesses I work with show up for them.</p>
           </div>
           <SearchShowcase set="seo" label="SEO in action" />
         </div>
@@ -195,14 +156,13 @@ export default function SeoPage() {
       <section className="section">
         <div className="wrap split top">
           <div>
-            <span className="kicker" data-reveal><b>05</b> How it works</span>
-            <h2 className="h2" data-reveal>What happens after <em>the first call?</em></h2>
-            <p className="answer" data-reveal>An audit, then fixes and new pages in priority order, reviewed every month.</p>
+            <span className="kicker" data-reveal><b>04</b> How it works</span>
+            <h2 className="h2" data-reveal>From first call to <em>first page.</em></h2>
             <p data-reveal>
               You work with a senior strategist, not an account manager. I lead the plan, guide whoever ships the work and
               report on what it brings in. <Link href="/about" className="body-link">Read how I work</Link>.
             </p>
-            <div className="btn-row" data-reveal><BookButton className="btn">Book a free strategy call</BookButton></div>
+            <div className="btn-row" data-reveal><BookButton className="btn">Start with a free call</BookButton></div>
           </div>
           <ol className="vtl">
             {steps.map((s, k) => (
@@ -221,28 +181,23 @@ export default function SeoPage() {
         <div className="wrap">
           <div className="s-head">
             <div>
-              <span className="kicker" data-reveal><b>06</b> Is it time?</span>
-              <h2 className="h2" data-reveal>How do I know SEO is <em>my next step?</em></h2>
+              <span className="kicker" data-reveal><b>05</b> Is it time?</span>
+              <h2 className="h2" data-reveal>Six signs SEO is your <em>next best move.</em></h2>
             </div>
-            <p className="lead answer" data-reveal>
-              If two or more of these sound familiar. If location is the issue, start with{" "}
-              <Link href="/services/local-seo" className="body-link">local SEO</Link>.
+            <p className="lead" data-reveal>
+              If more than two sound familiar, a strategy call will show you where the quickest wins are. If location is the
+              issue, start with <Link href="/services#local-seo" className="body-link">local SEO and Google Business Profile</Link>.
             </p>
           </div>
           <ul className="signs">{signs.map((s) => <li key={s} data-reveal>{s}</li>)}</ul>
         </div>
       </section>
 
-      <RelatedProject
-        slug="mindworx-hypnosis"
-        question={<>Which project shows <em>this problem?</em></>}
-        answer="MindWorx Hypnosis has a large article library that needs to lead readers to its service pages."
-        why="Blog visits, service-page visits and completed consultations are measured separately."
-      />
+      <Projects kicker="Projects" title={<>Businesses I’ve <em>ranked.</em></>} lead="From a digital agency to a hypnotherapist and a California contractor." />
 
-      <Faq title={<>What do owners ask <em>about SEO?</em></>} faqs={faqs} className="section paper" />
+      <Faq title={<>SEO, <em>answered.</em></>} faqs={faqs} className="section paper" />
 
-      <FinalCTA title={<>Which of your services should <em>rank first?</em></>} text="Book a free 30-minute call. You’ll leave with three priorities for your service pages." cta="Book a free strategy call" secondary={null} />
+      <FinalCTA title={<>Let’s get you <em>found first.</em></>} cta="Book my SEO strategy call" secondary={null} />
       <Schema data={serviceSchema({ slug: "seo", name: "SEO services", serviceType: "Search Engine Optimization", description, faqs })} />
     </>
   );

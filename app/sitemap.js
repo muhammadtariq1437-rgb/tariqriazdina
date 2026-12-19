@@ -8,13 +8,13 @@ import { getPublishedPosts } from "@/lib/blog";
 // count. Update a date here only when that page's content really changes.
 // A page with no reliable date is listed without lastModified.
 const CONTENT_UPDATED = {
-  "": "2026-12-18",
-  "/services": "2026-12-18",
+  "": "2026-12-19",
+  "/services": "2026-12-19",
   "/services/seo": "2026-12-19",
   "/services/local-seo": "2026-12-18",
   "/services/seo-audit": "2026-12-18",
   "/services/aeo": "2026-12-19",
-  "/services/geo": "2026-12-18",
+  "/services/geo": "2026-12-19",
   "/about": "2026-12-19",
   "/contact": "2026-12-18",
   "/privacy-policy": "2026-12-18",
