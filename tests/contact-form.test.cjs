@@ -24,7 +24,7 @@ const cases = [
   { name: 'HTTP 429, empty body', reply: { status: 429, body: '' }, ok: false },
   { name: 'network failure (connection refused)', abort: 'connectionrefused', ok: false },
   { name: 'network failure (internet disconnected)', abort: 'internetdisconnected', ok: false },
-  { name: 'request hangs (no answer): aborted after 20 s', hang: true, ok: false },
+  { name: 'request hangs (no answer): aborted after 60 s', hang: true, ok: false },
 ];
 const input = { name: 'Test Visitor', email: 'visitor@example.com', website: 'https://example.com', phone: '+1 555 0100', markets: 'US', message: 'Mocked test message — never sent.' };
 (async () => {
@@ -56,7 +56,7 @@ const input = { name: 'Test Visitor', email: 'visitor@example.com', website: 'ht
     for (const [k, v] of Object.entries(input)) await f.locator(`[name="${k}"]`).fill(v);
     await f.locator('select[name="service"]').selectOption('GEO (ChatGPT, Perplexity, Gemini)');
     await f.locator('button[type="submit"]').click();
-    await page.waitForFunction(() => document.querySelector('.form-done') || document.querySelector('.form-err'), null, { timeout: 25000 }).catch(() => {});
+    await page.waitForFunction(() => document.querySelector('.form-done') || document.querySelector('.form-err'), null, { timeout: 70000 }).catch(() => {});
     await page.waitForTimeout(200);
     const done = await page.locator('.form-done').count();
     const err = await page.locator('.form-err').count();
@@ -92,7 +92,7 @@ const input = { name: 'Test Visitor', email: 'visitor@example.com', website: 'ht
     await page.goto(base + '/contact', { waitUntil: 'networkidle' });
     const f = page.locator('form.form');
     await f.locator('[name="name"]').fill('Retry Visitor'); await f.locator('[name="email"]').fill('retry@example.com');
-    await f.locator('button[type="submit"]').click(); await page.waitForFunction(() => document.querySelector('.form-done') || document.querySelector('.form-err'), null, { timeout: 25000 });
+    await f.locator('button[type="submit"]').click(); await page.waitForFunction(() => document.querySelector('.form-done') || document.querySelector('.form-err'), null, { timeout: 70000 });
     if (await page.locator('.form-done').count()) { check('retry', false, 'first (empty) reply already treated as success'); log.push('retry: aborted, empty reply shown as success'); await ctx.close(); await b.close(); log.forEach((l) => console.log(l)); console.log(`\nFORM TEST: ${pass} passed, ${fail} failed`); process.exit(1); }
     check('retry', (await page.evaluate(() => window.__ev)) === 0, 'no event after first failure');
     check('retry', (await f.locator('[name="name"]').inputValue()) === 'Retry Visitor', 'name kept after failure');

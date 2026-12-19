@@ -28,9 +28,10 @@ export default function ContactForm() {
       ["Markets", d.markets], ["Needs help with", d.service], ["Message", d.message],
     ].filter(([, v]) => v && String(v).trim());
     const failMsg = `Sorry, your message didn’t send. Your details are still in the form. Please try again, email ${site.email} or book a call instead.`;
-    // Abort a hung request so the visitor is never left on "Sending…".
+    // Abort a hung request so the visitor is never left on "Sending…". FormSubmit
+    // can take 30 s or more to answer, so allow a full minute.
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timer = ctrl ? setTimeout(() => ctrl.abort(), 20000) : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 60000) : null;
     let confirmed = false;
     try {
       // FormSubmit only accepts submissions sent from the visitor's browser.
