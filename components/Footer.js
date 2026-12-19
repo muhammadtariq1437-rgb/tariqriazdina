@@ -42,7 +42,7 @@ export default function Footer({ showBlog = false }) {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} {site.name}</span>
-          <span className="foot-legal"><Link href="/privacy-policy">Privacy Policy</Link><CookieSettingsButton /></span>
+          <span className="foot-legal"><Link href="/privacy-policy">Privacy Policy</Link><a href="/robots.txt">robots.txt</a><a href="/llms.txt">llms.txt</a><CookieSettingsButton /></span>
           <span>{site.title}</span>
         </div>
       </div>
