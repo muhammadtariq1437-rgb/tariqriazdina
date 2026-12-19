@@ -1,6 +1,6 @@
 // Blog downloads (public/downloads) and images (public/images/blog) belong to draft
 // posts until phase 7. Production returns 404 for them until this is set to true at publication.
-const BLOG_DOWNLOADS_LIVE = false;
+const BLOG_DOWNLOADS_LIVE = true;
 const blogPreview = process.env.BLOG_PREVIEW === "1" || process.env.VERCEL_ENV === "preview";
 const hideDownloads = !BLOG_DOWNLOADS_LIVE && !blogPreview;
 
