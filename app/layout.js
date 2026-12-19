@@ -10,7 +10,9 @@ import AnalyticsEvents from "@/components/AnalyticsEvents";
 import { site } from "@/lib/site";
 
 const sans = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans", display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-mono", display: "swap" });
+// Mono is used only for small labels; not preloaded, so it does not compete with
+// the CSS and the body font on first load.
+const mono = Geist_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-mono", display: "swap", preload: false });
 
 export const metadata = {
   metadataBase: new URL(site.url),

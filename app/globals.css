@@ -139,8 +139,14 @@ button { font: inherit; color: inherit; }
 @media (max-width: 960px) {
   .nav, .header-cta { display: none; }
   .menu-btn { display: block; }
-  .sticky-cta { display: flex; }
+  .sticky-cta { display: flex; right: 80px; }
   .footer { padding-bottom: 100px !important; }
+  /* Height of the bottom strip the floating controls occupy: keyboard focus and
+     in-page jumps stop above it. */
+  :root { --float-strip: 88px; }
+  html { scroll-padding-bottom: var(--float-strip); }
+  /* While typing in a form field, the floating controls step aside. */
+  .field-focus .sticky-cta, .field-focus .wa-float { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 
 /* ── Reveal (only when JS runs; content is visible without it) ── */
@@ -1037,7 +1043,6 @@ html:not(.js) .steps::after, .steps.in::after { transform: scaleX(1); }
 .wa-float:hover .wa-tip, .wa-float:focus-visible .wa-tip { opacity: 1; transform: translate(0, -50%); }
 @media (max-width: 960px) {
   .wa-float { right: 14px; bottom: 16px; width: 54px; height: 54px; }
-  body:has(.sticky-cta.show) .wa-float { bottom: 92px; }
   .wa-tip { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .wa-float::before { animation: none; } .wa-float { transition: none; } }

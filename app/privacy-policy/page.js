@@ -108,7 +108,7 @@ export default function PrivacyPolicy() {
               <li><b>FormSubmit</b>: delivering contact form inquiries to my email.</li>
               <li><b>WhatsApp</b> (Meta): messages you choose to send me. <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">WhatsApp Privacy Policy</a></li>
               <li><b>Gmail</b> (Google): receiving and replying to email.</li>
-              <li><b>Vercel</b>: website hosting. <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel Privacy Policy</a></li>
+              <li><b>Vercel</b>: website hosting. <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">Vercel Privacy Notice</a></li>
             </ul>
             <p>These providers may process data in countries other than yours.</p>
 

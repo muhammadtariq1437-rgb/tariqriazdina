@@ -6,6 +6,14 @@ import { track } from "@/lib/analytics";
 // Sends each inquiry to site.email through FormSubmit (formsubmit.co).
 // The first submission triggers a one-time "Activate form" email to that
 // address; once activated, every inquiry arrives as an email.
+// FormSubmit answers {"success":"true", ...} (string or boolean) when it has
+// accepted the inquiry. Anything else (an error status, an empty or malformed
+// body, success "false", or no success field at all) counts as not sent.
+export function isConfirmed(ok, j) {
+  if (!ok || !j || typeof j !== "object") return false;
+  return j.success === true || j.success === "true";
+}
+
 export default function ContactForm() {
   const [state, setState] = useState({ status: "idle", error: "" });
 
@@ -19,6 +27,11 @@ export default function ContactForm() {
       ["Name", d.name], ["Email", d.email], ["Phone", d.phone], ["Website", d.website],
       ["Markets", d.markets], ["Needs help with", d.service], ["Message", d.message],
     ].filter(([, v]) => v && String(v).trim());
+    const failMsg = `Sorry, your message didn’t send. Your details are still in the form. Please try again, email ${site.email} or book a call instead.`;
+    // Abort a hung request so the visitor is never left on "Sending…".
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 20000) : null;
+    let confirmed = false;
     try {
       // FormSubmit only accepts submissions sent from the visitor's browser.
       const r = await fetch(`https://formsubmit.co/ajax/${site.email}`, {
@@ -31,16 +44,28 @@ export default function ContactForm() {
           _template: "table",
           _captcha: "false",
         }),
+        signal: ctrl ? ctrl.signal : undefined,
       });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) === "false") throw new Error(j.message || "");
-      form.reset();
-      setState({ status: "sent", error: "" });
-      // Only the chosen service category is sent: nothing the visitor typed.
-      track("contact_form_submit", { service_interest: d.service || "Not sure yet" });
+      // Read the body as text first: an empty or malformed body is a failure,
+      // never a silent success.
+      const text = await r.text();
+      let j = null;
+      try { j = text ? JSON.parse(text) : null; } catch { j = null; }
+      confirmed = isConfirmed(r.ok, j);
     } catch {
-      setState({ status: "error", error: `Sorry, your message didn’t send. Please email ${site.email} or book a call instead.` });
+      confirmed = false;
+    } finally {
+      if (timer) clearTimeout(timer);
     }
+    if (!confirmed) {
+      // The form stays mounted and is not reset, so everything typed is kept.
+      setState({ status: "error", error: failMsg });
+      return;
+    }
+    form.reset();
+    setState({ status: "sent", error: "" });
+    // Only the chosen service category is sent: nothing the visitor typed.
+    track("contact_form_submit", { service_interest: d.service || "Not sure yet" });
   }
 
   if (state.status === "sent") {

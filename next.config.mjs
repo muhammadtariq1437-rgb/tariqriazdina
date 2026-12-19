@@ -7,6 +7,8 @@ const hideDownloads = !BLOG_DOWNLOADS_LIVE && !blogPreview;
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  experimental: { inlineCss: true },
+  images: { formats: ["image/avif", "image/webp"] },
   async rewrites() {
     return { beforeFiles: hideDownloads ? ["/downloads/:path*", "/images/blog/:path*"].map((source) => ({ source, destination: "/_hidden-download" })) : [] };
   },

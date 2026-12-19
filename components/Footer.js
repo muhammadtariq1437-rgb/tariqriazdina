@@ -11,7 +11,7 @@ export default function Footer({ showBlog = false }) {
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <div className="logo"><Logo variant="white" height={28} /></div>
+            <div className="logo"><Logo variant="white" height={28} lazy /></div>
             <p style={{ maxWidth: "34ch" }}>SEO, Local SEO, AEO and GEO consultant helping service businesses win more calls and inquiries from Google Search, Maps and AI search.</p>
             <ul className="foot-contact">
               <li><a href={`mailto:${site.email}`}>{site.email}</a></li>

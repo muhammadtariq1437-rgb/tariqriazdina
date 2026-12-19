@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
+import { preload } from "react-dom";
 import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/FinalCTA";
 import HeroPlate from "@/components/HeroPlate";
@@ -46,7 +47,14 @@ function workDetail(slug) {
   };
 }
 
+// The portrait sits beside the headline from 901px up, and below the fold on
+// phones. Preload it (high priority) only where it is on screen at load, so on
+// phones it does not compete with the CSS and fonts the headline needs.
+const heroPhoto = { src: site.photo, width: 786, height: 1085, sizes: "(max-width: 900px) 90vw, 450px" };
+
 export default function Home() {
+  const { props: hp } = getImageProps({ ...heroPhoto, alt: "" });
+  preload(hp.src, { as: "image", imageSrcSet: hp.srcSet, imageSizes: hp.sizes, fetchPriority: "high", media: "(min-width: 901px)" });
   const homeResults = getVisibleResults().slice(0, 3).map(toPublic);
   const caseSlugs = getVisibleResults().map((r) => r.slug);
   return (
@@ -77,7 +85,7 @@ export default function Home() {
           </div>
           <figure className="portrait">
             <div className="portrait-frame">
-              <Image src={site.photo} alt={`Photo of ${site.name}, SEO, Local SEO, AEO and GEO consultant`} width={786} height={1085} priority sizes="(max-width: 900px) 90vw, 450px" />
+              <Image {...heroPhoto} alt={`Photo of ${site.name}, SEO, Local SEO, AEO and GEO consultant`} loading="lazy" />
             </div>
             <figcaption><HeroPlate /></figcaption>
           </figure>
