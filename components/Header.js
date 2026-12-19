@@ -57,7 +57,8 @@ export default function Header({ showBlog = false }) {
         let reserve = strip ? parseFloat(getComputedStyle(root).getPropertyValue("--float-strip")) || 0 : 0;
         // Until the visitor answers, the cookie card also sits along the bottom.
         const cc = document.querySelector(".cc.show");
-        if (cc) reserve = Math.max(reserve, window.innerHeight - cc.getBoundingClientRect().top + 8);
+        // The floating buttons sit above it, so both strips are reserved.
+        if (cc) reserve += window.innerHeight - cc.getBoundingClientRect().top + 8;
         const r = el.getBoundingClientRect();
         const over = r.bottom - (window.innerHeight - reserve);
         // Lift it clear of the strip; a tall element (a scrollable table) is
