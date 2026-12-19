@@ -151,7 +151,7 @@ function Scene({ s, n }) {
     case "perplexity":
       return (
         <>
-          <Typed as="h4" className="px-h" text={s.query} n={n} />
+          <Typed as="p" className="px-h" text={s.query} n={n} />
           <div className="reveal">
             <span className="px-lbl">Sources</span>
             <ol className="px-srcs" aria-label="Sources">

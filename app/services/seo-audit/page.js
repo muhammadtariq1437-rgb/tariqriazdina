@@ -12,8 +12,8 @@ export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/services/seo-audit" },
-  openGraph: { images: [shareImage], title, description, url: "/services/seo-audit" },
-  twitter: { card: "summary_large_image", images: [shareImage.url], title, description },
+  openGraph: { type: "website", images: [shareImage], title, description, url: "/services/seo-audit" },
+  twitter: { card: "summary_large_image", images: [shareImage], title, description },
 };
 
 const faqs = [

@@ -13,8 +13,8 @@ export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/services/seo" },
-  openGraph: { images: [shareImage], title, description, url: "/services/seo" },
-  twitter: { card: "summary_large_image", images: [shareImage.url], title, description },
+  openGraph: { type: "website", images: [shareImage], title, description, url: "/services/seo" },
+  twitter: { card: "summary_large_image", images: [shareImage], title, description },
 };
 
 const faqs = [
@@ -134,7 +134,7 @@ export default function SeoPage() {
           </div>
           <div data-reveal>
             <SampleLabel>Sample · an illustrative remodeling business, not client data</SampleLabel>
-            <div className="table-scroll">
+            <div className="table-scroll" role="region" aria-label="Sample query-to-page comparison" tabIndex={0}>
               <table className="cmp audit-tbl">
                 <thead><tr><th scope="col">Search</th><th scope="col">Page that ranks now</th><th scope="col">Page that should</th><th scope="col">Fix</th></tr></thead>
                 <tbody>
@@ -162,7 +162,7 @@ export default function SeoPage() {
               <h2 className="h2" data-reveal>What does SEO work <em>include?</em></h2>
             </div>
             <p className="lead" data-reveal>
-              Technical fixes, content and authority. Most sites need all three. Where you start depends on what holds you back, which is why most work begins with an{" "}
+              Technical fixes, content and authority. Where you start depends on what holds you back, so most work begins with an{" "}
               <Link href="/services/seo-audit" className="body-link">SEO and AI visibility audit</Link>.
             </p>
           </div>

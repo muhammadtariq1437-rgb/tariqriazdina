@@ -25,14 +25,14 @@ export async function generateMetadata({ params }) {
   if (!r) return {};
   const cs = caseStudies[slug];
   const title = `${slug === "st-revolution" ? "SEO Strategy for ST Revolution" : `${r.client} Case Study: ${cs?.role || "SEO"}`} | ${site.name}`;
-  const description = cs?.lead || r.summary || `Case study: ${r.client}`;
+  const description = cs?.metaDescription || cs?.lead || r.summary || `Case study: ${r.client}`;
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: `/results/${r.slug}` },
     robots: r.status === "approved" ? { index: true, follow: true } : { index: false, follow: false },
     openGraph: { images: [shareImage], type: "article", title, description, url: `${site.url}/results/${r.slug}` },
-    twitter: { card: "summary_large_image", images: [shareImage.url], title, description },
+    twitter: { card: "summary_large_image", images: [shareImage], title, description },
   };
 }
 
@@ -145,7 +145,7 @@ export default async function CasePage({ params }) {
                 )}
                 {cs.cityEvidence && (
                   <div className="city-ev">
-                    <div className="table-scroll">
+                    <div className="table-scroll" role="region" aria-label="Evidence each town needs, by source" tabIndex={0}>
                       <table>
                         <caption className="sr-only">Evidence each town needs, by source</caption>
                         <thead><tr><th scope="col">Evidence</th><th scope="col">Source</th>{cs.cityEvidence.cities.map((c) => <th scope="col" key={c}>{c}</th>)}</tr></thead>

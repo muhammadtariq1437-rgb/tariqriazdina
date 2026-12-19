@@ -155,8 +155,9 @@ export default function Body() {
       <p>
         In Search Console’s Performance report, filter to the page and compare the same length of time before and after the
         change. Clicks, impressions, click-through rate and average position are available, grouped by query, page,
-        country, device, search appearance or date. <Src id="sc-perf" /> Google’s generative AI reporting can also show
-        how often AI responses for a group of queries linked to your site. <Src id="gs-ai" />
+        country, device, search appearance or date. <Src id="sc-perf" /> Search Console’s Generative AI performance and
+        Insights reports show how your content performs in AI Overviews and AI Mode, including the groups of queries that
+        led to your site appearing. <Src id="gs-ai" />
       </p>
       <p>
         Keep the results in proportion. Search results depend on the time, place, device and history of the person

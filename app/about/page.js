@@ -10,10 +10,10 @@ import { story, principles, career } from "@/lib/content";
 
 export const metadata = {
   title: { absolute: "About Tariq Riaz Dina | SEO, Local SEO, AEO & GEO Consultant" },
-  description: "Tariq Riaz Dina is an SEO, Local SEO, AEO and GEO consultant with 7+ years in search, helping businesses get found on Google and recommended by ChatGPT, Gemini and Perplexity.",
+  description: "Tariq Riaz Dina is an SEO, Local SEO, AEO and GEO consultant with 7+ years in search, helping businesses get found on Google and in AI answers.",
   alternates: { canonical: "/about" },
   openGraph: { images: [shareImage], type: "profile", title: "About Tariq Riaz Dina", url: `${site.url}/about` },
-  twitter: { card: "summary_large_image", images: [shareImage.url], title: "About Tariq Riaz Dina" },
+  twitter: { card: "summary_large_image", images: [shareImage], title: "About Tariq Riaz Dina" },
 };
 
 const toolkit = [
@@ -101,7 +101,7 @@ export default function About() {
           <div className="sticky-head">
             <span className="kicker">My story</span>
             <h2 className="h2">How did I move from client success into <em>search strategy?</em></h2>
-            <p>One question has shaped my career: where do the customers actually come from? Everything I do now is built to answer it, and to make the answer “search”.</p>
+            <p>One question shaped my career: where do the customers actually come from? Everything I do now is built to answer it.</p>
           </div>
           <ol className="about-tl">
             {story.map((c) => (

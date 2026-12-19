@@ -4,7 +4,7 @@ import { services } from "@/lib/services";
 import Logo from "./Logo";
 import CookieSettingsButton from "./CookieSettingsButton";
 
-export default function Footer() {
+export default function Footer({ showBlog = false }) {
   const socials = site.socials.filter((s) => s.href);
   return (
     <footer className="footer">
@@ -34,6 +34,7 @@ export default function Footer() {
               <li><Link href="/services/seo">SEO services</Link></li>
               <li><Link href="/results">Selected Work</Link></li>
               <li><Link href="/about">About Tariq</Link></li>
+              {showBlog && <li><Link href="/blog">Blog</Link></li>}
               <li><Link href="/contact">Contact</Link></li>
               {socials.map((s) => <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}
             </ul>

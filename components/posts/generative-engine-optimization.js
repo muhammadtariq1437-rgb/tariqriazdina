@@ -35,7 +35,8 @@ export default function Body() {
       <ul>
         <li>
           <strong>Google:</strong> a page must be indexed and eligible to show in Search with a snippet to appear in AI
-          Overviews or AI Mode, and meeting the requirements doesn’t guarantee it will be shown. <Src id="gs-ai" />
+          Overviews or AI Mode, and the site must be included in Search generative AI features in Search Console.
+          Meeting the requirements doesn’t guarantee it will be shown. <Src id="gs-ai" />
         </li>
         <li>
           <strong>ChatGPT:</strong> OpenAI uses OAI-SearchBot for search. Sites that block it “will not be shown in ChatGPT

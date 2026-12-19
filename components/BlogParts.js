@@ -44,7 +44,7 @@ export function Table({ caption, head, rows, rowHeaders = true }) {
     <div className="table-scroll post-table" role="region" aria-label={caption} tabIndex={0}>
       <table>
         <caption>{caption}</caption>
-        <thead><tr>{head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+        <thead><tr>{head.map((h, i) => <th key={i} scope="col">{h || <span className="sr-only">Aspect</span>}</th>)}</tr></thead>
         <tbody>
           {rows.map((r, i) => (
             <tr key={i}>

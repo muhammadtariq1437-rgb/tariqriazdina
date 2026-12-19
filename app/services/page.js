@@ -8,15 +8,15 @@ import { site, shareImage } from "@/lib/site";
 import { pillars, services, engagements, servicePages } from "@/lib/services";
 import { Schema } from "@/components/ServiceParts";
 
-const title = "SEO Services: Audit, Monthly SEO Leadership or Project Consulting | Tariq Riaz Dina";
+const title = "SEO Services: Audit, Monthly SEO or Consulting | Tariq Riaz Dina";
 const description = "Choose how we work together: a one-time SEO and AI visibility audit, monthly SEO leadership or project consulting, with clear deliverables and ownership.";
 
 export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/services" },
-  openGraph: { images: [shareImage], title, description, url: "https://tariqriazdina.com/services" },
-  twitter: { card: "summary_large_image", images: [shareImage.url], title, description },
+  openGraph: { type: "website", images: [shareImage], title, description, url: "https://tariqriazdina.com/services" },
+  twitter: { card: "summary_large_image", images: [shareImage], title, description },
 };
 
 const svcFaqs = [

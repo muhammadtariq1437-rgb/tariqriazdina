@@ -15,8 +15,8 @@ export const metadata = {
   alternates: { canonical: "/blog" },
   // Drafts only exist on previews; keep the index out of search until something is published.
   robots: live ? { index: true, follow: true } : { index: false, follow: false },
-  openGraph: { images: [shareImage], title, description, url: `${site.url}/blog` },
-  twitter: { card: "summary_large_image", images: [shareImage.url], title, description },
+  openGraph: { type: "website", images: [shareImage], title, description, url: `${site.url}/blog` },
+  twitter: { card: "summary_large_image", images: [shareImage], title, description },
 };
 
 export default function BlogIndex() {

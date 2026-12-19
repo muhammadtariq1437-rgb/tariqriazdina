@@ -13,8 +13,8 @@ export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/services/local-seo" },
-  openGraph: { images: [shareImage], title, description, url: "/services/local-seo" },
-  twitter: { card: "summary_large_image", images: [shareImage.url], title, description },
+  openGraph: { type: "website", images: [shareImage], title, description, url: "/services/local-seo" },
+  twitter: { card: "summary_large_image", images: [shareImage], title, description },
 };
 
 const faqs = [
@@ -123,7 +123,7 @@ export default function LocalSeoPage() {
           </div>
           <div data-reveal>
             <SampleLabel>Sample · an illustrative contractor, not client data</SampleLabel>
-            <div className="table-scroll">
+            <div className="table-scroll" role="region" aria-label="Sample Business Profile audit" tabIndex={0}>
               <table className="cmp audit-tbl">
                 <thead><tr><th scope="col">Check</th><th scope="col">Found</th><th scope="col">Fix</th></tr></thead>
                 <tbody>{profileAudit.map(([c, f, x]) => <tr key={c}><th scope="row">{c}</th><td>{f}</td><td>{x}</td></tr>)}</tbody>

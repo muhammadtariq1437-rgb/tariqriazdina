@@ -13,11 +13,11 @@ const published = getPublishedResults();
 
 export const metadata = {
   title: { absolute: "Selected Work: SEO and AI Search Projects | Tariq Riaz Dina" },
-  description: "SEO and AI search projects by Tariq Riaz Dina: his own digital agency, an online hypnotherapy practice and a Contra Costa County contractor, with role and evidence for each.",
+  description: "SEO and AI search projects by Tariq Riaz Dina: his own agency, an online hypnotherapy practice and a Contra Costa County contractor, with his role in each.",
   alternates: { canonical: "/results" },
   robots: published.length ? { index: true, follow: true } : { index: false, follow: true },
-  openGraph: { images: [shareImage], title: `Selected Work: SEO and AI search projects | ${site.name}`, url: `${site.url}/results` },
-  twitter: { card: "summary_large_image", images: [shareImage.url], title: `Selected Work: SEO and AI search projects | ${site.name}` },
+  openGraph: { type: "website", images: [shareImage], title: `Selected Work: SEO and AI search projects | ${site.name}`, url: `${site.url}/results` },
+  twitter: { card: "summary_large_image", images: [shareImage], title: `Selected Work: SEO and AI search projects | ${site.name}` },
 };
 
 const serviceNames = Object.fromEntries(services.map((s) => [s.slug, s.name]));
@@ -158,11 +158,11 @@ export default function ResultsPage() {
           <div className="s-head">
             <div>
               <span className="kicker">How I report results</span>
-              <h2 className="h2">Numbers you can <em>check.</em></h2>
+              <h2 className="h2">How do I report <em>results?</em></h2>
             </div>
             <p className="lead">
-              Search is full of screenshots without context. Every result I publish carries its source, its dates and the
-              client’s permission, and every client gets the same standard in their reports.
+              Every result I publish carries its source, its dates and the client’s permission. Clients get the same
+              standard in their reports.
             </p>
           </div>
           <div className="report-grid">

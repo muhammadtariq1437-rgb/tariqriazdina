@@ -2,6 +2,7 @@ import { Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { getVisiblePosts } from "@/lib/blog";
 import Reveal from "@/components/Reveal";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import CookieConsent from "@/components/CookieConsent";
@@ -39,6 +40,7 @@ const personSchema = {
 };
 
 export default function RootLayout({ children }) {
+  const hasBlog = getVisiblePosts().length > 0;
   return (
     <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
       <head>
@@ -49,9 +51,9 @@ export default function RootLayout({ children }) {
       <body>
         <a href="#main" className="skip">Skip to content</a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
-        <Header />
+        <Header showBlog={hasBlog} />
         <main id="main">{children}</main>
-        <Footer />
+        <Footer showBlog={hasBlog} />
         <WhatsAppFloat />
         <Reveal />
         {/* Analytics loads only after consent, only on Vercel production builds and only on the live domain. */}

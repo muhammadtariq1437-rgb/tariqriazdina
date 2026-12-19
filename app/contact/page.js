@@ -8,8 +8,8 @@ export const metadata = {
   title: { absolute: "Contact Tariq Riaz Dina | Book a Free SEO Strategy Call" },
   description: "Book a free 30-minute SEO, AEO and GEO strategy call with Tariq Riaz Dina, or email, message on WhatsApp or send an inquiry. Choose a time on the calendar.",
   alternates: { canonical: "/contact" },
-  openGraph: { images: [shareImage], title: "Book a free SEO strategy call with Tariq Riaz Dina", url: `${site.url}/contact` },
-  twitter: { card: "summary_large_image", images: [shareImage.url], title: "Book a free SEO strategy call with Tariq Riaz Dina" },
+  openGraph: { type: "website", images: [shareImage], title: "Book a free SEO strategy call with Tariq Riaz Dina", url: `${site.url}/contact` },
+  twitter: { card: "summary_large_image", images: [shareImage], title: "Book a free SEO strategy call with Tariq Riaz Dina" },
 };
 
 const channels = [

@@ -14,8 +14,8 @@ export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/services/geo" },
-  openGraph: { images: [shareImage], title, description, url: "/services/geo" },
-  twitter: { card: "summary_large_image", images: [shareImage.url], title, description },
+  openGraph: { type: "website", images: [shareImage], title, description, url: "/services/geo" },
+  twitter: { card: "summary_large_image", images: [shareImage], title, description },
 };
 
 const faqs = [
@@ -119,7 +119,7 @@ export default function GeoPage() {
           <div data-reveal>
             <SampleLabel>Sample format · bracketed values and rows are placeholders, not results</SampleLabel>
             <p className="ba-q">Prompt: “{sampleCheck.prompt}” · Checked: [date] · Market: [city, country] · Signed out, same prompt in each assistant</p>
-            <div className="table-scroll">
+            <div className="table-scroll" role="region" aria-label="Sample AI assistant comparison" tabIndex={0}>
               <table className="cmp audit-tbl">
                 <thead><tr><th scope="col">Assistant</th><th scope="col">Your business</th><th scope="col">Sources cited</th><th scope="col">Accuracy</th></tr></thead>
                 <tbody>{sampleCheck.rows.map(([a, m, src, acc]) => <tr key={a}><th scope="row">{a}</th><td>{m}</td><td>{src}</td><td>{acc}</td></tr>)}</tbody>

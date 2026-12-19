@@ -27,9 +27,9 @@ function Hub({ v }) {
     return [260 + Math.cos(a) * 190, 170 + Math.sin(a) * 125, t];
   });
   return (
-    <figure className="ill cv cv-teal" role="img" aria-label={`${v.center.join(" ")} at the center, linked to service pages: ${v.nodes.join(", ")}.`}>
+    <figure className="ill cv cv-teal">
       <div className="cv-head"><b>{v.title}</b><span>Live site</span></div>
-      <svg viewBox="0 0 520 340" width="100%" aria-hidden="true">
+      <svg viewBox="0 0 520 340" width="100%" role="img" aria-label={`${v.center.join(" ")} at the center, linked to service pages: ${v.nodes.join(", ")}.`}>
         {pts.map(([x, y]) => <line key={`${x}${y}`} x1="260" y1="170" x2={x} y2={y} stroke="#9fd9cc" strokeWidth="1.5" strokeDasharray="4 5" />)}
         <circle cx="260" cy="170" r="66" fill="#1f6f61" />
         <text x="260" y="166" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="600">{v.center[0]}</text>

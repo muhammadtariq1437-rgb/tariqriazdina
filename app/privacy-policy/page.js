@@ -10,8 +10,8 @@ export const metadata = {
   title: { absolute: "Privacy Policy | Tariq Riaz Dina" },
   description: "How tariqriazdina.com handles your data: analytics cookies (only with your consent), contact form inquiries, Cal.com bookings and WhatsApp messages.",
   alternates: { canonical: "/privacy-policy" },
-  openGraph: { images: [shareImage], title: "Privacy Policy | Tariq Riaz Dina", url: `${site.url}/privacy-policy` },
-  twitter: { card: "summary_large_image", images: [shareImage.url], title: "Privacy Policy | Tariq Riaz Dina" },
+  openGraph: { type: "website", images: [shareImage], title: "Privacy Policy | Tariq Riaz Dina", url: `${site.url}/privacy-policy` },
+  twitter: { card: "summary_large_image", images: [shareImage], title: "Privacy Policy | Tariq Riaz Dina" },
 };
 
 const toc = [
@@ -78,7 +78,7 @@ export default function PrivacyPolicy() {
 
             <h2 id="cookies">Cookies and analytics</h2>
             <p>This website sets no cookies of its own, and no analytics cookies are set until you accept. Your cookie choice itself is saved in your browser’s local storage (not a cookie). The table below lists what can be stored.</p>
-            <div className="table-scroll">
+            <div className="table-scroll" role="region" aria-label="Cookies and storage" tabIndex={0}>
               <table>
                 <thead><tr><th scope="col">Name</th><th scope="col">Set by</th><th scope="col">Purpose</th><th scope="col">Duration</th></tr></thead>
                 <tbody>

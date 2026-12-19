@@ -46,6 +46,18 @@ export default function CalEmbed() {
     const t = setTimeout(() => { if (!document.querySelector("#cal-inline iframe")) setFailed(true); }, 9000);
     return () => clearTimeout(t);
   }, []);
+
+  // Browsers don't apply :focus to a cross-origin iframe, so show the keyboard focus ring on
+  // the calendar's wrapper while focus is inside the Cal.com frame.
+  useEffect(() => {
+    const box = document.getElementById("cal-inline");
+    if (!box) return;
+    const sync = () => setTimeout(() => box.classList.toggle("has-focus", !!document.activeElement?.closest?.("#cal-inline")), 0);
+    window.addEventListener("blur", sync);
+    window.addEventListener("focus", sync);
+    document.addEventListener("focusin", sync);
+    return () => { window.removeEventListener("blur", sync); window.removeEventListener("focus", sync); document.removeEventListener("focusin", sync); };
+  }, []);
   return (
     <div className="cal-wrap">
       <div id="cal-inline" className="cal-inline" />

@@ -8,14 +8,14 @@ import { Crumbs, Faq, RelatedProject, SampleLabel, Schema, serviceSchema } from 
 import { GuideLink } from "@/components/BlogParts";
 
 const title = "Answer Engine Optimization for Service Businesses | Tariq Riaz Dina";
-const description = "Answer engine optimization (AEO) for service businesses: clear, well-structured answers that are easier for Google’s AI Overviews, AI Mode and featured snippets to quote.";
+const description = "AEO for service businesses: clear, well-structured answers that are easier for Google’s AI Overviews, AI Mode and featured snippets to quote.";
 
 export const metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/services/aeo" },
-  openGraph: { images: [shareImage], title, description, url: "/services/aeo" },
-  twitter: { card: "summary_large_image", images: [shareImage.url], title, description },
+  openGraph: { type: "website", images: [shareImage], title, description, url: "/services/aeo" },
+  twitter: { card: "summary_large_image", images: [shareImage], title, description },
 };
 
 const faqs = [
@@ -124,11 +124,11 @@ export default function AeoPage() {
               <h2 className="h2" data-reveal>SEO, AEO and GEO: <em>what’s the difference?</em></h2>
             </div>
             <p className="lead" data-reveal>
-              Three disciplines, one strategy. AEO covers Google’s own answers. AI assistants beyond Google are the job of{" "}
+              AEO covers Google’s own answers. AI assistants beyond Google are the job of{" "}
               <Link href="/services/geo" className="body-link">generative engine optimization</Link>.
             </p>
           </div>
-          <div className="table-scroll" data-reveal>
+          <div className="table-scroll" role="region" aria-label="SEO, GEO and AEO compared" tabIndex={0} data-reveal>
             <table className="cmp">
               <thead><tr><th scope="col"><span className="sr-only">Aspect</span></th><th scope="col">SEO</th><th scope="col">GEO</th><th scope="col">AEO</th></tr></thead>
               <tbody>

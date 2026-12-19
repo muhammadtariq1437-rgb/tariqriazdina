@@ -5,14 +5,17 @@ import { useEffect, useState } from "react";
 import BookButton from "./BookButton";
 import Logo from "./Logo";
 
-const links = [
+const allLinks = [
   { href: "/services", label: "Services" },
   { href: "/results", label: "Selected Work" },
   { href: "/about", label: "About" },
+  { href: "/blog", label: "Blog", blog: true },
   { href: "/contact", label: "Contact" },
 ];
 
-export default function Header() {
+// Blog appears only when at least one post is visible (published, or drafts on previews).
+export default function Header({ showBlog = false }) {
+  const links = allLinks.filter((l) => !l.blog || showBlog);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -59,10 +62,10 @@ export default function Header() {
         ))}
         <BookButton className="btn">Book a free 30-minute call</BookButton>
       </nav>
-      <div className={`sticky-cta ${showSticky && !open ? "show" : ""}`}>
+      <aside aria-label="Quick links" className={`sticky-cta ${showSticky && !open ? "show" : ""}`}>
         <BookButton className="btn">Book a free call</BookButton>
         <Link href="/services" className="btn btn-line">Services</Link>
-      </div>
+      </aside>
     </>
   );
 }
