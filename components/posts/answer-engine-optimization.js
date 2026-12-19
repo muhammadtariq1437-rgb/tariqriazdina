@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Answer, Q, Ext, Table, Checklist, Exercise, Note, PostLink } from "@/components/BlogParts";
+import { Answer, Q, Table, Checklist, Exercise, Note, PostLink } from "@/components/BlogParts";
 import { aeoChecklist as editing } from "@/lib/blog-checklists.mjs";
 
 export default function Body() {
@@ -22,7 +22,7 @@ export default function Body() {
       </p>
       <p>
         Google treats all of it as SEO. Its{" "}
-        <Ext id="gs-ai">guidance on generative AI features in Search</Ext> says there are no special tricks or markup needed
+        guidance on generative AI features in Search says there are no special tricks or markup needed
         for AI Overviews, and that you don’t need to chop your content into chunks for AI systems. That’s good news. AEO
         isn’t a hack. It’s an editing discipline: answer the question first, then explain.
       </p>
@@ -46,7 +46,7 @@ export default function Body() {
       <p>
         <strong>Featured snippets</strong> have been around for years. Google picks a passage from one page and shows it above
         that page’s link. Click it, and you’re often taken straight to the quoted section. You can’t ask for one. Google’s{" "}
-        <Ext id="gs-snippets">featured snippets documentation</Ext> is clear that its systems decide.
+        featured snippets documentation is clear that its systems decide.
       </p>
       <p>
         <strong>AI Overviews</strong> work differently. Google writes an answer, drawing on several pages from its index, and
@@ -133,7 +133,7 @@ export default function Body() {
         Structured data, or schema markup, is code that describes your page to search engines: this is an article, this is
         the author, this is the date. It helps Google understand the page and can make it eligible for rich results. It’s
         worth doing, but it isn’t magic. Google’s{" "}
-        <Ext id="gs-sd-policies">structured data guidelines</Ext> make a few limits clear:
+        structured data guidelines make a few limits clear:
       </p>
       <ul>
         <li>It makes a page eligible for a feature. It doesn’t guarantee you’ll get it.</li>

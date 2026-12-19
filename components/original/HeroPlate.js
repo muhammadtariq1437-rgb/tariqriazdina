@@ -20,11 +20,13 @@ export default function HeroPlate() {
   return (
     <div
       className="plate"
+      data-cc-avoid
       onPointerEnter={(e) => { if (e.pointerType === "mouse") setHold(true); }}
       onPointerLeave={() => setHold(false)}
       onFocus={(e) => { if (e.target.matches(":focus-visible")) setHold(true); }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHold(false); }}
     >
+      <p className="plate-label">Illustrative examples</p>
       <div className="plate-row">
         <div className="plate-stage">
           {scenes.map((sc, k) => (

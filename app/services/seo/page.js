@@ -124,7 +124,7 @@ export default function SeoPage() {
             </div>
             <p className="lead" data-reveal>
               Most sites need all three. Where you start depends on what is holding you back, which is why every engagement
-              begins with a <Link href="/services#seo-audit" className="body-link">technical SEO and AI visibility audit</Link>.
+              begins with a <Link href="/services/seo-audit" className="body-link">technical SEO and AI visibility audit</Link>.
             </p>
           </div>
           <div className="trio">

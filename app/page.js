@@ -56,11 +56,11 @@ export default function Home() {
               home services, win the searches that bring customers: on Google, in Maps and inside ChatGPT, Gemini,
               Perplexity and AI Overviews.
             </p>
-            <div className="btn-row">
+            <div className="btn-row" data-cc-avoid>
               <BookButton className="btn">Book a strategy call</BookButton>
               <Link href="#results" className="btn btn-line">See client results</Link>
             </div>
-            <div className="hero-meta">
+            <div className="hero-meta" data-cc-avoid>
               <div><b>{site.stats.years}</b><span>years in search</span></div>
               <div><b>{site.stats.industries}</b><span>industries served</span></div>
               <div><b>{site.stats.countries}</b><span>countries</span></div>
@@ -142,6 +142,7 @@ export default function Home() {
                   ))}
                   {p.book && <BookButton className="btn btn-sm">{p.book}</BookButton>}
                 </div>
+                {p.book && <p className="book-hint">Opens my calendar to book a free 30-minute call. Your plan follows the call.</p>}
               </div>
             ))}
           </div>

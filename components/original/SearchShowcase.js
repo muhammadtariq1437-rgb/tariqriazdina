@@ -170,8 +170,11 @@ function Scene({ s, n }) {
 }
 
 function SceneLabel({ s }) {
-  if (s.mode !== "documented") return null;
-  return <p className="sc-label doc">Documented result · {[s.date, s.location, s.device].filter(Boolean).join(" · ")}</p>;
+  if (s.mode === "documented") {
+    return <p className="sc-label doc">Documented result · {[s.date, s.location, s.device].filter(Boolean).join(" · ")}</p>;
+  }
+  // A recreation is never read as a real capture.
+  return <p className="sc-label">Illustrative example, not a live ranking</p>;
 }
 
 export default function SearchShowcase({ set = "home", compact = false, label = "Search showcase", caseStudies = [] }) {

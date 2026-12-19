@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { shareImage } from "@/lib/site";
+import { GuideLink } from "@/components/BlogParts";
 import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/original/FinalCTA";
 import SearchShowcase from "@/components/original/SearchShowcase";
@@ -56,6 +57,7 @@ export default function AeoPage() {
             <BookButton className="btn">Get my AEO roadmap</BookButton>
             <Link href="/results" className="btn btn-line">See client results</Link>
           </div>
+          <p className="book-hint">Opens my calendar to book a free 30-minute call. Your roadmap follows the call.</p>
           <QuestionCloud />
         </div>
       </section>
@@ -77,6 +79,7 @@ export default function AeoPage() {
               trusts and ranks. The difference is the target. Instead of a blue link, you win the answer, the source link
               beside it and the follow-up questions underneath.
             </p>
+            <GuideLink slug="answer-engine-optimization" before="For a real answer rewritten edit by edit, read the " anchor="guide to answer engine optimization" />
           </div>
           <div data-reveal><AioAnatomy /></div>
         </div>
@@ -128,7 +131,7 @@ export default function AeoPage() {
             <h2 className="h2" data-reveal>How I make your content <em>quotable.</em></h2>
             <p data-reveal>
               Every engagement starts with an{" "}
-              <Link href="/services#seo-audit" className="body-link">audit of your search and AI visibility</Link>, then follows five steps.
+              <Link href="/services/seo-audit" className="body-link">audit of your search and AI visibility</Link>, then follows five steps.
             </p>
             <ol className="method">
               {method.map((m) => <li key={m.t} data-reveal><div><h3>{m.t}</h3><p>{m.d}</p></div></li>)}

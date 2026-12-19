@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Answer, Q, Ext, Table, Checklist, Exercise, Note, PostLink } from "@/components/BlogParts";
+import { Answer, Q, Table, Checklist, Exercise, Note, PostLink } from "@/components/BlogParts";
 import { gbpChecklist as checklist } from "@/lib/blog-checklists.mjs";
 
 export default function Body() {
@@ -36,7 +36,7 @@ export default function Body() {
       </ul>
       <p>
         All of these rules come from Google’s{" "}
-        <Ext id="gbp-guidelines">guidelines for representing your business</Ext>. It’s worth reading once in full, because
+        guidelines for representing your business. It’s linked in the sources below and worth reading once in full, because
         the same page decides what gets a profile suspended.
       </p>
       <p>
@@ -49,7 +49,7 @@ export default function Body() {
       <Answer>Google weighs three things: relevance, distance and prominence. You can improve relevance and prominence. You can’t change distance.</Answer>
       <p>
         Google is open about the basics. Its page on{" "}
-        <Ext id="gbp-ranking">improving your local ranking</Ext> names the three factors and says plainly that you can’t
+        improving your local ranking names the three factors and says plainly that you can’t
         pay for a better local position.
       </p>
       <ul>
@@ -105,7 +105,7 @@ export default function Body() {
       <h3>Service areas</h3>
       <p>
         If you go to your customers, list the cities or ZIP codes you serve. Google allows{" "}
-        <Ext id="gbp-servicearea">up to 20 service areas</Ext>, and the whole area shouldn’t stretch much beyond about two
+        up to 20 service areas, and the whole area shouldn’t stretch much beyond about two
         hours’ drive from your base. If customers don’t come to your address, hide it and show only the service area.
       </p>
 
@@ -129,7 +129,7 @@ export default function Body() {
       <h3>Reviews</h3>
       <p>
         Reviews are where most businesses get into trouble, usually by accident. Google’s{" "}
-        <Ext id="maps-contrib">rules on prohibited review practices</Ext> are strict, and these are the ones that catch
+        rules on prohibited review practices are strict, and these are the ones that catch
         people out:
       </p>
       <ul>

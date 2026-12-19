@@ -36,7 +36,7 @@ export default function BlogIndex() {
         </div>
       </section>
 
-      <section className="section paper">
+      <section className="section paper blog-list">
         <div className="wrap">
           <h2 className="sr-only">Latest guides</h2>
           <ol className="post-cards">

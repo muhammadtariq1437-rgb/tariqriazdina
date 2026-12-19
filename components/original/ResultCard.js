@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { projectCard } from "@/lib/caseStudies";
 
 // One result card. Missing values are hidden, never filled in.
 export default function ResultCard({ r, headingLevel = 3 }) {
@@ -16,6 +17,7 @@ export default function ResultCard({ r, headingLevel = 3 }) {
       )}
       <H className="rcard-h">{r.client}</H>
       {r.url && <p className="rcard-d">{r.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</p>}
+      {projectCard[r.slug]?.relation && <span className={`rcard-rel ${projectCard[r.slug].relation === "My agency" ? "is-agency" : ""}`}>{projectCard[r.slug].relation}</span>}
       <p className="rcard-meta">{[r.industry !== r.client ? r.industry : null, r.geography, when].filter(Boolean).join(" · ")}</p>
       {r.summary && <p className="rcard-s">{r.summary}</p>}
       <Link href={`/results/${r.slug}`} className="card-link">

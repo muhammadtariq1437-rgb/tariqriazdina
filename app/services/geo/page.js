@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { shareImage } from "@/lib/site";
+import { GuideLink } from "@/components/BlogParts";
 import BookButton from "@/components/BookButton";
 import FinalCTA from "@/components/original/FinalCTA";
 import SearchShowcase from "@/components/original/SearchShowcase";
@@ -63,6 +64,7 @@ export default function GeoPage() {
               <BookButton className="btn">Check my AI visibility</BookButton>
               <Link href="/results" className="btn btn-line">See client results</Link>
             </div>
+            <p className="book-hint">Opens my calendar to book a free 30-minute call, where we look at your AI visibility together.</p>
           </div>
           <ReportAnatomy />
         </div>
@@ -140,6 +142,8 @@ export default function GeoPage() {
               search the web before they answer. Your report shows both, in plain English, with next month’s priorities.
             </p>
             <div className="btn-row" data-reveal><BookButton className="btn">See where you stand</BookButton></div>
+            <p className="book-hint">Opens my calendar to book a free 30-minute call.</p>
+            <GuideLink slug="generative-engine-optimization" before="To check a question across ChatGPT, Gemini and Perplexity yourself, follow the " anchor="guide to generative engine optimization" />
           </div>
           <div className="tiles" style={{ gridTemplateColumns: "1fr 1fr" }}>
             {tiles.map(([b, s]) => <div key={b} data-reveal><b>{b}</b><span>{s}</span></div>)}

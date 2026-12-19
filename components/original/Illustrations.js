@@ -175,8 +175,8 @@ export function QuestionCloud() {
 export function ReportAnatomy() {
   const rows = [["ChatGPT", 72], ["Gemini", 58], ["Perplexity", 64], ["AI Overviews", 50]];
   return (
-    <figure className="ill ill-report" role="img" aria-label="A monthly AI visibility report: share of voice by assistant, the sources each assistant cites, and next month's actions.">
-      <div className="rp-head"><span className="rp-t">AI visibility report</span><span className="rp-s">Monthly</span></div>
+    <figure className="ill ill-report" role="img" aria-label="Sample monthly AI visibility report: share of voice by assistant, the sources each assistant cites, and next month's actions.">
+      <div className="rp-head"><span className="rp-t">AI visibility report</span><span className="rp-s">Sample · Monthly</span></div>
       <div className="rp-sec">
         <span className="rp-l">Share of voice by assistant</span>
         <ul className="rp-bars">{rows.map(([n, w]) => <li key={n}><span>{n}</span><span className="rp-track" aria-hidden="true"><i style={{ width: `${w}%` }} /></span></li>)}</ul>

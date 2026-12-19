@@ -49,6 +49,16 @@ const schema = [
 // Proof only from a case that actually included this service.
 const proofFor = (slug) => getVisibleResults().map(toPublic).find((r) => (r.services || []).includes(slug) && r.headline?.value);
 
+// Buttons that name a deliverable but open the booking calendar get one line
+// saying so. The button wording itself is unchanged.
+const bookHints = {
+  "Plan my international growth": "Opens my calendar to book a free 30-minute call. Your plan follows the call.",
+  "Request my audit": "Opens my calendar to book a free 30-minute call, where we agree the audit scope.",
+  "Request an audit": "Opens my calendar to book a free 30-minute call, where we agree the audit scope.",
+  "Get my AEO roadmap": "Opens my calendar to book a free 30-minute call. Your roadmap follows the call.",
+  "Check my AI visibility": "Opens my calendar to book a free 30-minute call, where we look at your AI visibility together.",
+};
+
 export default function ServicesPage() {
   let n = 0;
   return (
@@ -95,6 +105,7 @@ export default function ServicesPage() {
                     <h3 className="svc-name" data-reveal>{s.name}</h3>
                     <h2 className="h2" data-reveal>{s.headline}</h2>
                     <p data-reveal>{s.body}</p>
+                    {s.page && <p className="svc-more" data-reveal><Link href={s.page.href} className="body-link">{s.page.text}</Link>.</p>}
                     {s.more && <p className="svc-more" data-reveal>{s.more.pre} <Link href={s.more.href} className="body-link">{s.more.text}</Link>.</p>}
                     <ul className="incl" data-reveal>{s.includes.map((i) => <li key={i}>{i}</li>)}</ul>
                     {r && r.headline?.value && (
@@ -106,6 +117,7 @@ export default function ServicesPage() {
                     <div className="btn-row" data-reveal>
                       <BookButton className="btn">{s.cta}</BookButton>
                     </div>
+                    {bookHints[s.cta] && <p className="book-hint">{bookHints[s.cta]}</p>}
                   </div>
                   <div data-reveal><ServiceVisual slug={s.slug} /></div>
                 </article>
@@ -133,6 +145,7 @@ export default function ServicesPage() {
                 <p className="desc">{e.desc}</p>
                 <ul>{e.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
                 <BookButton className="btn">{e.cta}</BookButton>
+                {bookHints[e.cta] && <p className="book-hint">{bookHints[e.cta]}</p>}
               </div>
             ))}
           </div>

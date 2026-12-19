@@ -24,7 +24,9 @@ const cases = [
   { name: 'HTTP 429, empty body', reply: { status: 429, body: '' }, ok: false },
   { name: 'network failure (connection refused)', abort: 'connectionrefused', ok: false },
   { name: 'network failure (internet disconnected)', abort: 'internetdisconnected', ok: false },
-  { name: 'request hangs (no answer): aborted after 60 s', hang: true, ok: false },
+  { name: 'Cloudflare 524 (FormSubmit too slow)', reply: { status: 524, body: '<html>A timeout occurred</html>', contentType: 'text/html' }, ok: false, unsure: true },
+  { name: 'HTTP 502, empty body', reply: { status: 502, body: '' }, ok: false, unsure: true },
+  { name: 'request hangs (no answer): aborted after 110 s', hang: true, ok: false, unsure: true, slow: true },
 ];
 const input = { name: 'Test Visitor', email: 'visitor@example.com', website: 'https://example.com', phone: '+1 555 0100', markets: 'US', message: 'Mocked test message — never sent.' };
 (async () => {
@@ -56,7 +58,8 @@ const input = { name: 'Test Visitor', email: 'visitor@example.com', website: 'ht
     for (const [k, v] of Object.entries(input)) await f.locator(`[name="${k}"]`).fill(v);
     await f.locator('select[name="service"]').selectOption('GEO (ChatGPT, Perplexity, Gemini)');
     await f.locator('button[type="submit"]').click();
-    await page.waitForFunction(() => document.querySelector('.form-done') || document.querySelector('.form-err'), null, { timeout: 70000 }).catch(() => {});
+    if (c.slow) { await page.waitForTimeout(16500); check(c.name, /Still sending/.test(await f.innerText()), '"Still sending" note shown after 15 s'); }
+    await page.waitForFunction(() => document.querySelector('.form-done') || document.querySelector('.form-err'), null, { timeout: 125000 }).catch(() => {});
     await page.waitForTimeout(200);
     const done = await page.locator('.form-done').count();
     const err = await page.locator('.form-err').count();
@@ -78,6 +81,7 @@ const input = { name: 'Test Visitor', email: 'visitor@example.com', website: 'ht
         check(c.name, (await f.locator('select[name="service"]').inputValue()) === 'GEO (ChatGPT, Perplexity, Gemini)', 'selected service preserved');
         check(c.name, await f.locator('button[type="submit"]').isEnabled(), 'submit button re-enabled for retry');
       } else { check(c.name, false, 'typed input lost (form replaced)'); }
+      if (err) { const t = await page.locator('.form-err').innerText(); check(c.name, c.unsure ? /may still arrive/.test(t) : /didn’t send/.test(t), 'error wording matches the case: ' + t.slice(0, 60)); check(c.name, !/Still sending/.test(await f.innerText()), '"Still sending" note gone'); }
       if (err) { const role = await page.locator('.form-err').getAttribute('role'); check(c.name, role === 'alert', 'error announced (role=alert)'); } else check(c.name, false, 'no error announced');
     }
     log.push(`${c.ok ? 'OK ' : 'ERR'} ${c.name}: done=${done} err=${err} event=${events}`);
@@ -92,7 +96,7 @@ const input = { name: 'Test Visitor', email: 'visitor@example.com', website: 'ht
     await page.goto(base + '/contact', { waitUntil: 'networkidle' });
     const f = page.locator('form.form');
     await f.locator('[name="name"]').fill('Retry Visitor'); await f.locator('[name="email"]').fill('retry@example.com');
-    await f.locator('button[type="submit"]').click(); await page.waitForFunction(() => document.querySelector('.form-done') || document.querySelector('.form-err'), null, { timeout: 70000 });
+    await f.locator('button[type="submit"]').click(); await page.waitForFunction(() => document.querySelector('.form-done') || document.querySelector('.form-err'), null, { timeout: 125000 });
     if (await page.locator('.form-done').count()) { check('retry', false, 'first (empty) reply already treated as success'); log.push('retry: aborted, empty reply shown as success'); await ctx.close(); await b.close(); log.forEach((l) => console.log(l)); console.log(`\nFORM TEST: ${pass} passed, ${fail} failed`); process.exit(1); }
     check('retry', (await page.evaluate(() => window.__ev)) === 0, 'no event after first failure');
     check('retry', (await f.locator('[name="name"]').inputValue()) === 'Retry Visitor', 'name kept after failure');

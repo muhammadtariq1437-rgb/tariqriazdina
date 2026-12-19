@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Answer, Q, Ext, Table, Exercise, Illustrative, Note, PostLink } from "@/components/BlogParts";
+import { Answer, Q, Table, Exercise, Illustrative, Note, PostLink } from "@/components/BlogParts";
 
 export default function Body() {
   return (
@@ -15,13 +15,13 @@ export default function Body() {
       <Answer>GEO is the work of making your pages easy for AI search tools to find, use and cite. It builds on SEO rather than replacing it.</Answer>
       <p>
         The term comes from a{" "}
-        <Ext id="geo-paper">2023 research paper by Aggarwal and colleagues</Ext>, presented at the KDD conference in 2024.
+        2023 research paper by Aggarwal and colleagues, presented at the KDD conference in 2024.
         The researchers tested ways of rewriting content and found the results varied a lot depending on the subject. That’s
         worth remembering whenever someone sells you a GEO “formula.”
       </p>
       <p>
         Google’s position is that, for its own products, this is still SEO. Its{" "}
-        <Ext id="gs-ai">guidance on generative AI features in Search</Ext> says AI Overviews and AI Mode are built on the
+        guidance on generative AI features in Search says AI Overviews and AI Mode are built on the
         same ranking and quality systems as regular search. So the foundations don’t change: crawlable pages, useful content
         and a site people trust. What GEO adds is a new habit. Besides checking where you rank, you also check what AI tools
         say about you and which pages they link to.
@@ -46,18 +46,19 @@ export default function Body() {
         </li>
         <li>
           <strong>ChatGPT:</strong> OpenAI’s search crawler is called OAI-SearchBot. Per{" "}
-          <Ext id="oai-bots">OpenAI’s crawler documentation</Ext>, sites that block it won’t be shown in ChatGPT search
+          OpenAI’s crawler documentation, sites that block it won’t be shown in ChatGPT search
           answers. GPTBot, which gathers training data, is a separate setting, so you can block one and allow the other.
         </li>
         <li>
           <strong>Perplexity:</strong> PerplexityBot finds and links pages for Perplexity’s answers. According to{" "}
-          <Ext id="pplx-bots">Perplexity’s crawler page</Ext>, it isn’t used to train AI models.
+          Perplexity’s crawler page, it isn’t used to train AI models.
         </li>
       </ul>
       <p>
         Open yoursite.com/robots.txt and look for those names. A security plugin or an old rule can block a crawler nobody
         meant to block. Also check that your important content is in the page itself as text,
-        not locked inside images, PDFs or tabs that only load when clicked.
+        not locked inside images, PDFs or tabs that only load when clicked. Crawler access is one of the checks in an{" "}
+        <Link href="/services/seo-audit">SEO and AI visibility audit</Link>.
       </p>
 
       <h3>2. Retrieval: does the tool pick your page?</h3>

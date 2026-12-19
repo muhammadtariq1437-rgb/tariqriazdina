@@ -15,13 +15,6 @@ export function Src({ id, children }) {
   );
 }
 
-/** A plain inline link to a source from the registry: no parentheses or dates, so it reads as part of the sentence. */
-export function Ext({ id, children }) {
-  const s = sources[id];
-  if (!s) throw new Error(`Unknown source: ${id}`);
-  return <a href={s.url} target="_blank" rel="noopener noreferrer">{children}</a>;
-}
-
 /** The 1–2 sentence answer directly under a question H2. */
 export function Answer({ children }) {
   return <div className="answer-box post-answer"><p>{children}</p></div>;
