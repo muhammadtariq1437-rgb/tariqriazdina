@@ -17,7 +17,6 @@ const CONTENT_UPDATED = {
   "/services/geo": "2026-12-19",
   "/about": "2026-12-19",
   "/contact": "2026-12-18",
-  "/privacy-policy": "2026-12-18",
   "/results": "2026-12-19",
   "/results/st-revolution": "2026-12-18",
   "/results/mindworx-hypnosis": "2026-12-18",
@@ -34,7 +33,7 @@ export default function sitemap() {
   // The blog index changes when a post is published or revised.
   const newest = posts.map(postDate).filter(Boolean).sort().pop();
   if (newest) dates["/blog"] = newest;
-  const paths = ["", "/services", "/services/seo", "/services/local-seo", "/services/seo-audit", "/services/aeo", "/services/geo", "/about", "/contact", "/privacy-policy", ...(published.length ? ["/results", ...published.map((r) => `/results/${r.slug}`)] : []), ...(posts.length ? ["/blog", ...posts.map((p) => `/blog/${p.slug}`)] : [])];
+  const paths = ["", "/services", "/services/seo", "/services/local-seo", "/services/seo-audit", "/services/aeo", "/services/geo", "/about", "/contact", ...(published.length ? ["/results", ...published.map((r) => `/results/${r.slug}`)] : []), ...(posts.length ? ["/blog", ...posts.map((p) => `/blog/${p.slug}`)] : [])];
   return paths.map((p) => ({
     url: `${site.url}${p}`,
     ...(dates[p] ? { lastModified: dates[p] } : {}),

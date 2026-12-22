@@ -10,6 +10,8 @@ export const metadata = {
   title: { absolute: "Privacy Policy | Tariq Riaz Dina" },
   description: "How tariqriazdina.com handles your data: analytics cookies (only with your consent), contact form inquiries, Cal.com bookings and WhatsApp messages.",
   alternates: { canonical: "/privacy-policy" },
+  // Legal page: kept out of search results, but links on it are still followed.
+  robots: { index: false, follow: true },
   openGraph: { type: "website", images: [shareImage], title: "Privacy Policy | Tariq Riaz Dina", url: `${site.url}/privacy-policy` },
   twitter: { card: "summary_large_image", images: [shareImage], title: "Privacy Policy | Tariq Riaz Dina" },
 };

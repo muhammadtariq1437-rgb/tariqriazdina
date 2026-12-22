@@ -34,7 +34,7 @@ export default function ContactForm() {
       ["Markets", d.markets], ["Needs help with", d.service], ["Message", d.message],
     ].filter(([, v]) => v && String(v).trim());
     const failMsg = `Sorry, your message didn’t send. Your details are still in the form. Please try again, email ${site.email} or book a call instead.`;
-    // A timeout or a gateway error (502–504, Cloudflare 524) means FormSubmit may
+    // A timeout or a gateway error (502 to 504, Cloudflare 524) means FormSubmit may
     // still deliver the message, so the visitor is told not to resend straight away.
     const unsureMsg = `Sorry, we couldn’t confirm that your message was sent. It may still arrive, so please wait a few minutes before trying again. Your details are still in the form. You can also email ${site.email} or book a call instead.`;
     // Abort a hung request so the visitor is never left on "Sending…".

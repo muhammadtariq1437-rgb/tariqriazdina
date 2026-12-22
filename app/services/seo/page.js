@@ -48,8 +48,8 @@ const trio = [
 
 const steps = [
   { when: "Week 1", t: "Discovery call", d: "Your goals, your markets and what a new customer is worth to you." },
-  { when: "Weeks 1–3", t: "Audit and opportunity map", d: "Technical health, content gaps and competitors, ranked by impact on leads." },
-  { when: "Months 1–3", t: "Fix and build", d: "Technical fixes shipped, key pages rewritten and new pages launched in priority order." },
+  { when: "Weeks 1 to 3", t: "Audit and opportunity map", d: "Technical health, content gaps and competitors, ranked by impact on leads." },
+  { when: "Months 1 to 3", t: "Fix and build", d: "Technical fixes shipped, key pages rewritten and new pages launched in priority order." },
   { when: "Month 3 onward", t: "Grow and report", d: "Authority, new content and a monthly review of the enquiries search brings in." },
 ];
 

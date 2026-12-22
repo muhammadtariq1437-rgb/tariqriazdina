@@ -55,9 +55,9 @@ const finding = [
 
 // Sample plan structure. Phases are an example; your plan is set by the audit.
 const plan = [
-  ["Weeks 1–2", "Tracking and critical technical fixes"],
-  ["Weeks 3–6", "Service pages and internal links"],
-  ["Weeks 7–12", "Local presence, authority and AI visibility"],
+  ["Weeks 1 to 2", "Tracking and critical technical fixes"],
+  ["Weeks 3 to 6", "Service pages and internal links"],
+  ["Weeks 7 to 12", "Local presence, authority and AI visibility"],
 ];
 
 export default function SeoAuditPage() {

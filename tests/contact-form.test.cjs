@@ -28,7 +28,7 @@ const cases = [
   { name: 'HTTP 502, empty body', reply: { status: 502, body: '' }, ok: false, unsure: true },
   { name: 'request hangs (no answer): aborted after 110 s', hang: true, ok: false, unsure: true, slow: true },
 ];
-const input = { name: 'Test Visitor', email: 'visitor@example.com', website: 'https://example.com', phone: '+1 555 0100', markets: 'US', message: 'Mocked test message — never sent.' };
+const input = { name: 'Test Visitor', email: 'visitor@example.com', website: 'https://example.com', phone: '+1 555 0100', markets: 'US', message: 'Mocked test message, never sent.' };
 (async () => {
   const b = await chromium.launch(); let pass = 0, fail = 0; const log = [];
   const check = (c, cond, msg) => { if (cond) pass++; else { fail++; log.push(`FAIL [${c}] ${msg}`); } };

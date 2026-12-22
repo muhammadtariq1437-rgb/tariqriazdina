@@ -56,7 +56,7 @@ await pdf(browser, "google-business-profile-checklist.pdf", page("Google Busines
   <p class="sub">Profile name: ____________________________ &nbsp; Audit date: ______________ &nbsp; Checked by: ______________</p>
   ${checklistHtml(gbpChecklist)}
   <h2 class="pb">Dated baseline: calls, clicks and directions</h2>
-  <p class="sub">From Performance on your Business Profile. Fill in before the first change, then again after 8–12 weeks using the same length of date range.</p>
+  <p class="sub">From Performance on your Business Profile. Fill in before the first change, then again after 8 to 12 weeks using the same length of date range.</p>
   <table><thead><tr><th>Metric</th><th>Before: date range</th><th>Before: value</th><th>After: date range</th><th>After: value</th></tr></thead>
   <tbody>${["Calls", "Website clicks", "Directions", "Profile views"].map((m) => `<tr><th>${m}</th><td></td><td></td><td></td><td></td></tr>`).join("")}</tbody></table>
   <h2>Change log</h2>

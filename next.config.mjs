@@ -22,6 +22,11 @@ const nextConfig = {
       ...["international-seo", "answer-engine-optimization", "generative-engine-optimization", "seo-consulting", "fractional-seo-strategist"]
         .map((slug) => ({ source: `/services/${slug}`, destination: `/services#${slug}`, permanent: true })),
       { source: "/case-studies", destination: "/#results", permanent: true },
+      // /index renders the homepage; send it to the one canonical URL.
+      { source: "/index", destination: "/", permanent: true },
+      // The project's default Vercel address serves the same site: send it to the real domain.
+      // (Preview deployments use other hostnames and are not affected.)
+      { source: "/:path*", has: [{ type: "host", value: "tariqriazdina.vercel.app" }], destination: "https://tariqriazdina.com/:path*", permanent: true },
     ];
   },
 };

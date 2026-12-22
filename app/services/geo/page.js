@@ -34,9 +34,9 @@ const factors = [
 ];
 
 const phases = [
-  { when: "Weeks 1–2", t: "Benchmark", d: "How each assistant describes you and your competitors for the prompts that matter." },
-  { when: "Weeks 3–4", t: "Clarify", d: "One consistent story about your business across your site, profiles and listings." },
-  { when: "Months 2–3", t: "Earn", d: "Citable pages, reviews and mentions on the sources assistants trust." },
+  { when: "Weeks 1 to 2", t: "Benchmark", d: "How each assistant describes you and your competitors for the prompts that matter." },
+  { when: "Weeks 3 to 4", t: "Clarify", d: "One consistent story about your business across your site, profiles and listings." },
+  { when: "Months 2 to 3", t: "Earn", d: "Citable pages, reviews and mentions on the sources assistants trust." },
   { when: "Monthly", t: "Track", d: "Share of voice, accuracy and cited sources, reviewed and improved." },
 ];
 

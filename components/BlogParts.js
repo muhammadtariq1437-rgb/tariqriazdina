@@ -15,7 +15,7 @@ export function Src({ id, children }) {
   );
 }
 
-/** The 1–2 sentence answer directly under a question H2. */
+/** The 1 to 2 sentence answer directly under a question H2. */
 export function Answer({ children }) {
   return <div className="answer-box post-answer"><p>{children}</p></div>;
 }
