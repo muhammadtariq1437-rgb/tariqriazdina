@@ -1394,9 +1394,20 @@ html.cc-open .sticky-cta { bottom: calc(var(--cc-h, 0px) + 12px); }
 /* Blog index: bring the first card closer to the introduction. */
 .section.blog-list { padding-top: clamp(36px, 4.5vw, 56px); }
 
-/* Footer: Tariq's own profiles, one line under the contact details. */
-.foot-social { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
-.foot-social a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.35); }
-.foot-social a:hover { color: var(--white); text-decoration-color: currentColor; }
-/* About hero: the "Find me on" links sit inline (the label rule above targets every span). */
-.about-contact .about-profiles, .about-contact .about-profiles > span { display: inline; font: inherit; letter-spacing: normal; text-transform: none; color: var(--muted); margin: 0; }
+/* Tariq's own profiles: icon links (components/SocialLinks.js). */
+.social-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.social-links a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; height: 40px; border-radius: 999px; text-decoration: none; transition: background-color .2s, border-color .2s, color .2s, transform .2s; }
+.social-links a:hover { transform: translateY(-2px); }
+.social-links.has-labels a { padding: 0 16px 0 12px; }
+.foot-social { margin-top: 18px; }
+.foot-social a { color: #fff; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); }
+.foot-social a:hover { background: var(--iris); border-color: var(--iris); }
+.about-contact .about-social { margin-top: 2px; gap: 8px; }
+.about-social a { color: var(--iris); background: var(--lav); border: 1px solid transparent; }
+.about-social a:hover { border-color: var(--iris); }
+.contact-social { margin-top: 18px; }
+.contact-social-h { margin: 0 0 10px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.contact-social-list a { color: var(--ink); background: #fff; border: 1px solid var(--line); font-weight: 600; font-size: 15px; }
+.contact-social-list a svg { color: var(--iris); }
+.contact-social-list a:hover { border-color: var(--iris); }
+@media (prefers-reduced-motion: reduce) { .social-links a, .social-links a:hover { transition: none; transform: none; } }
