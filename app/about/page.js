@@ -5,7 +5,7 @@ import FinalCTA from "@/components/FinalCTA";
 import { Crumbs, Faq, Schema } from "@/components/ServiceParts";
 import { getPublishedResults } from "@/lib/results";
 import { caseStudies, projectCard } from "@/lib/caseStudies";
-import { site, whatsappHref, shareImage } from "@/lib/site";
+import { site, whatsappHref, shareImage, profiles, sameAs } from "@/lib/site";
 import { story, principles, career } from "@/lib/content";
 
 export const metadata = {
@@ -46,6 +46,7 @@ export default function About() {
         telephone: site.phone,
         image: `${site.url}${site.photo}`,
         knowsAbout: ["Search Engine Optimization", "Answer Engine Optimization", "Generative Engine Optimization", "Local SEO", "International SEO", "Technical SEO"],
+        sameAs,
       },
     },
     {
@@ -70,6 +71,9 @@ export default function About() {
             <ul className="about-contact">
               <li><span>Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
               <li><span>WhatsApp</span><a href={whatsappHref} target="_blank" rel="noopener noreferrer">{site.phoneDisplay}<span className="sr-only"> (opens WhatsApp)</span></a></li>
+              {profiles.length > 0 && (
+                <li><span>Find me on</span><span className="about-profiles">{profiles.map((s, i) => <span key={s.label}>{i > 0 && " · "}<a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}<span className="sr-only"> (opens in a new tab)</span></a></span>)}</span></li>
+              )}
             </ul>
             <div className="btn-row">
               <BookButton className="btn">Book a Discovery Call with Tariq</BookButton>

@@ -1,7 +1,7 @@
 // /llms.txt: a short Markdown guide to this site for AI tools, following the
 // llms.txt proposal (https://llmstxt.org/). Built from the same data as the
 // pages, so it lists only published work, guides and resources.
-import { site } from "@/lib/site";
+import { site, profiles } from "@/lib/site";
 import { getPublishedPosts } from "@/lib/blog";
 import { getPublishedResults } from "@/lib/results";
 import { projectCard } from "@/lib/caseStudies";
@@ -55,6 +55,7 @@ function build() {
     `- [Contact page](${u("/contact")}): Inquiry form, email and WhatsApp.`,
     `- [Book a free 30-minute call](${site.bookingUrl}): Booking calendar on Cal.com.`,
     `- Email: ${site.email}`,
+    ...profiles.map((s) => `- [${s.label}](${s.href})`),
     "",
     "## Optional",
     "",

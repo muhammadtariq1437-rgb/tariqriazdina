@@ -2,7 +2,7 @@ import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import CalEmbed from "@/components/CalEmbed";
 import { Crumbs, Schema } from "@/components/ServiceParts";
-import { site, whatsappHref, shareImage } from "@/lib/site";
+import { site, whatsappHref, shareImage, profiles, sameAs } from "@/lib/site";
 
 export const metadata = {
   title: { absolute: "Contact Tariq Riaz Dina | Book a Free SEO Strategy Call" },
@@ -51,6 +51,7 @@ const schema = {
     email: site.email,
     telephone: site.phone,
     url: site.url,
+    sameAs,
   },
 };
 
@@ -104,6 +105,7 @@ export default function Contact() {
             <p className="cal-alt">
               Prefer to write? <a href={`mailto:${site.email}`} className="link-u">Email me</a> or{" "}
               <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="link-u">message me on WhatsApp<span className="sr-only"> (opens WhatsApp)</span></a>.
+              {profiles.length > 0 && <> You can also find me on {profiles.map((s, i) => <span key={s.label}>{i === 0 ? "" : i === profiles.length - 1 ? " and " : ", "}<a href={s.href} target="_blank" rel="noopener noreferrer" className="link-u">{s.label}<span className="sr-only"> (opens in a new tab)</span></a></span>)}.</>}
               {" "}Calendar not loading? <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="link-u">Open it on Cal.com<span className="sr-only"> (opens in a new tab)</span></a>.
             </p>
           </div>

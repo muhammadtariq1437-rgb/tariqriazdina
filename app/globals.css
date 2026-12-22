@@ -1393,3 +1393,10 @@ html.cc-open .sticky-cta { bottom: calc(var(--cc-h, 0px) + 12px); }
 
 /* Blog index: bring the first card closer to the introduction. */
 .section.blog-list { padding-top: clamp(36px, 4.5vw, 56px); }
+
+/* Footer: Tariq's own profiles, one line under the contact details. */
+.foot-social { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.foot-social a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.35); }
+.foot-social a:hover { color: var(--white); text-decoration-color: currentColor; }
+/* About hero: the "Find me on" links sit inline (the label rule above targets every span). */
+.about-contact .about-profiles, .about-contact .about-profiles > span { display: inline; font: inherit; letter-spacing: normal; text-transform: none; color: var(--muted); margin: 0; }

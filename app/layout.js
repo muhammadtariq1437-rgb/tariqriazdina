@@ -7,7 +7,7 @@ import Reveal from "@/components/Reveal";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import CookieConsent from "@/components/CookieConsent";
 import AnalyticsEvents from "@/components/AnalyticsEvents";
-import { site } from "@/lib/site";
+import { site, sameAs } from "@/lib/site";
 
 const sans = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans", display: "swap" });
 // Mono is used only for small labels; not preloaded, so it does not compete with
@@ -38,7 +38,7 @@ const personSchema = {
   email: `mailto:${site.email}`,
   telephone: site.phone,
   contactPoint: { "@type": "ContactPoint", contactType: "sales", email: site.email, telephone: site.phone, url: site.bookingUrl },
-  sameAs: site.socials.map((s) => s.href).filter(Boolean),
+  sameAs,
 };
 
 export default function RootLayout({ children }) {

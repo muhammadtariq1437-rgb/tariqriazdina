@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { site, whatsappHref } from "@/lib/site";
+import { site, whatsappHref, profiles } from "@/lib/site";
 import { services } from "@/lib/services";
 import Logo from "./Logo";
 import CookieSettingsButton from "./CookieSettingsButton";
 
 export default function Footer({ showBlog = false }) {
-  const socials = site.socials.filter((s) => s.href);
+  const socials = site.socials.filter((s) => s.href && !s.profile);
   return (
     <footer className="footer">
       <div className="wrap">
@@ -18,6 +18,11 @@ export default function Footer({ showBlog = false }) {
               <li><a href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${site.phoneDisplay} (opens WhatsApp)`}>WhatsApp {site.phoneDisplay}</a></li>
               <li><a href={site.bookingUrl} target="_blank" rel="noopener noreferrer">Book a free 30-minute call<span className="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
+            {profiles.length > 0 && (
+              <ul className="foot-social" aria-label="Find me on">
+                {profiles.map((s) => <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}<span className="sr-only"> (opens in a new tab)</span></a></li>)}
+              </ul>
+            )}
           </div>
           <div>
             <h2 className="foot-h">Get found</h2>
